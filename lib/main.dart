@@ -1,9 +1,9 @@
-import 'package:fire_wealth_flow/route/page_content_builder_impl.dart';
 import 'package:fire_wealth_flow/theme/theme_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import 'route/navigation_controller.dart';
+import 'navigation/navigation_controller.dart';
+import 'navigation/page_content_builder_impl.dart';
 
 void main() {
   runApp(

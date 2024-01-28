@@ -1,5 +1,4 @@
-import 'package:fire_core_components/src/navigation/screen_handler/large_medium_screen_handler.dart';
-import 'package:fire_core_components/src/navigation/screen_handler/small_screen_handler.dart';
+import 'package:fire_core_components/fire_core_components.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 

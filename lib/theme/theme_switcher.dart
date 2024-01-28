@@ -1,4 +1,4 @@
-import 'package:fire_core_components/src/theme/theme_model.dart';
+import 'package:fire_wealth_flow/theme/theme_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -9,8 +9,7 @@ class ThemeSwitcher {
         children: [
           const Text('Dark Mode'),
           Switch(
-            value: Provider.of<ThemeModel>(context).currentTheme ==
-                ThemeData.dark(),
+            value: Provider.of<ThemeModel>(context).currentTheme == ThemeModel.darkTheme(),
             onChanged: (value) {
               Provider.of<ThemeModel>(context, listen: false).toggleTheme();
             },

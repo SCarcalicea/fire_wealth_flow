@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class ThemeModel extends ChangeNotifier {
-  static MaterialColor seedColor = Colors.deepPurple;
+  static MaterialColor seedColor = Colors.indigo;
 
   ThemeData _currentTheme = lightTheme();
   ThemeData get currentTheme => _currentTheme;

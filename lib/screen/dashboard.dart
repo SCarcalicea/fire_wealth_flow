@@ -1,3 +1,4 @@
+import 'package:fire_wealth_flow/theme/theme_switcher.dart';
 import 'package:flutter/cupertino.dart';
 
 class Dashboard extends StatefulWidget {
@@ -8,8 +9,16 @@ class Dashboard extends StatefulWidget {
 }
 
 class _Dashboard extends State<Dashboard> {
+
+  ThemeSwitcher switcher = ThemeSwitcher();
+
   @override
   Widget build(BuildContext context) {
-    return const Text('Dashboard screen');
+    return Column(
+      children: [
+        const Text('Dashboard screen'),
+        switcher.switchTheme(context)
+      ]
+    );
   }
 }
