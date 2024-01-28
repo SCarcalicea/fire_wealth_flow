@@ -1,5 +1,5 @@
 import 'package:fire_wealth_flow/theme/theme_switcher.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 
 class Dashboard extends StatefulWidget {
   const Dashboard({super.key});
@@ -14,11 +14,15 @@ class _Dashboard extends State<Dashboard> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        const Text('Dashboard screen'),
-        switcher.switchTheme(context)
-      ]
+    return Scaffold(
+        body: Center(
+            child: Column(
+                children: [
+                  const Text('Dashboard screen'),
+                  switcher.switchTheme(context)
+                ]
+            )
+        )
     );
   }
 }

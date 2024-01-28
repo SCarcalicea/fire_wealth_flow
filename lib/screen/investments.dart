@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 
 class Investments extends StatefulWidget {
   const Investments({super.key});
@@ -10,6 +10,10 @@ class Investments extends StatefulWidget {
 class _Investments extends State<Investments> {
   @override
   Widget build(BuildContext context) {
-    return const Text('Investments screen');
+    return const Scaffold(
+      body: Center(
+          child: Text('Investments screen')
+      ),
+    );
   }
 }
