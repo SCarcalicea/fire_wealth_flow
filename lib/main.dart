@@ -12,18 +12,18 @@ void main() {
             ChangeNotifierProvider(create: (context) => ThemeModel()),
             ChangeNotifierProvider(create: (context) => PageContentBuilderImpl())
           ],
-          builder: ((context, child) => const MyApp())
+          builder: ((context, child) => const FireWealthFlow())
       )
   );
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class FireWealthFlow extends StatelessWidget {
+  const FireWealthFlow({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-        title: 'Flutter Demo',
+        title: 'FIRE Wealth Flow',
         theme: Provider.of<ThemeModel>(context).currentTheme,
         // home: const PresentationPage(title: 'Flutter Demo Home Page'),
         home: const SafeArea(child: NavigationController())
