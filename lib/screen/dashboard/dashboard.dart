@@ -1,6 +1,8 @@
 import 'package:fire_core_components/fire_core_components.dart';
 import 'package:flutter/material.dart';
 
+import '../../commons/widgets/UserProfileAction.dart';
+
 class Dashboard extends StatefulWidget {
   const Dashboard({super.key});
 
@@ -11,7 +13,6 @@ class Dashboard extends StatefulWidget {
 class _Dashboard extends State<Dashboard> {
   @override
   Widget build(BuildContext context) {
-
     TextStyle? appBarTitleStyle = Theme.of(context).textTheme.displaySmall;
     TextStyle? welcomeStyle = Theme.of(context).textTheme.headlineSmall;
     TextStyle? headlineSmall = Theme.of(context).textTheme.titleMedium;
@@ -20,6 +21,9 @@ class _Dashboard extends State<Dashboard> {
 
     return ScrollableScaffold(
         title: Text("DASHBOARD", style: appBarTitleStyle),
+        actions: const [
+          UserProfileAction()
+        ],
         body: [
           Center(
               child: SingleChildScrollView(

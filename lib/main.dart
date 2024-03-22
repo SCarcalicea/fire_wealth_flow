@@ -1,16 +1,29 @@
+import 'package:fire_wealth_flow/screen/main_screen/firebase_i18n/firebase_delegate.dart';
+import 'package:fire_wealth_flow/screen/main_screen/i18n/localizations_delegate.dart';
+import 'package:fire_wealth_flow/screen/main_screen/screen/authentication.dart';
+import 'package:fire_wealth_flow/screen/main_screen/screen_state/auth_state.dart';
 import 'package:fire_wealth_flow/theme/theme_model.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_ui_localizations/firebase_ui_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:form_builder_validators/localization/l10n.dart';
 import 'package:provider/provider.dart';
 
-import 'navigation/navigation_controller.dart';
+import 'firebase_options.dart';
 import 'navigation/page_content_builder_impl.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
   runApp(
       MultiProvider(
           providers: [
             ChangeNotifierProvider(create: (context) => ThemeModel()),
-            ChangeNotifierProvider(create: (context) => PageContentBuilderImpl())
+            ChangeNotifierProvider(create: (context) => PageContentBuilderImpl()),
+            ChangeNotifierProvider(create: (context) => FireAuthState())
           ],
           builder: ((context, child) => const FireWealthFlow())
       )
@@ -25,8 +38,30 @@ class FireWealthFlow extends StatelessWidget {
     return MaterialApp(
         title: 'FIRE Wealth Flow',
         theme: Provider.of<ThemeModel>(context).currentTheme,
-        // home: const PresentationPage(title: 'Flutter Demo Home Page'),
-        home: const SafeArea(child: NavigationController())
+        localeListResolutionCallback: (locales, supportedLocales) {
+          for (Locale locale in locales!) {
+            if (supportedLocales.any((element) => element.toString() == locale.toString())) {
+              return locale;
+            }
+          }
+          return const Locale('en', 'US');
+        },
+        supportedLocales: const [
+          Locale('en'),
+          Locale('ro'),
+          Locale('en_US'),
+          Locale('ro_RO')
+        ],
+        localizationsDelegates: [
+          const MainScreenLocalizationsDelegate(),
+          FlutterFireUIRoLocalizationsDelegate(),
+          FormBuilderLocalizations.delegate,
+          FirebaseUILocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate
+        ],
+        home: const SafeArea(child: Authentication())
     );
   }
 }

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "666050161745",
+    "project_id": "fire-wealth-flow",
+    "storage_bucket": "fire-wealth-flow.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:666050161745:android:d1e631756c0340b8db1c70",
+        "android_client_info": {
+          "package_name": "com.example.fire_wealth_flow"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCqOJ2iZujHdVI_2pFQf3WEevLIgyXeVOk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

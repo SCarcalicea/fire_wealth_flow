@@ -1,0 +1,86 @@
+import 'dart:async';
+
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart'
+    hide EmailAuthProvider, PhoneAuthProvider;
+import 'package:flutter/material.dart';
+import 'package:collection/collection.dart';
+
+import '../screen_data_model/user_settings.dart';
+
+class FireAuthState extends ChangeNotifier {
+  FireAuthState() {
+    init();
+  }
+
+  static const String _collectionName = 'user_settings';
+
+  bool _loggedIn = false;
+  bool get loggedIn => _loggedIn;
+
+  String? _userId;
+  String? get userId => _userId;
+
+  StreamSubscription<QuerySnapshot>? _userSettingsSubscription;
+  UserSettings? get userSettings => userSettingsList.firstWhereOrNull((element) => element.userId == _userId);
+  List<UserSettings> userSettingsList = [];
+
+
+  Future<void> init() async {
+    FirebaseAuth.instance.userChanges().listen((user) {
+      if (user != null) {
+        _loggedIn = true;
+        _userId = user.uid;
+      } else {
+        _loggedIn = false;
+      }
+      notifyListeners();
+    });
+
+    _userSettingsSubscription = FirebaseFirestore.instance
+        .collection(_collectionName)
+        .snapshots()
+        .listen((snapshot) {
+
+        for (final document in snapshot.docs) {
+          if (document.data().isNotEmpty) {
+            userSettingsList.add(UserSettings.fromMap(document.data()));
+          }
+        }
+        notifyListeners();
+      });
+
+  }
+
+  Future<void> create(UserSettings userSettings) async {
+    await FirebaseFirestore.instance
+        .collection(_collectionName)
+        .doc(userSettings.userId)
+        .set(userSettings.toMap());
+  }
+
+  Future<UserSettings> read(String userId) async {
+    DocumentSnapshot snapshot = await FirebaseFirestore.instance
+        .collection(_collectionName)
+        .doc(userId)
+        .get();
+    if (snapshot.exists) {
+      return UserSettings.fromMap(snapshot.data() as Map<String, dynamic>);
+    }
+    throw Exception('User Settings not found');
+  }
+
+  Future<void> update(UserSettings userSettings) async {
+    await FirebaseFirestore.instance
+        .collection(_collectionName)
+        .doc(userSettings.userId)
+        .update(userSettings.toMap());
+  }
+
+  Future<void> delete(UserSettings userSettings) async {
+    await FirebaseFirestore.instance
+        .collection(_collectionName)
+        .doc(userSettings.userId)
+        .delete();
+  }
+}

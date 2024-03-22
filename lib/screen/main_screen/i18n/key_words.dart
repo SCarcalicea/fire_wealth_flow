@@ -1,0 +1,43 @@
+class KeyWords {
+  KeyWords._();
+
+  static const String title = 'title';
+  static const String incomeAndExpenses = 'iAnde';
+  static const String netWorth = 'netWorth';
+  static const String investment = 'investment';
+  static const String debt = 'debt';
+
+  static const String signIn = 'signIn';
+  static const String signUp = 'signUp';
+
+  static const String agreement = 'agreement';
+
+  static const String initialSettings = 'initialSettings';
+
+  static const String activeIncome = 'activeIncome';
+  static const String activeIncomeHint = 'activeIncomeHint';
+  static const String passiveIncome = 'passiveIncome';
+  static const String passiveIncomeHint = 'passiveIncomeHint';
+  static const String monthlyExpenses = 'monthlyExpenses';
+  static const String monthlyExpensesHint = 'monthlyExpensesHint';
+  static const String addDebt = 'addDebt';
+
+  static const String debtTitle = 'debtTitle';
+  static const String debtValue = 'debt_value';
+  static const String period = 'period';
+  static const String yield = 'yield';
+  static const String income = 'income';
+  static const String incomeDetails = 'incomeDetails';
+  static const String payment = 'payment';
+  static const String cancel = 'cancel';
+  static const String add = 'add';
+  static const String update = 'update';
+  static const String delete = 'delete';
+  static const String debtResellValue = 'debtResellValue';
+  static const String debtResellValueTooltip = 'debtResellValueTooltip';
+
+  static const String addDebtDialogTitle = 'addDebtDialogTitle';
+
+  static const String progressIndicatorText = 'progressIndicatorText';
+
+}
