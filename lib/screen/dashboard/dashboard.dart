@@ -1,7 +1,7 @@
 import 'package:fire_core_components/fire_core_components.dart';
 import 'package:flutter/material.dart';
 
-import '../../commons/widgets/UserProfileAction.dart';
+import '../../commons/widgets/user_profile_action.dart';
 
 class Dashboard extends StatefulWidget {
   const Dashboard({super.key});

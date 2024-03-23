@@ -5,7 +5,7 @@ import 'package:provider/provider.dart';
 
 import '../../../navigation/navigation_controller.dart';
 import '../screen_state/auth_state.dart';
-import 'initial_settings_new.dart';
+import 'initial_settings.dart';
 
 class Authentication extends StatefulWidget {
   const Authentication({super.key});

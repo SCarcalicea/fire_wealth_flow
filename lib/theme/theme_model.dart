@@ -8,8 +8,11 @@ class ThemeModel extends ChangeNotifier {
   ThemeData get currentTheme => _currentTheme;
 
   void toggleTheme() {
-    _currentTheme =
-        (_currentTheme == lightTheme()) ? darkTheme() : lightTheme();
+    if (_currentTheme.colorScheme.brightness == Brightness.light) {
+      _currentTheme = darkTheme();
+    } else {
+      _currentTheme = lightTheme();
+    }
     notifyListeners();
   }
 

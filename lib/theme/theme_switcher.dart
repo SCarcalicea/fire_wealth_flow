@@ -9,14 +9,18 @@ class ThemeSwitcher extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
+      margin: const EdgeInsets.all(20),
       child: Container(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.only(top: 10, bottom: 10, left: 20, right: 20),
         child: Row(
           children: [
-            const Text('Dark Mode'),
+            Text(
+                'Dark Mode',
+                style: Theme.of(context).textTheme.titleMedium
+            ),
+            const SizedBox(width: 20),
             Switch(
-              value: Provider.of<ThemeModel>(context).currentTheme ==
-                  ThemeModel.darkTheme(),
+              value: Provider.of<ThemeModel>(context).currentTheme.colorScheme.brightness == Brightness.dark,
               onChanged: (value) {
                 Provider.of<ThemeModel>(context, listen: false).toggleTheme();
               },
@@ -27,3 +31,4 @@ class ThemeSwitcher extends StatelessWidget {
     );
   }
 }
+

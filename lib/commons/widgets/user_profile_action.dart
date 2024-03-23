@@ -1,3 +1,4 @@
+import 'package:fire_wealth_flow/theme/theme_switcher.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_ui_auth/firebase_ui_auth.dart';
 import 'package:flutter/material.dart';
@@ -26,7 +27,11 @@ class UserProfileAction extends StatelessWidget {
                     Navigator.of(context).pop();
                   })
                 ],
+                showUnlinkConfirmationDialog: true,
+                showDeleteConfirmationDialog: true,
                 children: const [
+                  Divider(),
+                  ThemeSwitcher(),
                   Divider(),
                 ],
               ),

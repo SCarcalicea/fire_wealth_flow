@@ -284,87 +284,66 @@ class RoLocalizations extends FirebaseUILocalizationLabels {
   String get on => 'Activat';
 
   @override
-  // TODO: implement cancelButtonLabel
-  String get cancelButtonLabel => throw UnimplementedError();
+  String get cancelButtonLabel => 'Anulare';
 
   @override
-  // TODO: implement checkEmailHintText
-  String get checkEmailHintText => throw UnimplementedError();
+  String get checkEmailHintText => 'Validare email';
 
   @override
-  // TODO: implement confirmDeleteAccountAlertMessage
-  String get confirmDeleteAccountAlertMessage => throw UnimplementedError();
+  String get confirmDeleteAccountAlertMessage => 'Dupa stergerea contului, acesta nu mai poate fi recuperat!';
 
   @override
-  // TODO: implement confirmDeleteAccountAlertTitle
-  String get confirmDeleteAccountAlertTitle => throw UnimplementedError();
+  String get confirmDeleteAccountAlertTitle => 'Stergere cont!';
 
   @override
-  // TODO: implement confirmDeleteAccountButtonLabel
-  String get confirmDeleteAccountButtonLabel => throw UnimplementedError();
+  String get confirmDeleteAccountButtonLabel => 'Confirmare';
 
   @override
-  // TODO: implement confirmUnlinkButtonLabel
-  String get confirmUnlinkButtonLabel => throw UnimplementedError();
+  String get confirmUnlinkButtonLabel => 'Confirmare';
 
   @override
-  // TODO: implement dismissButtonLabel
   String get dismissButtonLabel => 'Ignora';
 
   @override
-  // TODO: implement doneButtonLabel
-  String get doneButtonLabel => throw UnimplementedError();
+  String get doneButtonLabel => 'Confirma';
 
   @override
-  // TODO: implement emailIsNotVerifiedText
   String get emailIsNotVerifiedText => 'Adresa email nu este verificata';
 
   @override
-  // TODO: implement invalidVerificationCodeErrorText
-  String get invalidVerificationCodeErrorText => throw UnimplementedError();
+  String get invalidVerificationCodeErrorText => 'Cod de verificare invalid';
 
   @override
-  // TODO: implement okButtonLabel
-  String get okButtonLabel => throw UnimplementedError();
+  String get okButtonLabel => 'Ok';
 
   @override
-  // TODO: implement resendVerificationEmailButtonLabel
-  String get resendVerificationEmailButtonLabel => throw UnimplementedError();
+  String get resendVerificationEmailButtonLabel => 'Retrimite email de verificare';
 
   @override
-  // TODO: implement ulinkProviderAlertTitle
-  String get ulinkProviderAlertTitle => throw UnimplementedError();
+  String get ulinkProviderAlertTitle => 'Provider invalid';
 
   @override
-  // TODO: implement unlinkProviderAlertMessage
-  String get unlinkProviderAlertMessage => throw UnimplementedError();
+  String get unlinkProviderAlertMessage => 'Provider invalid';
 
   @override
-  // TODO: implement uploadButtonText
-  String get uploadButtonText => throw UnimplementedError();
+  String get uploadButtonText => 'Incarca';
 
   @override
-  // TODO: implement verificationEmailSentText
-  String get verificationEmailSentText => throw UnimplementedError();
+  String get verificationEmailSentText => 'Trimite email verificare';
 
   @override
-  // TODO: implement verificationEmailSentTextShort
-  String get verificationEmailSentTextShort => throw UnimplementedError();
+  String get verificationEmailSentTextShort => 'Trimite';
 
   @override
-  // TODO: implement verificationFailedText
-  String get verificationFailedText => throw UnimplementedError();
+  String get verificationFailedText => 'Verificare esuata';
 
   @override
-  // TODO: implement verifyEmailTitle
-  String get verifyEmailTitle => throw UnimplementedError();
+  String get verifyEmailTitle => 'Email validare';
 
   @override
-  // TODO: implement waitingForEmailVerificationText
-  String get waitingForEmailVerificationText => throw UnimplementedError();
+  String get waitingForEmailVerificationText => 'In asteptare email verificare';
 
   @override
-  // TODO: implement weakPasswordErrorText
-  String get weakPasswordErrorText => throw UnimplementedError();
+  String get weakPasswordErrorText => 'Parola prea slaba';
 
 }
