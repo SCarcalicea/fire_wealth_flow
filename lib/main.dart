@@ -1,3 +1,4 @@
+import 'package:fire_wealth_flow/screen/debts/i18n/localizations_delegate.dart';
 import 'package:fire_wealth_flow/screen/main_screen/firebase_i18n/firebase_delegate.dart';
 import 'package:fire_wealth_flow/screen/main_screen/i18n/localizations_delegate.dart';
 import 'package:fire_wealth_flow/screen/main_screen/screen/authentication.dart';
@@ -54,6 +55,7 @@ class FireWealthFlow extends StatelessWidget {
         ],
         localizationsDelegates: [
           const MainScreenLocalizationsDelegate(),
+          const DebtManagementLocalizationsDelegate(),
           FlutterFireUIRoLocalizationsDelegate(),
           FormBuilderLocalizations.delegate,
           FirebaseUILocalizations.delegate,

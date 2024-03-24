@@ -1,0 +1,234 @@
+import 'package:fire_core_components/fire_core_components.dart';
+import 'package:fire_wealth_flow/screen/main_screen/screen_state/auth_state.dart';
+import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_form_builder/flutter_form_builder.dart';
+import 'package:provider/provider.dart';
+
+import '../../../commons/functions/debt_util.dart';
+import '../../../commons/functions/utils.dart';
+import '../../debts/i18n/key_words.dart';
+import '../../main_screen/i18n/key_words.dart';
+import '../../main_screen/i18n/localizations.dart';
+import '../../main_screen/screen_data_model/debt.dart';
+import '../../main_screen/screen_data_model/user_settings.dart';
+import '../i18n/localizations.dart';
+
+class Debts extends StatefulWidget {
+  const Debts({super.key});
+
+  @override
+  State<Debts> createState() => _Debts();
+}
+
+class _Debts extends State<Debts> {
+  @override
+  Widget build(BuildContext context) {
+    TextStyle? appBarTitleStyle = Theme.of(context).textTheme.displaySmall;
+    TextStyle? headlineSmall = Theme.of(context).textTheme.headlineSmall;
+    TextStyle? bodySmall = Theme.of(context).textTheme.bodyMedium;
+    TextStyle? titleSmall = Theme.of(context).textTheme.titleSmall;
+
+    return Consumer<FireAuthState>(builder: (context, fireAuthState, _) {
+      UserSettings userInitialSettings = fireAuthState.userSettings!;
+      var localizations = DebtManagementLocalizations.of(context)!;
+      double income = double.parse(userInitialSettings.activeIncome) +
+          double.parse(userInitialSettings.passiveIncome);
+      double debt = userInitialSettings.debts
+          .map((element) => element.payment)
+          .fold(0.0, (previousValue, element) => previousValue + element);
+      double incomePercentage = calculatePercentage(debt, income);
+      double debtPercentage = 100 - incomePercentage;
+      String currency = localizations.translate(DebtKeyWords.currency);
+
+      return ScrollableScaffold(
+        title: Text(
+            localizations.translate(DebtKeyWords.debtManagementScreenTitle),
+            style: appBarTitleStyle),
+        headerWidget: Container(
+          color: Theme.of(context).primaryColor,
+          child: RoundedRectangularButton(
+            icon: const Icon(Icons.add),
+            action: () {
+              manageDebt(context, Debt.empty(), fireAuthState, false);
+            },
+            label: Text(localizations.translate(DebtKeyWords.addDebt)),
+          ),
+        ),
+        body: [
+          SingleChildScrollView(
+              child: Column(children: [
+            InvestmentExpenseSummary(
+              textStyle: bodySmall,
+              valueStyle: headlineSmall,
+              gapSize: 100,
+              topMargin: 0,
+              firstText: localizations.translate(DebtKeyWords.totalDebtTitle),
+              firstValue:
+                  '${getCompactFormatter().format(userInitialSettings.debts.map((element) => element.debt).fold(0.0, (previousValue, element) => previousValue + element))} $currency',
+              secondText: localizations
+                  .translate(DebtKeyWords.totalMonthlyPaymentTitle),
+              secondValue:
+                  '${getCompactFormatter().format(userInitialSettings.debts.map((element) => element.payment).fold(0.0, (previousValue, element) => previousValue + element))} $currency',
+            )
+          ])),
+          IncomeExpenseChart(
+            pieChartSectionData: [
+              PieChartSectionData(
+                  color: Colors.purple,
+                  value: incomePercentage,
+                  title: localizations.translate(DebtKeyWords.income),
+                  titleStyle: titleSmall,
+                  radius: 20.00),
+              PieChartSectionData(
+                  color: Colors.blueAccent,
+                  value: debtPercentage,
+                  title: localizations.translate(DebtKeyWords.debt),
+                  titleStyle: titleSmall,
+                  radius: 20.00)
+            ],
+            pieChartSectionDetails: [
+              ChartDetail(
+                  color: Colors.purple,
+                  text: localizations.translate(DebtKeyWords.income),
+                  isSquare: false),
+              ChartDetail(
+                  color: Colors.blueAccent,
+                  text: localizations.translate(DebtKeyWords.debt),
+                  isSquare: false),
+            ],
+          ),
+          Padding(
+            padding: const EdgeInsets.only(right: 20, left: 20),
+            child: Column(
+              children: [
+                SubcategoryProgressIndicator(
+                    description: Text(
+                        localizations.translate(DebtKeyWords.income),
+                        style: bodySmall),
+                    percentage: Text("$incomePercentage%", style: bodySmall),
+                    percentageValue: incomePercentage,
+                    gapSize: 50,
+                    color: Colors.purple),
+                SubcategoryProgressIndicator(
+                    description: Text(
+                        localizations.translate(DebtKeyWords.debt),
+                        style: bodySmall),
+                    percentage: Text("$debtPercentage%", style: bodySmall),
+                    percentageValue: debtPercentage,
+                    gapSize: 50,
+                    color: Colors.blueAccent),
+              ],
+            ),
+          ),
+          IncomeExpenseListView(
+            modelType: InvestmentModel.type,
+            investmentModels: buildDebtListItems(
+                userInitialSettings, localizations, currency, fireAuthState),
+            itemColor: Theme.of(context).cardColor,
+            elevation: 10,
+            margin: 10,
+          )
+        ],
+      );
+    });
+  }
+
+  List<InvestmentModel> buildDebtListItems(
+      UserSettings userSettings,
+      DebtManagementLocalizations localizations,
+      String currency,
+      FireAuthState fireAuthState) {
+    List<InvestmentModel> investmentModel = [];
+
+    TextStyle? headlineSmall = Theme.of(context).textTheme.headlineSmall;
+    TextStyle? labelMedium = Theme.of(context).textTheme.labelMedium;
+    TextStyle? labelMediumGreen =
+        labelMedium?.copyWith(color: Colors.green, fontWeight: FontWeight.bold);
+    TextStyle? labelMediumRed =
+        labelMedium?.copyWith(color: Colors.red, fontWeight: FontWeight.bold);
+
+    for (Debt debt in userSettings.debts) {
+      double debtEffectiveness = debt.debtReselValue - debt.debt;
+      TextStyle? detailsStyle =
+          debtEffectiveness < 0 ? labelMediumRed : labelMediumGreen;
+
+      investmentModel.add(InvestmentModel(
+          titleStyle: headlineSmall,
+          detailsStyle: detailsStyle,
+          itemTitle: debt.title,
+          action: () {
+            manageDebt(context, debt, fireAuthState, true);
+          },
+          itemDetailsLine1:
+              "${localizations.translate(DebtKeyWords.effectiveness)}: ${getCompactFormatter().format(debtEffectiveness)} $currency",
+          itemDetailsLine2:
+              "${localizations.translate(DebtKeyWords.totalValueHint)}: ${getCompactFormatter().format(debt.debtReselValue)} $currency"));
+    }
+
+    return investmentModel;
+  }
+}
+
+Future<void> manageDebt(BuildContext context, Debt debt,
+    FireAuthState fireAuthState, bool isEditMode) {
+  final localizations = MainScreenLocalizations.of(context)!;
+  final GlobalKey<FormBuilderState> formKey = GlobalKey<FormBuilderState>();
+  UserSettings userSettings = fireAuthState.userSettings!;
+
+  return showDialog<void>(
+    context: context,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        title: Text(localizations.translate(KeyWords.addDebtDialogTitle)),
+        content: SingleChildScrollView(
+          child: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [buildDebtDialog(localizations, formKey, debt)])),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.pop(context);
+            },
+            child: Text(localizations.translate(KeyWords.cancel)),
+          ),
+          TextButton(
+            onPressed: () {
+              userSettings.debts.remove(debt);
+              fireAuthState.update(userSettings);
+              Navigator.pop(context);
+            },
+            child: Text(localizations.translate(KeyWords.delete)),
+          ),
+          TextButton(
+            onPressed: () {
+              if (formKey.currentState!.saveAndValidate()) {
+                Map<String, dynamic> data = formKey.currentState!.value;
+                Debt editedDebt = Debt(
+                    title: data['title'],
+                    debt: double.parse(data['debt']),
+                    income: double.parse(data['income']),
+                    payment: double.parse(data['payment']),
+                    period: int.parse(data['period']),
+                    yield: double.parse(data['yield']),
+                    debtReselValue: double.parse(data['debtReselValue']));
+
+                userSettings.debts.remove(debt);
+                userSettings.debts.add(editedDebt);
+                fireAuthState.update(userSettings);
+                Navigator.pop(context);
+              }
+            },
+            child: Text(isEditMode
+                ? localizations.translate(KeyWords.update)
+                : localizations.translate(KeyWords.add)),
+          ),
+        ],
+      );
+    },
+  );
+}

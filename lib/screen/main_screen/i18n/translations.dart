@@ -59,7 +59,7 @@ const translations = <String, Map<String, String>> {
     KeyWords.payment : 'Valoare rata lunara: ',
     KeyWords.cancel : 'Anuleaza',
     KeyWords.add : 'Adauga',
-    KeyWords.update : 'Actualizare',
+    KeyWords.update : 'Adauga',
     KeyWords.debtTitle : 'Denumire: ',
     KeyWords.delete : 'Sterge',
     KeyWords.addDebtDialogTitle : 'Adauga detalii credit',

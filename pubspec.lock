@@ -149,10 +149,10 @@ packages:
     dependency: "direct main"
     description:
       name: fire_core_components
-      sha256: cc0bce2e4a7d4c36c91bc39a85ba93c6b5f3e62cd45d5440902ec1a7390a2a26
+      sha256: "224143f878c17a97a3505d9f96164dd0043d74c3c77018bac414d189ea253746"
       url: "https://pub.dev"
     source: hosted
-    version: "1.0.16"
+    version: "1.0.20"
   firebase_analytics:
     dependency: "direct main"
     description:

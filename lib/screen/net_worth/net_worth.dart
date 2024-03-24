@@ -12,7 +12,6 @@ class NetWorth extends StatefulWidget {
 class _NetWorth extends State<NetWorth> {
   @override
   Widget build(BuildContext context) {
-
     TextStyle? appBarTitleStyle = Theme.of(context).textTheme.displaySmall;
     TextStyle? headlineSmall = Theme.of(context).textTheme.headlineSmall;
     TextStyle? bodySmall = Theme.of(context).textTheme.bodyMedium;
@@ -22,26 +21,25 @@ class _NetWorth extends State<NetWorth> {
       title: Text("NET WORTH", style: appBarTitleStyle),
       headerWidget: Container(
         color: Theme.of(context).primaryColor,
-        child:
-        RoundedRectangularButton(
+        child: RoundedRectangularButton(
           label: const Text("Add Asset"),
-          action: () { },
+          action: () {},
           icon: const Icon(Icons.add),
         ),
       ),
       body: [
         SingleChildScrollView(
             child: Column(children: [
-              InvestmentExpenseSummary(
-                  textStyle: bodySmall,
-                  valueStyle: headlineSmall,
-                  gapSize: 100,
-                  topMargin: 0,
-                  firstText: "Net Worth",
-                  firstValue: "1M \$",
-                  secondText: "Debts",
-                  secondValue: "500k \$"),
-            ])),
+          InvestmentExpenseSummary(
+              textStyle: bodySmall,
+              valueStyle: headlineSmall,
+              gapSize: 100,
+              topMargin: 0,
+              firstText: "Net Worth",
+              firstValue: "1M \$",
+              secondText: "Debts",
+              secondValue: "500k \$"),
+        ])),
         IncomeExpenseChart(
           pieChartSectionData: [
             PieChartSectionData(
@@ -100,7 +98,8 @@ class _NetWorth extends State<NetWorth> {
 
     for (int i = 0; i < 5; i++) {
       investmentModel.add(InvestmentModel(
-        titleStyle: headlineSmall,
+          action: () {},
+          titleStyle: headlineSmall,
           detailsStyle: labelMedium,
           itemTitle: "Binance",
           itemDetailsLine1: "Initial value: 1.24k \$",
@@ -109,5 +108,4 @@ class _NetWorth extends State<NetWorth> {
 
     return investmentModel;
   }
-
 }

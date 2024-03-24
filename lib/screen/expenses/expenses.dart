@@ -107,6 +107,7 @@ class _Expenses extends State<Expenses> {
 
     for (int i = 0; i < 5; i++) {
       expenseModel.add(ExpenseModel(
+          action: () {},
           titleStyle: Theme.of(context).textTheme.titleMedium,
           detailsStyle: Theme.of(context).textTheme.bodySmall,
           isExpense: i % 2 == 0,
