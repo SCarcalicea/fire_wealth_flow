@@ -13,6 +13,7 @@ const translations = <String, Map<String, String>>{
     DebtKeyWords.totalMonthlyPaymentTitle : 'Monthly Payment ',
     DebtKeyWords.income: 'INCOME',
     DebtKeyWords.debt: 'DEBT',
+    DebtKeyWords.savings: 'SAVINGS'
   },
   'ro': {
     DebtKeyWords.addDebt: 'Adauga Datorie',
@@ -26,5 +27,6 @@ const translations = <String, Map<String, String>>{
     DebtKeyWords.totalMonthlyPaymentTitle : 'Rata Lunara ',
     DebtKeyWords.income: 'VENIT',
     DebtKeyWords.debt: 'DATORIE',
+    DebtKeyWords.savings: 'ECONOMII'
   }
 };

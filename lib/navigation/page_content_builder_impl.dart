@@ -3,7 +3,7 @@ import 'package:fire_wealth_flow/screen/dashboard/dashboard.dart';
 import 'package:fire_wealth_flow/screen/debts/screen/debts.dart';
 import 'package:fire_wealth_flow/screen/expenses/expenses.dart';
 import 'package:fire_wealth_flow/screen/investments/screen/investments.dart';
-import 'package:fire_wealth_flow/screen/net_worth/net_worth.dart';
+import 'package:fire_wealth_flow/screen/net_worth/screen/net_worth.dart';
 
 class PageContentBuilderImpl extends PageContentBuilderInterface {
 

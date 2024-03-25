@@ -12,4 +12,5 @@ class DebtKeyWords {
   static const String totalMonthlyPaymentTitle = 'totalMonthlyPaymentTitle';
   static const String income = 'income';
   static const String debt = 'debt';
+  static const String savings = 'savings';
 }

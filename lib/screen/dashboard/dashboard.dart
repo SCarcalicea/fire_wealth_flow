@@ -1,14 +1,18 @@
 import 'package:fire_core_components/fire_core_components.dart';
-import 'package:fire_wealth_flow/commons/functions/fire_progress_calculator.dart';
+import 'package:fire_wealth_flow/commons/functions/fire_progress_indicator_data.dart';
 import 'package:fire_wealth_flow/commons/functions/utils.dart';
 import 'package:fire_wealth_flow/screen/main_screen/screen_data_model/user_settings.dart';
 import 'package:fire_wealth_flow/screen/main_screen/screen_state/auth_state.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../commons/functions/net_worth_data.dart';
 import '../../commons/widgets/user_profile_action.dart';
 import '../debts/i18n/key_words.dart';
 import '../debts/i18n/localizations.dart';
+import '../net_worth/i18n/key_words.dart';
+import '../net_worth/i18n/localizations.dart';
+import '../net_worth/screen_state/asset_state.dart';
 
 class Dashboard extends StatefulWidget {
   const Dashboard({super.key});
@@ -28,13 +32,18 @@ class _Dashboard extends State<Dashboard> {
     TextStyle? progressIndicatorStyle = Theme.of(context).textTheme.titleSmall;
 
     return Consumer<FireAuthState>(builder: (context, fireAuthState, _) {
+      return Consumer<AssetState>(builder: (context, assetState, _)
+      {
 
       UserSettings userSettings = fireAuthState.userSettings!;
       FireProgressCalculator fireProgressCalculator = FireProgressCalculator(userSettings);
       double fireProgressValue = fireProgressCalculator.progressPercentage;
       int firePercentage = (fireProgressValue * 100).floor();
       var localizations = DebtManagementLocalizations.of(context)!;
+      var netWorthLocalizations = NetWorthLocalizations.of(context)!;
       String currency = localizations.translate(DebtKeyWords.currency);
+
+      NetWorthData netWorthData = NetWorthData(fireAuthState.userSettings!, assetState);
 
       return ScrollableScaffold(
           title: Text("DASHBOARD", style: appBarTitleStyle),
@@ -96,15 +105,15 @@ class _Dashboard extends State<Dashboard> {
                           labelStyle: labelMedium,
                           valueStyle: headlineSmall,
                           icon: const Icon(Icons.money),
-                          labelText: "Net Worth",
+                          labelText: netWorthLocalizations.translate(NetWorthKeyWords.netWorthScreenTitle),
                           currency: "$currency ",
-                          value: '10000.0',
+                          value: getCompactFormatter().format(netWorthData.totalNetValue),
                           elevation: 10),
                       CategorySummary(
                           labelStyle: labelMedium,
                           valueStyle: headlineSmall,
                           icon: const Icon(Icons.money_off),
-                          labelText: "Debts",
+                          labelText: localizations.translate(DebtKeyWords.debtManagementScreenTitle),
                           currency: "$currency ",
                           value: getCompactFormatter().format(userSettings.debts.map((element) => element.debt).fold(0.0, (previousValue, element) => previousValue + element)),
                           elevation: 10)
@@ -114,6 +123,7 @@ class _Dashboard extends State<Dashboard> {
               ),
             ))
           ]);
+      });
     });
   }
 }
