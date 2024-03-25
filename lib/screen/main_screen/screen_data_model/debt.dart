@@ -1,5 +1,5 @@
 
-import '../../../commons/utils/db_utils.dart';
+import '../../../commons/utils/dynamic_to_double.dart';
 
 class Debt {
   String title;

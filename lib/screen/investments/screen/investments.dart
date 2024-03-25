@@ -1,6 +1,18 @@
 import 'package:fire_core_components/fire_core_components.dart';
+import 'package:fire_wealth_flow/screen/main_screen/screen_state/auth_state.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_form_builder/flutter_form_builder.dart';
+import 'package:provider/provider.dart';
+import 'package:uuid/uuid.dart';
+
+import '../../../commons/dialogs/investment_dialog.dart';
+import '../../../commons/functions/math_utils.dart';
+import '../i18n/key_words.dart';
+import '../i18n/localizations.dart';
+import '../screen_data_model/investment.dart';
+import '../screen_state/investment_state.dart';
+import '../summarize_investments.dart';
 
 class Investments extends StatefulWidget {
   const Investments({super.key});
@@ -10,118 +22,237 @@ class Investments extends StatefulWidget {
 }
 
 class _Investments extends State<Investments> {
+  SummariseInvestments summariseInvestments = SummariseInvestments();
+  List<Investment> investments = [];
+
   @override
   Widget build(BuildContext context) {
+
     TextStyle? appBarTitleStyle = Theme.of(context).textTheme.displaySmall;
     TextStyle? headlineSmall = Theme.of(context).textTheme.headlineSmall;
     TextStyle? bodySmall = Theme.of(context).textTheme.bodyMedium;
     TextStyle? titleSmall = Theme.of(context).textTheme.titleSmall;
 
-    return ScrollableScaffold(
-      title: Text("INVESTMENTS", style: appBarTitleStyle),
-      headerWidget: Container(
-        color: Theme.of(context).primaryColor,
-        child: RoundedRectangularButton(
-          label: const Text("Add Investment"),
-          action: () {},
-          icon: const Icon(Icons.add),
-        ),
-      ),
-      body: [
-        SingleChildScrollView(
-            child: Column(children: [
-          InvestmentExpenseSummary(
-              textStyle: bodySmall,
-              valueStyle: headlineSmall,
-              gapSize: 100,
-              topMargin: 0,
-              firstText: "Total Invested",
-              firstValue: "3.5k \$",
-              secondText: "Current value",
-              secondValue: "5.2k \$"),
-          IncomeExpenseChart(
-            margins: 20,
-            pieChartSectionData: [
-              PieChartSectionData(
-                  color: Colors.purple,
-                  value: 60.0,
-                  title: "Stock",
-                  titleStyle: titleSmall,
-                  radius: 20.00),
-              PieChartSectionData(
-                  color: Colors.blue,
-                  value: 40.0,
-                  title: "Crypto",
-                  titleStyle: titleSmall,
-                  radius: 20.00)
-            ],
-            pieChartSectionDetails: const [
-              ChartDetail(color: Colors.purple, text: "Stock", isSquare: false),
-              ChartDetail(color: Colors.blue, text: "Crypto", isSquare: false),
-              ChartDetail(
-                  color: Colors.orange, text: "Real estate", isSquare: false),
-              ChartDetail(color: Colors.grey, text: "Other", isSquare: false),
-            ],
-          ),
-          Padding(
-            padding: const EdgeInsets.only(right: 20, left: 20),
-            child: Column(
-              children: [
-                SubcategoryProgressIndicator(
-                    description: Text("Stock", style: bodySmall),
-                    percentage: Text("60%", style: bodySmall),
-                    percentageValue: 0.60,
-                    gapSize: 100,
-                    color: Colors.purple),
-                SubcategoryProgressIndicator(
-                    description: Text("Crypto", style: bodySmall),
-                    percentage: Text("40%", style: bodySmall),
-                    percentageValue: 0.40,
-                    gapSize: 50,
-                    color: Colors.blue),
-                SubcategoryProgressIndicator(
-                    description: Text("Real estate", style: bodySmall),
-                    percentage: Text("0%", style: bodySmall),
-                    percentageValue: 0,
-                    gapSize: 50,
-                    color: Colors.orange),
-                SubcategoryProgressIndicator(
-                    description: Text("Other", style: bodySmall),
-                    percentage: Text("0%", style: bodySmall),
-                    percentageValue: 0,
-                    gapSize: 50,
-                    color: Colors.grey)
-              ],
+    var localizations = InvestmentsManagementLocalizations.of(context)!;
+
+    return Consumer<FireAuthState>(builder: (context, fireAuthState, _) {
+      return Consumer<InvestmentState>(builder: (context, investmentState, _) {
+        investments = investmentState.investments
+            .where((element) => element.createdBy == fireAuthState.userId)
+            .toList();
+
+        summariseInvestments.summarize(investments);
+
+        return ScrollableScaffold(
+          title: Text(localizations.translate(InvestmentsKeyWords.investmentManagementScreenTitle), style: appBarTitleStyle),
+          headerWidget: Container(
+            color: Theme.of(context).primaryColor,
+            child: RoundedRectangularButton(
+              label: Text(localizations.translate(InvestmentsKeyWords.addInvestment)),
+              action: () {
+                manageInvestment(context, Investment.empty(), fireAuthState, false);
+              },
+              icon: const Icon(Icons.add),
             ),
           ),
-          IncomeExpenseListView(
-            modelType: InvestmentModel.type,
-            investmentModels: buildInvestmentModel(context),
-            itemColor: Theme.of(context).cardColor,
-            elevation: 10,
-            margin: 10,
-          )
-        ]))
-      ],
-    );
+          body: [
+            SingleChildScrollView(
+                child: Column(children: [
+              InvestmentExpenseSummary(
+                  textStyle: bodySmall,
+                  valueStyle: headlineSmall,
+                  gapSize: 100,
+                  topMargin: 0,
+                  firstText: localizations.translate(InvestmentsKeyWords.totalInvested),
+                  firstValue: '${getCompactFormatter().format(investmentState.investments.where((element) => element.createdBy == fireAuthState.userId).map((e) => e.amount).fold(0.0, (previousValue, element) => element + previousValue))}'
+                      ' ${localizations.translate(InvestmentsKeyWords.currency)}',
+                  secondText: localizations.translate(InvestmentsKeyWords.currentValue),
+                  secondValue: '${getCompactFormatter().format(investmentState.investments.where((element) => element.createdBy == fireAuthState.userId).map((e) => e.reselValue).fold(0.0, (previousValue, element) => element + previousValue))}'
+                      ' ${localizations.translate(InvestmentsKeyWords.currency)}'),
+              IncomeExpenseChart(
+                margins: 20,
+                pieChartSectionData: [
+                  PieChartSectionData(
+                      color: Colors.purple,
+                      value: twoDigitsDouble(summariseInvestments.stockPercentage),
+                      title: localizations.translate(InvestmentsKeyWords.stock),
+                      titleStyle: titleSmall,
+                      radius: 20.00),
+                  PieChartSectionData(
+                      color: Colors.blue,
+                      value: twoDigitsDouble(summariseInvestments.cryptoPercentage),
+                      title: localizations.translate(InvestmentsKeyWords.crypto),
+                      titleStyle: titleSmall,
+                      radius: 20.00),
+                  PieChartSectionData(
+                      color: Colors.amber,
+                      value: twoDigitsDouble(summariseInvestments.realEstatePercentage),
+                      title: localizations.translate(InvestmentsKeyWords.realEstate),
+                      titleStyle: titleSmall,
+                      radius: 20.00),
+                  PieChartSectionData(
+                      color: Colors.grey,
+                      value: twoDigitsDouble(summariseInvestments.othersPercentage),
+                      title: localizations.translate(InvestmentsKeyWords.other),
+                      titleStyle: titleSmall,
+                      radius: 20.00)
+                ],
+                pieChartSectionDetails: [
+                  ChartDetail(
+                      color: Colors.purple, text: localizations.translate(InvestmentsKeyWords.stock), isSquare: false),
+                  ChartDetail(
+                      color: Colors.blue, text: localizations.translate(InvestmentsKeyWords.crypto), isSquare: false),
+                  ChartDetail(
+                      color: Colors.orange, text: localizations.translate(InvestmentsKeyWords.realEstate), isSquare: false),
+                  ChartDetail(
+                      color: Colors.grey, text: localizations.translate(InvestmentsKeyWords.other), isSquare: false),
+                ],
+              ),
+              Padding(
+                padding: const EdgeInsets.only(right: 20, left: 20),
+                child: Column(
+                  children: [
+                    SubcategoryProgressIndicator(
+                        description: Text("Stock", style: bodySmall),
+                        percentage: Text("${twoDigitsDouble(summariseInvestments.stockPercentage)}%", style: bodySmall),
+                        percentageValue: twoDigitsDouble(summariseInvestments.stockPercentage),
+                        gapSize: 100,
+                        color: Colors.purple),
+                    SubcategoryProgressIndicator(
+                        description: Text("Crypto", style: bodySmall),
+                        percentage: Text("${twoDigitsDouble(summariseInvestments.cryptoPercentage)}%", style: bodySmall),
+                        percentageValue: twoDigitsDouble(summariseInvestments.cryptoPercentage),
+                        gapSize: 50,
+                        color: Colors.blue),
+                    SubcategoryProgressIndicator(
+                        description: Text("Real estate", style: bodySmall),
+                        percentage: Text("${twoDigitsDouble(summariseInvestments.realEstatePercentage)}%", style: bodySmall),
+                        percentageValue: twoDigitsDouble(summariseInvestments.realEstatePercentage),
+                        gapSize: 50,
+                        color: Colors.orange),
+                    SubcategoryProgressIndicator(
+                        description: Text("Other", style: bodySmall),
+                        percentage: Text("${twoDigitsDouble(summariseInvestments.othersPercentage)}%", style: bodySmall),
+                        percentageValue: twoDigitsDouble(summariseInvestments.othersPercentage),
+                        gapSize: 50,
+                        color: Colors.grey)
+                  ],
+                ),
+              ),
+              IncomeExpenseListView(
+                modelType: InvestmentModel.type,
+                investmentModels: buildInvestmentModel(context, investmentState, fireAuthState, localizations),
+                itemColor: Theme.of(context).cardColor,
+                elevation: 10,
+                margin: 10,
+              )
+            ]))
+          ],
+        );
+      });
+    });
   }
 
-  List<InvestmentModel> buildInvestmentModel(BuildContext context) {
+  List<InvestmentModel> buildInvestmentModel(BuildContext context, InvestmentState investmentState, FireAuthState fireAuthState, InvestmentsManagementLocalizations localizations) {
     List<InvestmentModel> investmentModel = [];
 
     TextStyle? headlineSmall = Theme.of(context).textTheme.headlineSmall;
     TextStyle? labelMedium = Theme.of(context).textTheme.labelMedium;
+    List<Investment> investments = investmentState.investments;
 
-    for (int i = 0; i < 5; i++) {
+    for (Investment investment in investments) {
       investmentModel.add(InvestmentModel(
-          action: () {},
-          itemTitle: "Binance",
-          itemDetailsLine1: "Initial value: 1.24k \$",
-          itemDetailsLine2: "Current value: 1.24k \$",
+          action: () {
+            manageInvestment(context, investment, fireAuthState, true);
+          },
+          itemTitle: investment.instrumentName,
+          itemDetailsLine1: '${localizations.translate(InvestmentsKeyWords.investedInitially)}  ${getCompactFormatter().format(investment.amount)} ${localizations.translate(InvestmentsKeyWords.currency)}',
+          itemDetailsLine2: "${localizations.translate(InvestmentsKeyWords.currentValue)}  ${getCompactFormatter().format(investment.reselValue)} ${localizations.translate(InvestmentsKeyWords.currency)}",
           titleStyle: headlineSmall,
           detailsStyle: labelMedium));
     }
 
     return investmentModel;
   }
+
+  void deleteInvestment(
+      Investment investment, InvestmentState investmentState) {
+    investmentState.delete(investment);
+    setState(() {
+      // Update pie chart
+    });
+  }
+
+  Future<void> manageInvestment(BuildContext context, Investment investment,
+      FireAuthState fireAuthState, bool isEditMode) {
+    final localizations = InvestmentsManagementLocalizations.of(context)!;
+    final GlobalKey<FormBuilderState> formKey = GlobalKey<FormBuilderState>();
+
+    return showDialog<void>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(
+              localizations.translate(InvestmentsKeyWords.addInvestmentDialog)),
+          content: SingleChildScrollView(
+            child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      buildInvestmentDialog(localizations, formKey, investment)
+                    ])),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              child: Text(localizations.translate(InvestmentsKeyWords.cancel)),
+            ),
+            Consumer<InvestmentState>(builder: (context, investmentState, _) {
+              return TextButton(
+                onPressed: () {
+                  deleteInvestment(investment, investmentState);
+                  Navigator.pop(context);
+                },
+                child: Text(localizations.translate(InvestmentsKeyWords.delete)),
+              );
+            }),
+            Consumer<InvestmentState>(builder: (context, investmentState, _) {
+              return TextButton(
+                onPressed: () {
+                  if (formKey.currentState!.saveAndValidate()) {
+                    Map<String, dynamic> data = formKey.currentState!.value;
+
+                    Investment newInvestment = Investment(
+                        createdBy: fireAuthState.userId!,
+                        uuid: isEditMode ? investment.uuid : const Uuid().v4(),
+                        type: InvestmentType.values.firstWhere(
+                                (element) => element.name == data['type']),
+                        amount: double.parse(data['amount']),
+                        reselValue: double.parse(data['reselValue']),
+                        instrumentName: data['instrumentName']);
+
+                    if (newInvestment != Investment.empty()) {
+                      isEditMode
+                          ? investmentState.update(newInvestment)
+                          : investmentState.create(newInvestment);
+                    }
+
+                    Navigator.pop(context);
+                  }
+                },
+                child: Text(isEditMode
+                    ? localizations.translate(InvestmentsKeyWords.edit)
+                    : localizations.translate(InvestmentsKeyWords.add)),
+              );
+            }),
+          ],
+        );
+      },
+    );
+  }
+
 }

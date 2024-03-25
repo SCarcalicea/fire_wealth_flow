@@ -1,4 +1,6 @@
 import 'package:fire_wealth_flow/screen/debts/i18n/localizations_delegate.dart';
+import 'package:fire_wealth_flow/screen/investments/i18n/localizations_delegate.dart';
+import 'package:fire_wealth_flow/screen/investments/screen_state/investment_state.dart';
 import 'package:fire_wealth_flow/screen/main_screen/firebase_i18n/firebase_delegate.dart';
 import 'package:fire_wealth_flow/screen/main_screen/i18n/localizations_delegate.dart';
 import 'package:fire_wealth_flow/screen/main_screen/screen/authentication.dart';
@@ -27,7 +29,8 @@ Future<void> main() async {
             ChangeNotifierProvider(create: (context) => ThemeModel()),
             ChangeNotifierProvider(create: (context) => PageContentBuilderImpl()),
             ChangeNotifierProvider(create: (context) => FireAuthState()),
-            ChangeNotifierProvider(create: (context) => AssetState())
+            ChangeNotifierProvider(create: (context) => AssetState()),
+            ChangeNotifierProvider(create: (context) => InvestmentState())
           ],
           builder: ((context, child) => const FireWealthFlow())
       )
@@ -60,6 +63,7 @@ class FireWealthFlow extends StatelessWidget {
           const MainScreenLocalizationsDelegate(),
           const DebtManagementLocalizationsDelegate(),
           const NetWorthLocalizationsDelegate(),
+          const InvestmentsManagementLocalizationsDelegate(),
           FlutterFireUIRoLocalizationsDelegate(),
           FormBuilderLocalizations.delegate,
           FirebaseUILocalizations.delegate,

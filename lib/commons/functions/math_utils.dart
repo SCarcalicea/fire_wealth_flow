@@ -8,3 +8,7 @@ double calculatePercentage(double x, double y) {
   double percentage = (x / y) * 100;
   return double.parse(percentage.toStringAsFixed(2));
 }
+
+double twoDigitsDouble(double value) {
+  return double.parse(value.toStringAsFixed(2));
+}

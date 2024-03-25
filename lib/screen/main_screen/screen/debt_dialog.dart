@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 
-import '../../../commons/functions/debt_util.dart';
+import '../../../commons/dialogs/debt_dialog.dart';
 import '../i18n/key_words.dart';
 import '../i18n/localizations.dart';
 import '../screen_data_model/debt.dart';

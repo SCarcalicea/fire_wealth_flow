@@ -8,9 +8,10 @@ import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:provider/provider.dart';
 import 'package:uuid/uuid.dart';
 
-import '../../../commons/functions/utils.dart';
-import '../../../commons/utils/asset_util.dart';
+import '../../../commons/functions/math_utils.dart';
+import '../../../commons/dialogs/asset_dialog.dart';
 import '../../debts/i18n/localizations.dart';
+import '../../main_screen/i18n/key_words.dart';
 import '../../main_screen/screen_data_model/user_settings.dart';
 import '../i18n/key_words.dart';
 import '../i18n/localizations.dart';
@@ -25,10 +26,8 @@ class NetWorth extends StatefulWidget {
 }
 
 class _NetWorth extends State<NetWorth> {
-
   @override
   Widget build(BuildContext context) {
-
     TextStyle? appBarTitleStyle = Theme.of(context).textTheme.displaySmall;
     TextStyle? headlineSmall = Theme.of(context).textTheme.headlineSmall;
     TextStyle? bodySmall = Theme.of(context).textTheme.bodyMedium;
@@ -38,12 +37,12 @@ class _NetWorth extends State<NetWorth> {
     var debtLocalizations = DebtManagementLocalizations.of(context)!;
 
     return Consumer<FireAuthState>(builder: (context, fireAuthState, _) {
-      return Consumer<AssetState>(builder: (context, assetState, _)
-      {
-
-        NetWorthData netWorthData = NetWorthData(fireAuthState.userSettings!, assetState);
+      return Consumer<AssetState>(builder: (context, assetState, _) {
+        NetWorthData netWorthData =
+            NetWorthData(fireAuthState.userSettings!, assetState);
         UserSettings userInitialSettings = fireAuthState.userSettings!;
-        double savings = 1.0; // TODO: Calculate the savings based on expenses, average savings expenses for each month for the last 6 months
+        double savings =
+            1.0; // TODO: Calculate the savings based on expenses, average savings expenses for each month for the last 6 months
         double debt = userInitialSettings.debts
             .map((element) => element.payment)
             .fold(0.0, (previousValue, element) => previousValue + element);
@@ -56,9 +55,7 @@ class _NetWorth extends State<NetWorth> {
               localizations.translate(NetWorthKeyWords.netWorthScreenTitle),
               style: appBarTitleStyle),
           headerWidget: Container(
-            color: Theme
-                .of(context)
-                .primaryColor,
+            color: Theme.of(context).primaryColor,
             child: RoundedRectangularButton(
               label: Text(localizations.translate(NetWorthKeyWords.addWealth)),
               action: () {
@@ -70,16 +67,20 @@ class _NetWorth extends State<NetWorth> {
           body: [
             SingleChildScrollView(
                 child: Column(children: [
-                  InvestmentExpenseSummary(
-                      textStyle: bodySmall,
-                      valueStyle: headlineSmall,
-                      gapSize: 100,
-                      topMargin: 0,
-                      firstText: localizations.translate(NetWorthKeyWords.totalAssetValue),
-                      firstValue: "${getCompactFormatter().format(netWorthData.totalGrossValue)} $currency",
-                      secondText: localizations.translate(NetWorthKeyWords.totalNetWorth),
-                      secondValue: "${getCompactFormatter().format(netWorthData.totalNetValue)} $currency"),
-                ])),
+              InvestmentExpenseSummary(
+                  textStyle: bodySmall,
+                  valueStyle: headlineSmall,
+                  gapSize: 100,
+                  topMargin: 0,
+                  firstText:
+                      localizations.translate(NetWorthKeyWords.totalAssetValue),
+                  firstValue:
+                      "${getCompactFormatter().format(netWorthData.totalGrossValue)} $currency",
+                  secondText:
+                      localizations.translate(NetWorthKeyWords.totalNetWorth),
+                  secondValue:
+                      "${getCompactFormatter().format(netWorthData.totalNetValue)} $currency"),
+            ])),
             IncomeExpenseChart(
               pieChartSectionData: [
                 PieChartSectionData(
@@ -97,9 +98,13 @@ class _NetWorth extends State<NetWorth> {
               ],
               pieChartSectionDetails: [
                 ChartDetail(
-                    color: Colors.purple, text: debtLocalizations.translate(DebtKeyWords.income), isSquare: false),
+                    color: Colors.purple,
+                    text: debtLocalizations.translate(DebtKeyWords.income),
+                    isSquare: false),
                 ChartDetail(
-                    color: Colors.blue, text: debtLocalizations.translate(DebtKeyWords.savings), isSquare: false),
+                    color: Colors.blue,
+                    text: debtLocalizations.translate(DebtKeyWords.savings),
+                    isSquare: false),
               ],
             ),
             Padding(
@@ -107,14 +112,19 @@ class _NetWorth extends State<NetWorth> {
               child: Column(
                 children: [
                   SubcategoryProgressIndicator(
-                      description: Text(debtLocalizations.translate(DebtKeyWords.income), style: bodySmall),
+                      description: Text(
+                          debtLocalizations.translate(DebtKeyWords.income),
+                          style: bodySmall),
                       percentage: Text("$incomePercentage %", style: bodySmall),
                       percentageValue: 0.60,
                       gapSize: 50,
                       color: Colors.purple),
                   SubcategoryProgressIndicator(
-                      description: Text(debtLocalizations.translate(DebtKeyWords.savings), style: bodySmall),
-                      percentage: Text("$savingsPercentage %", style: bodySmall),
+                      description: Text(
+                          debtLocalizations.translate(DebtKeyWords.savings),
+                          style: bodySmall),
+                      percentage:
+                          Text("$savingsPercentage %", style: bodySmall),
                       percentageValue: 0.40,
                       gapSize: 50,
                       color: Colors.blue)
@@ -123,10 +133,9 @@ class _NetWorth extends State<NetWorth> {
             ),
             IncomeExpenseListView(
               modelType: InvestmentModel.type,
-              investmentModels: buildInvestmentModel(netWorthData, currency, localizations, fireAuthState),
-              itemColor: Theme
-                  .of(context)
-                  .cardColor,
+              investmentModels: buildInvestmentModel(
+                  netWorthData, currency, localizations, fireAuthState),
+              itemColor: Theme.of(context).cardColor,
               elevation: 10,
               margin: 10,
             ),
@@ -136,7 +145,11 @@ class _NetWorth extends State<NetWorth> {
     });
   }
 
-  List<InvestmentModel> buildInvestmentModel(NetWorthData netWorthData, String currency, NetWorthLocalizations localizations, FireAuthState fireAuthState) {
+  List<InvestmentModel> buildInvestmentModel(
+      NetWorthData netWorthData,
+      String currency,
+      NetWorthLocalizations localizations,
+      FireAuthState fireAuthState) {
     List<InvestmentModel> investmentModel = [];
 
     TextStyle? headlineSmall = Theme.of(context).textTheme.headlineSmall;
@@ -145,14 +158,17 @@ class _NetWorth extends State<NetWorth> {
     for (Asset asset in netWorthData.allAssets) {
       investmentModel.add(InvestmentModel(
           action: () {
-            asset.uuid == asset.createdBy ? null :
-            manageAssets(context, asset, fireAuthState, true);
+            asset.uuid == asset.createdBy
+                ? null
+                : manageAssets(context, asset, fireAuthState, true);
           },
           titleStyle: headlineSmall,
           detailsStyle: labelMedium,
           itemTitle: asset.title,
-          itemDetailsLine1: "${localizations.translate(NetWorthKeyWords.assetValue)} ${getCompactFormatter().format(asset.value)} $currency",
-          itemDetailsLine2: "${localizations.translate(NetWorthKeyWords.assetMonthlyIncome)} ${getCompactFormatter().format(asset.monthlyIncome)} $currency"));
+          itemDetailsLine1:
+              "${localizations.translate(NetWorthKeyWords.assetValue)} ${getCompactFormatter().format(asset.value)} $currency",
+          itemDetailsLine2:
+              "${localizations.translate(NetWorthKeyWords.assetMonthlyIncome)} ${getCompactFormatter().format(asset.monthlyIncome)} $currency"));
     }
 
     return investmentModel;
@@ -163,8 +179,8 @@ void deleteAsset(Asset asset, AssetState assetState) {
   assetState.delete(asset);
 }
 
-Future<void> manageAssets(
-    BuildContext context, Asset asset, FireAuthState fireAuthState, bool isEditMode) {
+Future<void> manageAssets(BuildContext context, Asset asset,
+    FireAuthState fireAuthState, bool isEditMode) {
   final localizations = NetWorthLocalizations.of(context)!;
   final GlobalKey<FormBuilderState> formKey = GlobalKey<FormBuilderState>();
   UserSettings userSettings = fireAuthState.userSettings!;
@@ -180,9 +196,7 @@ Future<void> manageAssets(
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    buildAssetDialog(localizations, formKey, asset)
-                  ])),
+                  children: [buildAssetDialog(localizations, formKey, asset)])),
         ),
         actions: [
           TextButton(
@@ -191,6 +205,15 @@ Future<void> manageAssets(
             },
             child: Text(localizations.translate(NetWorthKeyWords.cancel)),
           ),
+          Consumer<AssetState>(builder: (context, assetState, _) {
+            return TextButton(
+              onPressed: () {
+                deleteAsset(asset, assetState);
+                Navigator.pop(context);
+              },
+              child: Text(localizations.translate(NetWorthKeyWords.delete)),
+            );
+          }),
           Consumer<AssetState>(builder: (context, assetState, _) {
             return TextButton(
               onPressed: () {

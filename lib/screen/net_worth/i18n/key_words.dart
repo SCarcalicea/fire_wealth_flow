@@ -18,6 +18,7 @@ class NetWorthKeyWords {
   static const String cancel = 'cancel';
   static const String add = 'add';
   static const String edit = 'edit';
+  static const String delete = 'delete';
 
   static const String currentAssets = 'currentAssets';
 
