@@ -27,7 +27,6 @@ class _Investments extends State<Investments> {
 
   @override
   Widget build(BuildContext context) {
-
     TextStyle? appBarTitleStyle = Theme.of(context).textTheme.displaySmall;
     TextStyle? headlineSmall = Theme.of(context).textTheme.headlineSmall;
     TextStyle? bodySmall = Theme.of(context).textTheme.bodyMedium;
@@ -44,13 +43,18 @@ class _Investments extends State<Investments> {
         summariseInvestments.summarize(investments);
 
         return ScrollableScaffold(
-          title: Text(localizations.translate(InvestmentsKeyWords.investmentManagementScreenTitle), style: appBarTitleStyle),
+          title: Text(
+              localizations.translate(
+                  InvestmentsKeyWords.investmentManagementScreenTitle),
+              style: appBarTitleStyle),
           headerWidget: Container(
             color: Theme.of(context).primaryColor,
             child: RoundedRectangularButton(
-              label: Text(localizations.translate(InvestmentsKeyWords.addInvestment)),
+              label: Text(
+                  localizations.translate(InvestmentsKeyWords.addInvestment)),
               action: () {
-                manageInvestment(context, Investment.empty(), fireAuthState, false);
+                manageInvestment(
+                    context, Investment.empty(), fireAuthState, false);
               },
               icon: const Icon(Icons.add),
             ),
@@ -63,49 +67,68 @@ class _Investments extends State<Investments> {
                   valueStyle: headlineSmall,
                   gapSize: 100,
                   topMargin: 0,
-                  firstText: localizations.translate(InvestmentsKeyWords.totalInvested),
-                  firstValue: '${getCompactFormatter().format(investmentState.investments.where((element) => element.createdBy == fireAuthState.userId).map((e) => e.amount).fold(0.0, (previousValue, element) => element + previousValue))}'
+                  firstText: localizations
+                      .translate(InvestmentsKeyWords.totalInvested),
+                  firstValue:
+                      '${getCompactFormatter().format(investmentState.investments.where((element) => element.createdBy == fireAuthState.userId).map((e) => e.amount).fold(0.0, (previousValue, element) => element + previousValue))}'
                       ' ${localizations.translate(InvestmentsKeyWords.currency)}',
-                  secondText: localizations.translate(InvestmentsKeyWords.currentValue),
-                  secondValue: '${getCompactFormatter().format(investmentState.investments.where((element) => element.createdBy == fireAuthState.userId).map((e) => e.reselValue).fold(0.0, (previousValue, element) => element + previousValue))}'
+                  secondText:
+                      localizations.translate(InvestmentsKeyWords.currentValue),
+                  secondValue:
+                      '${getCompactFormatter().format(investmentState.investments.where((element) => element.createdBy == fireAuthState.userId).map((e) => e.reselValue).fold(0.0, (previousValue, element) => element + previousValue))}'
                       ' ${localizations.translate(InvestmentsKeyWords.currency)}'),
               IncomeExpenseChart(
                 margins: 20,
                 pieChartSectionData: [
                   PieChartSectionData(
                       color: Colors.purple,
-                      value: twoDigitsDouble(summariseInvestments.stockPercentage),
+                      value:
+                          twoDigitsDouble(summariseInvestments.stockPercentage),
                       title: localizations.translate(InvestmentsKeyWords.stock),
                       titleStyle: titleSmall,
                       radius: 20.00),
                   PieChartSectionData(
                       color: Colors.blue,
-                      value: twoDigitsDouble(summariseInvestments.cryptoPercentage),
-                      title: localizations.translate(InvestmentsKeyWords.crypto),
+                      value: twoDigitsDouble(
+                          summariseInvestments.cryptoPercentage),
+                      title:
+                          localizations.translate(InvestmentsKeyWords.crypto),
                       titleStyle: titleSmall,
                       radius: 20.00),
                   PieChartSectionData(
                       color: Colors.amber,
-                      value: twoDigitsDouble(summariseInvestments.realEstatePercentage),
-                      title: localizations.translate(InvestmentsKeyWords.realEstate),
+                      value: twoDigitsDouble(
+                          summariseInvestments.realEstatePercentage),
+                      title: localizations
+                          .translate(InvestmentsKeyWords.realEstate),
                       titleStyle: titleSmall,
                       radius: 20.00),
                   PieChartSectionData(
                       color: Colors.grey,
-                      value: twoDigitsDouble(summariseInvestments.othersPercentage),
+                      value: twoDigitsDouble(
+                          summariseInvestments.othersPercentage),
                       title: localizations.translate(InvestmentsKeyWords.other),
                       titleStyle: titleSmall,
                       radius: 20.00)
                 ],
                 pieChartSectionDetails: [
                   ChartDetail(
-                      color: Colors.purple, text: localizations.translate(InvestmentsKeyWords.stock), isSquare: false),
+                      color: Colors.purple,
+                      text: localizations.translate(InvestmentsKeyWords.stock),
+                      isSquare: false),
                   ChartDetail(
-                      color: Colors.blue, text: localizations.translate(InvestmentsKeyWords.crypto), isSquare: false),
+                      color: Colors.blue,
+                      text: localizations.translate(InvestmentsKeyWords.crypto),
+                      isSquare: false),
                   ChartDetail(
-                      color: Colors.orange, text: localizations.translate(InvestmentsKeyWords.realEstate), isSquare: false),
+                      color: Colors.orange,
+                      text: localizations
+                          .translate(InvestmentsKeyWords.realEstate),
+                      isSquare: false),
                   ChartDetail(
-                      color: Colors.grey, text: localizations.translate(InvestmentsKeyWords.other), isSquare: false),
+                      color: Colors.grey,
+                      text: localizations.translate(InvestmentsKeyWords.other),
+                      isSquare: false),
                 ],
               ),
               Padding(
@@ -113,27 +136,48 @@ class _Investments extends State<Investments> {
                 child: Column(
                   children: [
                     SubcategoryProgressIndicator(
-                        description: Text("Stock", style: bodySmall),
-                        percentage: Text("${twoDigitsDouble(summariseInvestments.stockPercentage)}%", style: bodySmall),
-                        percentageValue: twoDigitsDouble(summariseInvestments.stockPercentage),
+                        description: Text(
+                            localizations.translate(InvestmentsKeyWords.stock),
+                            style: bodySmall),
+                        percentage: Text(
+                            "${twoDigitsDouble(summariseInvestments.stockPercentage)}%",
+                            style: bodySmall),
+                        percentageValue: twoDigitsDouble(
+                            summariseInvestments.stockPercentage),
                         gapSize: 100,
                         color: Colors.purple),
                     SubcategoryProgressIndicator(
-                        description: Text("Crypto", style: bodySmall),
-                        percentage: Text("${twoDigitsDouble(summariseInvestments.cryptoPercentage)}%", style: bodySmall),
-                        percentageValue: twoDigitsDouble(summariseInvestments.cryptoPercentage),
+                        description: Text(
+                            localizations.translate(InvestmentsKeyWords.crypto),
+                            style: bodySmall),
+                        percentage: Text(
+                            "${twoDigitsDouble(summariseInvestments.cryptoPercentage)}%",
+                            style: bodySmall),
+                        percentageValue: twoDigitsDouble(
+                            summariseInvestments.cryptoPercentage),
                         gapSize: 50,
                         color: Colors.blue),
                     SubcategoryProgressIndicator(
-                        description: Text("Real estate", style: bodySmall),
-                        percentage: Text("${twoDigitsDouble(summariseInvestments.realEstatePercentage)}%", style: bodySmall),
-                        percentageValue: twoDigitsDouble(summariseInvestments.realEstatePercentage),
+                        description: Text(
+                            localizations
+                                .translate(InvestmentsKeyWords.realEstate),
+                            style: bodySmall),
+                        percentage: Text(
+                            "${twoDigitsDouble(summariseInvestments.realEstatePercentage)}%",
+                            style: bodySmall),
+                        percentageValue: twoDigitsDouble(
+                            summariseInvestments.realEstatePercentage),
                         gapSize: 50,
                         color: Colors.orange),
                     SubcategoryProgressIndicator(
-                        description: Text("Other", style: bodySmall),
-                        percentage: Text("${twoDigitsDouble(summariseInvestments.othersPercentage)}%", style: bodySmall),
-                        percentageValue: twoDigitsDouble(summariseInvestments.othersPercentage),
+                        description: Text(
+                            localizations.translate(InvestmentsKeyWords.other),
+                            style: bodySmall),
+                        percentage: Text(
+                            "${twoDigitsDouble(summariseInvestments.othersPercentage)}%",
+                            style: bodySmall),
+                        percentageValue: twoDigitsDouble(
+                            summariseInvestments.othersPercentage),
                         gapSize: 50,
                         color: Colors.grey)
                   ],
@@ -141,7 +185,8 @@ class _Investments extends State<Investments> {
               ),
               IncomeExpenseListView(
                 modelType: InvestmentModel.type,
-                investmentModels: buildInvestmentModel(context, investmentState, fireAuthState, localizations),
+                investmentModels: buildInvestmentModel(
+                    context, investmentState, fireAuthState, localizations),
                 itemColor: Theme.of(context).cardColor,
                 elevation: 10,
                 margin: 10,
@@ -153,21 +198,28 @@ class _Investments extends State<Investments> {
     });
   }
 
-  List<InvestmentModel> buildInvestmentModel(BuildContext context, InvestmentState investmentState, FireAuthState fireAuthState, InvestmentsManagementLocalizations localizations) {
+  List<InvestmentModel> buildInvestmentModel(
+      BuildContext context,
+      InvestmentState investmentState,
+      FireAuthState fireAuthState,
+      InvestmentsManagementLocalizations localizations) {
     List<InvestmentModel> investmentModel = [];
 
     TextStyle? headlineSmall = Theme.of(context).textTheme.headlineSmall;
     TextStyle? labelMedium = Theme.of(context).textTheme.labelMedium;
-    List<Investment> investments = investmentState.investments;
 
+    List<Investment> investments = investmentState.investments;
     for (Investment investment in investments) {
+      double potentialGain = (investment.amount * 0.07) / 12;
       investmentModel.add(InvestmentModel(
           action: () {
             manageInvestment(context, investment, fireAuthState, true);
           },
           itemTitle: investment.instrumentName,
-          itemDetailsLine1: '${localizations.translate(InvestmentsKeyWords.investedInitially)}  ${getCompactFormatter().format(investment.amount)} ${localizations.translate(InvestmentsKeyWords.currency)}',
-          itemDetailsLine2: "${localizations.translate(InvestmentsKeyWords.currentValue)}  ${getCompactFormatter().format(investment.reselValue)} ${localizations.translate(InvestmentsKeyWords.currency)}",
+          itemDetailsLine1:
+              '${localizations.translate(InvestmentsKeyWords.investedInitially)}  ${getCompactFormatter().format(investment.amount)} ${localizations.translate(InvestmentsKeyWords.currency)}',
+          itemDetailsLine2:
+              "${localizations.translate(InvestmentsKeyWords.potentialGain)}  ${getCompactFormatter().format(potentialGain)} ${localizations.translate(InvestmentsKeyWords.currency)}",
           titleStyle: headlineSmall,
           detailsStyle: labelMedium));
     }
@@ -211,15 +263,17 @@ class _Investments extends State<Investments> {
               },
               child: Text(localizations.translate(InvestmentsKeyWords.cancel)),
             ),
-            Consumer<InvestmentState>(builder: (context, investmentState, _) {
-              return TextButton(
-                onPressed: () {
-                  deleteInvestment(investment, investmentState);
-                  Navigator.pop(context);
-                },
-                child: Text(localizations.translate(InvestmentsKeyWords.delete)),
-              );
-            }),
+            if (isEditMode)
+              Consumer<InvestmentState>(builder: (context, investmentState, _) {
+                return TextButton(
+                  onPressed: () {
+                    deleteInvestment(investment, investmentState);
+                    Navigator.pop(context);
+                  },
+                  child:
+                      Text(localizations.translate(InvestmentsKeyWords.delete)),
+                );
+              }),
             Consumer<InvestmentState>(builder: (context, investmentState, _) {
               return TextButton(
                 onPressed: () {
@@ -230,7 +284,7 @@ class _Investments extends State<Investments> {
                         createdBy: fireAuthState.userId!,
                         uuid: isEditMode ? investment.uuid : const Uuid().v4(),
                         type: InvestmentType.values.firstWhere(
-                                (element) => element.name == data['type']),
+                            (element) => element.name == data['type']),
                         amount: double.parse(data['amount']),
                         reselValue: double.parse(data['reselValue']),
                         instrumentName: data['instrumentName']);
@@ -254,5 +308,4 @@ class _Investments extends State<Investments> {
       },
     );
   }
-
 }

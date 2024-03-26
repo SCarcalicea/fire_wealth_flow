@@ -21,6 +21,9 @@ class FireAuthState extends ChangeNotifier {
   String? _userId;
   String? get userId => _userId;
 
+  String? _userName;
+  String? get userName => _userName;
+
   StreamSubscription<QuerySnapshot>? _userSettingsSubscription;
   UserSettings? get userSettings => userSettingsList.firstWhereOrNull((element) => element.userId == _userId);
   List<UserSettings> userSettingsList = [];
@@ -31,6 +34,7 @@ class FireAuthState extends ChangeNotifier {
       if (user != null) {
         _loggedIn = true;
         _userId = user.uid;
+        _userName = user.displayName;
       } else {
         _loggedIn = false;
       }

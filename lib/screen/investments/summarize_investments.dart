@@ -14,6 +14,10 @@ class SummariseInvestments {
         .fold(0, (value, element) => value + element);
 
     if (totalInvested == 0) {
+      stockPercentage = 0;
+      cryptoPercentage = 0;
+      realEstatePercentage = 0;
+      othersPercentage = 0;
       return;
     }
 

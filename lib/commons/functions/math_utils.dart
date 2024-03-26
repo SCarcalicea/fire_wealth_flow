@@ -5,6 +5,10 @@ NumberFormat getCompactFormatter() {
 }
 
 double calculatePercentage(double x, double y) {
+  if (y == 0) {
+    return 100;
+  }
+
   double percentage = (x / y) * 100;
   return double.parse(percentage.toStringAsFixed(2));
 }

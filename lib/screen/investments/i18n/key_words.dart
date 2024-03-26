@@ -10,7 +10,7 @@ class InvestmentsKeyWords {
   static const String delete = 'delete';
   static const String addInvestmentDialog = 'addAssetDialog';
   static const String tooltipWealth = 'tooltipWealth';
-  static const String leadingText = 'leadingText';
+  static const String potentialGain = 'leadingText';
   static const String investmentTitle = 'investmentTitle';
   static const String investmentValue = 'investmentValue';
   static const String totalInvested = 'totalInvested';

@@ -37,8 +37,9 @@ class _Debts extends State<Debts> {
       double debt = userInitialSettings.debts
           .map((element) => element.payment)
           .fold(0.0, (previousValue, element) => previousValue + element);
-      double incomePercentage = calculatePercentage(debt, income);
-      double debtPercentage = 100 - incomePercentage;
+
+      double debtPercentageOfIncome = calculatePercentage(debt, income);
+      double incomePercentage = 100 - debtPercentageOfIncome;
       String currency = localizations.translate(DebtKeyWords.currency);
 
       return ScrollableScaffold(
@@ -82,7 +83,7 @@ class _Debts extends State<Debts> {
                   radius: 20.00),
               PieChartSectionData(
                   color: Colors.blueAccent,
-                  value: debtPercentage,
+                  value: debtPercentageOfIncome,
                   title: localizations.translate(DebtKeyWords.debt),
                   titleStyle: titleSmall,
                   radius: 20.00)
@@ -114,8 +115,8 @@ class _Debts extends State<Debts> {
                     description: Text(
                         localizations.translate(DebtKeyWords.debt),
                         style: bodySmall),
-                    percentage: Text("$debtPercentage%", style: bodySmall),
-                    percentageValue: debtPercentage,
+                    percentage: Text("$debtPercentageOfIncome %", style: bodySmall),
+                    percentageValue: debtPercentageOfIncome,
                     gapSize: 50,
                     color: Colors.blueAccent),
               ],
@@ -196,14 +197,15 @@ Future<void> manageDebt(BuildContext context, Debt debt,
             },
             child: Text(localizations.translate(KeyWords.cancel)),
           ),
-          TextButton(
-            onPressed: () {
-              userSettings.debts.remove(debt);
-              fireAuthState.update(userSettings);
-              Navigator.pop(context);
-            },
-            child: Text(localizations.translate(KeyWords.delete)),
-          ),
+          if (isEditMode)
+            TextButton(
+              onPressed: () {
+                userSettings.debts.remove(debt);
+                fireAuthState.update(userSettings);
+                Navigator.pop(context);
+              },
+              child: Text(localizations.translate(KeyWords.delete)),
+            ),
           TextButton(
             onPressed: () {
               if (formKey.currentState!.saveAndValidate()) {

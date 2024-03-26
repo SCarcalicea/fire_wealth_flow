@@ -23,7 +23,6 @@ class FireProgressCalculator {
     if (_toDouble(userSettings!.monthlyExpenses) == 0) {
       return 0.0;
     }
-
     initialMonthlyExpenses = _toDouble(userSettings.monthlyExpenses);
     debtPayments =
     userSettings.debts.fold(0.0, (value, element) => value + element.payment);
@@ -41,6 +40,7 @@ class FireProgressCalculator {
     passiveIncome = _toDouble(userSettings.passiveIncome);
     passiveIncomeFromDebt =
     userSettings.debts.fold(0.0, (value, element) => value + element.income);
+
     progressPercentage =
         (passiveIncome + passiveIncomeFromDebt) / monthlyIncomeFromFire;
 

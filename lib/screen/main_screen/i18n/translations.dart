@@ -32,7 +32,11 @@ const translations = <String, Map<String, String>> {
     KeyWords.addDebtDialogTitle : 'Add debt details',
     KeyWords.debtResellValue : 'Resale value',
     KeyWords.debtResellValueTooltip : 'Income from other sources other than debts...',
-    KeyWords.progressIndicatorText : 'Financial Independence Progress'
+    KeyWords.progressIndicatorText : 'Financial Independence Progress',
+    KeyWords.monthlyIncome : 'MONTHLY INCOME',
+    KeyWords.fireNumber : 'F.I.R.E. AMOUNT',
+    KeyWords.nerWorth : 'NET WORTH',
+    KeyWords.welcome : 'Welcome '
   },
   'ro' : {
     KeyWords.title : 'Fără Îngrijorări, Revenire Entuziastă',
@@ -64,6 +68,10 @@ const translations = <String, Map<String, String>> {
     KeyWords.delete : 'Sterge',
     KeyWords.addDebtDialogTitle : 'Adauga detalii credit',
     KeyWords.debtResellValue : 'Valoare revanzare',
-    KeyWords.progressIndicatorText : 'Progres Independenta Financiara'
+    KeyWords.progressIndicatorText : 'Progres Independenta Financiara',
+    KeyWords.monthlyIncome : 'VENIT LUNAR',
+    KeyWords.fireNumber : 'SUMA F.I.R.E.',
+    KeyWords.nerWorth : 'VALOARE NETA',
+    KeyWords.welcome : 'Bun Venit '
   }
 };

@@ -1,8 +1,11 @@
+import 'package:fire_wealth_flow/screen/expenses/screen_state/state.dart';
 import 'package:fire_wealth_flow/screen/net_worth/screen_state/asset_state.dart';
 
+import '../../screen/expenses/screen_data_model/transaction.dart';
 import '../../screen/main_screen/screen_data_model/user_settings.dart';
 import '../../screen/net_worth/screen_data_model/asset.dart';
 import '../utils/debt_to_asset.dart';
+import 'math_utils.dart';
 
 class NetWorthData {
 
@@ -10,11 +13,17 @@ class NetWorthData {
   double totalNetValue = 0.0;
   List<Asset> allAssets = [];
 
-  NetWorthData(UserSettings userInitialSettings, AssetState assetState) {
-    _calculate(userInitialSettings, assetState);
+  double savings = 0.0;
+  double income = 0.0;
+
+  double incomePercentage = 0.0;
+  double savingsPercentage = 0.0;
+
+  NetWorthData(IncomeExpensesState incomeExpensesState, UserSettings userInitialSettings, AssetState assetState) {
+    _calculate(incomeExpensesState, userInitialSettings, assetState);
   }
 
-  void _calculate(UserSettings userInitialSettings, AssetState assetState) {
+  void _calculate(IncomeExpensesState incomeExpensesState, UserSettings userInitialSettings, AssetState assetState) {
     List<Asset> assets = assetState.asset
         .where((element) => element.createdBy == userInitialSettings.userId)
         .toList();
@@ -28,31 +37,36 @@ class NetWorthData {
     totalGrossValue = userInitialSettings.debts
         .map((debt) => debt.debtReselValue)
         .fold(0, (previousValue, element) => element + previousValue);
+
     double totalDebtValue = userInitialSettings.debts
         .map((debt) => debt.debt)
         .fold(0, (previousValue, element) => element + previousValue);
 
-    double totalMonthlyIncome = userInitialSettings.debts
-        .map((debt) => debt.income)
-        .fold(0, (previousValue, element) => element + previousValue);
-    double totalMonthlyExpenses = userInitialSettings.debts
-        .map((debt) => debt.payment)
-        .fold(0, (previousValue, element) => element + previousValue);
-
-    double totalIncomeFromAssets = assets
-        .map((asset) => asset.monthlyIncome)
-        .fold(0, (previousValue, element) => element + previousValue);
     double totalAssetValue = assets
         .map((asset) => asset.value)
         .fold(0, (previousValue, element) => element + previousValue);
+
     totalGrossValue += totalAssetValue;
 
-    double totalIncome = totalMonthlyIncome +
-        double.parse(userInitialSettings.activeIncome) +
-        double.parse(userInitialSettings.passiveIncome) +
-        totalIncomeFromAssets;
-    double totalExpenses = totalMonthlyExpenses +
-        double.parse(userInitialSettings.monthlyExpenses);
+    savings = incomeExpensesState.transactions
+        .where((element) => element.type == TransactionType.expense)
+        .where((element) => element.expenseType == ExpenseType.savings)
+        .map((e) => e.amount)
+        .fold(0.0, (previousValue, element) => previousValue + element);
+
+    income = incomeExpensesState.transactions
+        .where((element) => element.type == TransactionType.income)
+        .where((element) => element.incomeType == IncomeType.active || element.incomeType == IncomeType.passive)
+        .map((e) => e.amount)
+        .fold(0.0, (previousValue, element) => previousValue + element);
+
+    if (savings == 0.0 && income == 0.0) {
+      incomePercentage = 0.0;
+      savingsPercentage = 0.0;
+    } else {
+      incomePercentage = calculatePercentage(savings, income);
+      savingsPercentage = 100 - incomePercentage;
+    }
 
     totalNetValue = totalGrossValue - totalDebtValue;
   }

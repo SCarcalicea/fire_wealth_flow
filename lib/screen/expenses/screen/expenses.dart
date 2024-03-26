@@ -1,0 +1,248 @@
+import 'package:fire_core_components/fire_core_components.dart';
+import 'package:fire_wealth_flow/screen/main_screen/screen_state/auth_state.dart';
+import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../../../commons/functions/math_utils.dart';
+import '../../expenses/i18n/key_words.dart';
+import '../i18n/localizations.dart';
+import '../screen_data_model/transaction.dart';
+import '../screen_state/state.dart';
+import '../summarize_transactions.dart';
+import 'add.dart';
+import 'edit.dart';
+
+class Expenses extends StatefulWidget {
+  const Expenses({super.key});
+
+  @override
+  State<Expenses> createState() => _Expenses();
+}
+
+class _Expenses extends State<Expenses> {
+  List<FinancialTransaction> transactions = [];
+  double totalIncome = 0;
+  double totalExpense = 0;
+
+  int touchedIndex = -1;
+  SummariseTransactions summariseTransactions = SummariseTransactions();
+
+  @override
+  Widget build(BuildContext context) {
+    TextStyle? appBarTitleStyle = Theme.of(context).textTheme.displaySmall;
+    TextStyle? headlineSmall = Theme.of(context).textTheme.headlineSmall;
+    TextStyle? bodySmall = Theme.of(context).textTheme.bodyMedium;
+    TextStyle? titleSmall = Theme.of(context).textTheme.titleSmall;
+
+    return Consumer<FireAuthState>(builder: (context, fireAuthState, _) {
+      return Consumer<IncomeExpensesState>(builder: (context, incomeExpensesState, _) {
+
+        String userId = fireAuthState.userId!;
+        transactions = incomeExpensesState
+            .transactions
+            .where((element) => element.userId == userId)
+            .toList();
+
+        summariseTransactions.summarize(transactions);
+
+        final localizations = IncomeExpensesLocalizations.of(context)!;
+
+        return ScrollableScaffold(
+          title: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                  localizations.translate(KeyWords.incomeExpenseScreenTitle),
+                  style: appBarTitleStyle)
+          ),
+          headerWidget: Container(
+            color: Theme.of(context).primaryColor,
+            child:
+
+            RoundedRectangularButton(
+              label: Text(localizations.translate(KeyWords.addTransaction)),
+              action: () {
+                // Show dialog to add a new transaction
+                showDialog(
+                  context: context,
+                  builder: (BuildContext context) {
+                    return AddTransactionDialog(
+                      onTransactionAdded:
+                          (FinancialTransaction newTransaction) {
+                        setState(() {
+                          transactions.add(newTransaction);
+                          if (newTransaction.type == TransactionType.income) {
+                            totalIncome += newTransaction.amount;
+                          } else {
+                            totalExpense += newTransaction.amount;
+                          }
+                          incomeExpensesState.create(newTransaction);
+                        });
+                      },
+                    );
+                  },
+                );
+              },
+              icon: const Icon(Icons.add),
+            ),
+          ),
+          body: [
+            SingleChildScrollView(
+                child: Column(children: [
+                  InvestmentExpenseSummary(
+                      textStyle: bodySmall,
+                      valueStyle: headlineSmall,
+                      gapSize: 100,
+                      topMargin: 0,
+                      firstText: localizations.translate(KeyWords.totalIncome),
+                      firstValue: '${getCompactFormatter().format(transactions.where((element) => element.type == TransactionType.income).map((element) => element.amount).fold(0.0, (previousValue, element) => previousValue + element))}'
+                          ' ${localizations.translate(KeyWords.currency)}',
+                      secondText: localizations.translate(KeyWords.totalExpense),
+                      secondValue: '${getCompactFormatter().format(transactions.where((element) => element.type == TransactionType.expense).map((element) => element.amount).fold(0.0, (previousValue, element) => previousValue + element))}'
+                          ' ${localizations.translate(KeyWords.currency)}'
+                  ),
+                  IncomeExpenseChart(
+                    pieChartSectionData: [
+                      PieChartSectionData(
+                          color: Colors.green,
+                          value: twoDigitsDouble(summariseTransactions.needsPercentage),
+                          title: localizations.translate(KeyWords.needsCategory),
+                          titleStyle: titleSmall,
+                          radius: 20.00),
+                      PieChartSectionData(
+                          color: Colors.blue,
+                          value: twoDigitsDouble(summariseTransactions.wantsPercentage),
+                          titleStyle: titleSmall,
+                          title: localizations.translate(KeyWords.wantsCategory),
+                          radius: 20.00),
+                      PieChartSectionData(
+                          color: Colors.red,
+                          value: twoDigitsDouble(summariseTransactions.savingsPercentage),
+                          titleStyle: titleSmall,
+                          title: localizations.translate(KeyWords.savingsCategory),
+                          radius: 20.00)
+                    ],
+                    pieChartSectionDetails: [
+                      ChartDetail(color: Colors.green, text: localizations.translate(KeyWords.needsCategory), isSquare: false),
+                      ChartDetail(color: Colors.blue, text: localizations.translate(KeyWords.wantsCategory), isSquare: false),
+                      ChartDetail(color: Colors.red, text: localizations.translate(KeyWords.savingsCategory), isSquare: false)
+                    ],
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(right: 20, left: 20),
+                    child: Column(
+                      children: [
+                        SubcategoryProgressIndicator(
+                            description: Text(localizations.translate(KeyWords.needsCategory), style: bodySmall),
+                            percentage: Text('${twoDigitsDouble(summariseTransactions.needsPercentage)}%', style: bodySmall),
+                            percentageValue: twoDigitsDouble(summariseTransactions.needsPercentage),
+                            gapSize: 50,
+                            color: Colors.green),
+                        SubcategoryProgressIndicator(
+                            description: Text(localizations.translate(KeyWords.wantsCategory), style: bodySmall),
+                            percentage: Text('${twoDigitsDouble(summariseTransactions.wantsPercentage)}%', style: bodySmall),
+                            percentageValue: twoDigitsDouble(summariseTransactions.wantsPercentage),
+                            gapSize: 50,
+                            color: Colors.blue),
+                        SubcategoryProgressIndicator(
+                            description: Text(localizations.translate(KeyWords.savingsCategory), style: bodySmall),
+                            percentage: Text('${twoDigitsDouble(summariseTransactions.savingsPercentage)}%', style: bodySmall),
+                            percentageValue: twoDigitsDouble(summariseTransactions.savingsPercentage),
+                            gapSize: 50,
+                            color: Colors.red),
+                      ],
+                    ),
+                  ),
+                  IncomeExpenseListView(
+                      modelType: ExpenseModel.type,
+                      expenseModels: buildExpenseModel(context, incomeExpensesState, transactions, localizations),
+                      itemColor: Theme.of(context).cardColor,
+                      elevation: 10,
+                      margin: 10)
+                ]))
+          ],
+        );
+      });
+    });
+  }
+
+  Future<void> updateTransaction(FinancialTransaction transaction,
+      IncomeExpensesState incomeExpensesState) async {
+    try {
+      await incomeExpensesState.update(transaction);
+      setState(() {
+        calculateTotals();
+      });
+    } catch (e) {
+      if (kDebugMode) {
+        print('Failed to update transaction: $e');
+      }
+    }
+  }
+
+  Future<void> deleteTransaction(FinancialTransaction transaction,
+      IncomeExpensesState incomeExpensesState) async {
+    try {
+      incomeExpensesState.delete(transaction);
+      setState(() {
+        transactions.remove(transaction);
+        calculateTotals();
+      });
+    } catch (e) {
+      if (kDebugMode) {
+        print('Failed to delete transaction: $e');
+      }
+    }
+  }
+
+  void calculateTotals() {
+    totalIncome = 0;
+    totalExpense = 0;
+
+    for (FinancialTransaction transaction in transactions) {
+      if (transaction.type == TransactionType.income) {
+        totalIncome += transaction.amount;
+      } else {
+        totalExpense += transaction.amount;
+      }
+    }
+  }
+
+  List<ExpenseModel> buildExpenseModel(BuildContext context, IncomeExpensesState incomeExpensesState, List<FinancialTransaction> transactions, IncomeExpensesLocalizations localizations) {
+    List<ExpenseModel> expenseModel = [];
+
+    for (FinancialTransaction transaction in transactions) {
+      expenseModel.add(ExpenseModel(
+          action: () {
+            // Open edit transaction dialog
+            showDialog(
+              context: context,
+              builder: (BuildContext context) {
+                return EditTransactionDialog(
+                  transaction: transaction,
+                  onTransactionUpdated:
+                      (FinancialTransaction updatedTransaction) {
+                    updateTransaction(
+                        updatedTransaction, incomeExpensesState);
+                  },
+                  onTransactionDeleted: () {
+                    deleteTransaction(
+                        transaction, incomeExpensesState);
+                  },
+                );
+              },
+            );
+          },
+          titleStyle: Theme.of(context).textTheme.titleMedium,
+          detailsStyle: Theme.of(context).textTheme.bodySmall,
+          isExpense: transaction.type == TransactionType.expense,
+          itemDetails: transaction.title,
+          itemDate: transaction.date.toString(),
+          itemValue: '${getCompactFormatter().format(transaction.amount)} ${localizations.translate(KeyWords.currency)}'
+      ));
+    }
+
+    return expenseModel;
+  }
+}

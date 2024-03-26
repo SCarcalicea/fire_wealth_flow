@@ -40,4 +40,10 @@ class KeyWords {
 
   static const String progressIndicatorText = 'progressIndicatorText';
 
+  static const String monthlyIncome = 'monthlyIncome';
+  static const String fireNumber = 'fireNumber';
+  static const String nerWorth = 'nerWorth';
+  static const String welcome = 'welcome';
+
+  static const String fireProgressIndicator = 'fireProgressIndicator';
 }

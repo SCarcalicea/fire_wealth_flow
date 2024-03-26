@@ -8,10 +8,10 @@ import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:provider/provider.dart';
 import 'package:uuid/uuid.dart';
 
-import '../../../commons/functions/math_utils.dart';
 import '../../../commons/dialogs/asset_dialog.dart';
+import '../../../commons/functions/math_utils.dart';
 import '../../debts/i18n/localizations.dart';
-import '../../main_screen/i18n/key_words.dart';
+import '../../expenses/screen_state/state.dart';
 import '../../main_screen/screen_data_model/user_settings.dart';
 import '../i18n/key_words.dart';
 import '../i18n/localizations.dart';
@@ -38,16 +38,10 @@ class _NetWorth extends State<NetWorth> {
 
     return Consumer<FireAuthState>(builder: (context, fireAuthState, _) {
       return Consumer<AssetState>(builder: (context, assetState, _) {
+        return Consumer<IncomeExpensesState>(builder: (context, incomeExpensesState, _) {
+
         NetWorthData netWorthData =
-            NetWorthData(fireAuthState.userSettings!, assetState);
-        UserSettings userInitialSettings = fireAuthState.userSettings!;
-        double savings =
-            1.0; // TODO: Calculate the savings based on expenses, average savings expenses for each month for the last 6 months
-        double debt = userInitialSettings.debts
-            .map((element) => element.payment)
-            .fold(0.0, (previousValue, element) => previousValue + element);
-        double incomePercentage = calculatePercentage(debt, savings);
-        double savingsPercentage = 100 - incomePercentage;
+            NetWorthData(incomeExpensesState, fireAuthState.userSettings!, assetState);
         String currency = localizations.translate(DebtKeyWords.currency);
 
         return ScrollableScaffold(
@@ -85,13 +79,13 @@ class _NetWorth extends State<NetWorth> {
               pieChartSectionData: [
                 PieChartSectionData(
                     color: Colors.purple,
-                    value: incomePercentage,
+                    value: netWorthData.incomePercentage,
                     title: debtLocalizations.translate(DebtKeyWords.income),
                     titleStyle: titleSmall,
                     radius: 20.00),
                 PieChartSectionData(
                     color: Colors.blue,
-                    value: savingsPercentage,
+                    value: netWorthData.savingsPercentage,
                     title: debtLocalizations.translate(DebtKeyWords.savings),
                     titleStyle: titleSmall,
                     radius: 20.00)
@@ -115,8 +109,8 @@ class _NetWorth extends State<NetWorth> {
                       description: Text(
                           debtLocalizations.translate(DebtKeyWords.income),
                           style: bodySmall),
-                      percentage: Text("$incomePercentage %", style: bodySmall),
-                      percentageValue: 0.60,
+                      percentage: Text("${netWorthData.incomePercentage} %", style: bodySmall),
+                      percentageValue: netWorthData.incomePercentage,
                       gapSize: 50,
                       color: Colors.purple),
                   SubcategoryProgressIndicator(
@@ -124,8 +118,8 @@ class _NetWorth extends State<NetWorth> {
                           debtLocalizations.translate(DebtKeyWords.savings),
                           style: bodySmall),
                       percentage:
-                          Text("$savingsPercentage %", style: bodySmall),
-                      percentageValue: 0.40,
+                          Text("${netWorthData.savingsPercentage} %", style: bodySmall),
+                      percentageValue: netWorthData.savingsPercentage,
                       gapSize: 50,
                       color: Colors.blue)
                 ],
@@ -141,6 +135,7 @@ class _NetWorth extends State<NetWorth> {
             ),
           ],
         );
+        });
       });
     });
   }
@@ -205,15 +200,16 @@ Future<void> manageAssets(BuildContext context, Asset asset,
             },
             child: Text(localizations.translate(NetWorthKeyWords.cancel)),
           ),
-          Consumer<AssetState>(builder: (context, assetState, _) {
-            return TextButton(
-              onPressed: () {
-                deleteAsset(asset, assetState);
-                Navigator.pop(context);
-              },
-              child: Text(localizations.translate(NetWorthKeyWords.delete)),
-            );
-          }),
+          if (isEditMode)
+            Consumer<AssetState>(builder: (context, assetState, _) {
+              return TextButton(
+                onPressed: () {
+                  deleteAsset(asset, assetState);
+                  Navigator.pop(context);
+                },
+                child: Text(localizations.translate(NetWorthKeyWords.delete)),
+              );
+            }),
           Consumer<AssetState>(builder: (context, assetState, _) {
             return TextButton(
               onPressed: () {
