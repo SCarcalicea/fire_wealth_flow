@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-import '../i18n/localizations.dart';
-import '../i18n/key_words.dart';
-import '../screen_data_model/transaction.dart';
+import '../../screen/expenses/i18n/localizations.dart';
+import '../../screen/expenses/i18n/expenses_key_words.dart';
+import '../../screen/expenses/screen_data_model/transaction.dart';
 
 class EditTransactionDialog extends StatefulWidget {
   final FinancialTransaction transaction;
@@ -47,18 +47,18 @@ class _EditTransactionDialogState extends State<EditTransactionDialog> {
     final localizations = IncomeExpensesLocalizations.of(context)!;
 
     return AlertDialog(
-      title: Text(localizations.translate(KeyWords.editTransaction)),
+      title: Text(localizations.translate(ExpensesKeyWords.editTransaction)),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             TextField(
               controller: titleController,
-              decoration: InputDecoration(labelText: localizations.translate(KeyWords.title)),
+              decoration: InputDecoration(labelText: localizations.translate(ExpensesKeyWords.title)),
             ),
             TextField(
               controller: amountController,
-              decoration: InputDecoration(labelText: localizations.translate(KeyWords.amount)),
+              decoration: InputDecoration(labelText: localizations.translate(ExpensesKeyWords.amount)),
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
             ),
             const SizedBox(height: 10),
@@ -83,7 +83,7 @@ class _EditTransactionDialogState extends State<EditTransactionDialog> {
                   return DropdownMenuItem<TransactionType>(
                     value: value,
                     child: Text(
-                        value == TransactionType.income ? localizations.translate(KeyWords.income) : localizations.translate(KeyWords.expense)),
+                        value == TransactionType.income ? localizations.translate(ExpensesKeyWords.income) : localizations.translate(ExpensesKeyWords.expense)),
                   );
                 },
               ).toList(),
@@ -101,8 +101,8 @@ class _EditTransactionDialogState extends State<EditTransactionDialog> {
                   return DropdownMenuItem<IncomeType>(
                     value: type,
                     child: Text(type == IncomeType.active
-                        ? localizations.translate(KeyWords.active)
-                        : localizations.translate(KeyWords.passive)),
+                        ? localizations.translate(ExpensesKeyWords.active)
+                        : localizations.translate(ExpensesKeyWords.passive)),
                   );
                 }).toList(),
               )
@@ -121,10 +121,10 @@ class _EditTransactionDialogState extends State<EditTransactionDialog> {
                   return DropdownMenuItem<ExpenseType>(
                     value: type,
                     child: Text(type == ExpenseType.needs
-                        ? localizations.translate(KeyWords.needs)
+                        ? localizations.translate(ExpensesKeyWords.needs)
                         : type == ExpenseType.wants
-                        ? localizations.translate(KeyWords.wants)
-                        : localizations.translate(KeyWords.savings)),
+                        ? localizations.translate(ExpensesKeyWords.wants)
+                        : localizations.translate(ExpensesKeyWords.savings)),
                   );
                 }).toList(),
               )
@@ -138,14 +138,14 @@ class _EditTransactionDialogState extends State<EditTransactionDialog> {
           onPressed: () {
             Navigator.pop(context);
           },
-          child: Text(localizations.translate(KeyWords.cancel)),
+          child: Text(localizations.translate(ExpensesKeyWords.cancel)),
         ),
         TextButton(
           onPressed: () {
             widget.onTransactionDeleted();
             Navigator.pop(context);
           },
-          child: Text(localizations.translate(KeyWords.delete)),
+          child: Text(localizations.translate(ExpensesKeyWords.delete)),
         ),
         TextButton(
           onPressed: () {
@@ -169,7 +169,7 @@ class _EditTransactionDialogState extends State<EditTransactionDialog> {
               Navigator.pop(context);
             }
           },
-          child: Text(localizations.translate(KeyWords.update)),
+          child: Text(localizations.translate(ExpensesKeyWords.update)),
         ),
       ],
     );

@@ -1,9 +1,9 @@
 import 'package:fire_core_components/fire_core_components.dart';
 import 'package:fire_wealth_flow/commons/functions/fire_progress_indicator_data.dart';
-import 'package:fire_wealth_flow/commons/functions/math_utils.dart';
+import 'package:fire_wealth_flow/commons/utils/math_utils.dart';
 import 'package:fire_wealth_flow/screen/expenses/i18n/localizations.dart';
 import 'package:fire_wealth_flow/screen/expenses/screen_state/state.dart';
-import 'package:fire_wealth_flow/screen/investments/i18n/key_words.dart';
+import 'package:fire_wealth_flow/screen/investments/i18n/investments_key_words.dart';
 import 'package:fire_wealth_flow/screen/investments/i18n/localizations.dart';
 import 'package:fire_wealth_flow/screen/investments/screen_state/investment_state.dart';
 import 'package:fire_wealth_flow/screen/main_screen/i18n/localizations.dart';
@@ -14,10 +14,10 @@ import 'package:provider/provider.dart';
 
 import '../../commons/functions/net_worth_data.dart';
 import '../../commons/widgets/user_profile_action.dart';
-import '../debts/i18n/key_words.dart';
+import '../debts/i18n/debts_key_words.dart';
 import '../debts/i18n/localizations.dart';
-import '../expenses/i18n/key_words.dart' as expenses_key_words;
-import '../main_screen/i18n/key_words.dart' as main_screen_key_words;
+import '../expenses/i18n/expenses_key_words.dart';
+import '../main_screen/i18n/main_screen_key_words.dart';
 import '../expenses/screen_data_model/transaction.dart';
 import '../net_worth/i18n/key_words.dart';
 import '../net_worth/i18n/localizations.dart';
@@ -43,6 +43,7 @@ class _Dashboard extends State<Dashboard> {
       return Consumer<AssetState>(builder: (context, assetState, _) {
         return Consumer<InvestmentState>(builder: (context, investmentState, _) {
           return Consumer<IncomeExpensesState>(builder: (context, incomeExpensesState, _) {
+
             UserSettings userSettings = fireAuthState.userSettings!;
             FireProgressCalculator fireProgressCalculator = FireProgressCalculator(userSettings);
             double fireProgressValue = fireProgressCalculator.progressPercentage;
@@ -61,7 +62,7 @@ class _Dashboard extends State<Dashboard> {
                 .where((element) => element.userId == userId)
                 .toList();
 
-            NetWorthData netWorthData = NetWorthData(incomeExpensesState, fireAuthState.userSettings!, assetState);
+            NetWorthData netWorthData = NetWorthData(incomeExpensesState, fireAuthState.userSettings!, assetState, localizations);
             double monthlyIncome = double.parse(userSettings.activeIncome) + double.parse(userSettings.passiveIncome);
 
             double passiveIncome = double.parse(userSettings.passiveIncome);
@@ -69,22 +70,22 @@ class _Dashboard extends State<Dashboard> {
                 userSettings.debts.fold(0.0, (value, element) => value + element.income);
             double totalPassiveIncome = passiveIncomeFromDebt + passiveIncome;
 
-            return ScrollableScaffold(title: Text("DASHBOARD", style: appBarTitleStyle), actions: const [
+            return ScrollableScaffold(title: Text(mainScreenLocalization.translate(MainScreenKeyWords.dashboard), style: appBarTitleStyle), actions: const [
               UserProfileAction()
             ], body: [
               Center(
                   child: SingleChildScrollView(
                 child: Column(
                   children: [
-                    Text('${mainScreenLocalization.translate(main_screen_key_words.KeyWords.welcome)} ${fireAuthState.userName ?? ' '}', style: welcomeStyle),
+                    Text('${mainScreenLocalization.translate(MainScreenKeyWords.welcome)} ${fireAuthState.userName ?? ' '}', style: welcomeStyle),
                     OverallSummary(
                       currentBalance: getCompactFormatter().format(monthlyIncome),
                       fireAmount: getCompactFormatter().format(fireProgressCalculator.estimatedInvestmentsForFIRE),
                       netWorth: getCompactFormatter().format(totalPassiveIncome),
                       currency: '${localizations.translate(DebtKeyWords.currency)} ',
-                      currentBalanceLabel: mainScreenLocalization.translate(main_screen_key_words.KeyWords.monthlyIncome),
-                      fireAmountLabel: mainScreenLocalization.translate(main_screen_key_words.KeyWords.fireNumber),
-                      netWorthLabel: mainScreenLocalization.translate(main_screen_key_words.KeyWords.passiveIncome),
+                      currentBalanceLabel: mainScreenLocalization.translate(MainScreenKeyWords.monthlyIncome),
+                      fireAmountLabel: mainScreenLocalization.translate(MainScreenKeyWords.fireNumber),
+                      netWorthLabel: mainScreenLocalization.translate(MainScreenKeyWords.passiveIncome),
                       labelStyle: labelMedium,
                       valueStyle: headlineSmall,
                     ),
@@ -94,7 +95,7 @@ class _Dashboard extends State<Dashboard> {
                         surfaceTintColor: Theme.of(context).cardColor,
                         elevation: 10,
                         child: FireProgressIndicator(
-                            progressPercentageText: "${mainScreenLocalization.translate(main_screen_key_words.KeyWords.progressIndicatorText)} $firePercentage%",
+                            progressPercentageText: "${mainScreenLocalization.translate(MainScreenKeyWords.progressIndicatorText)} $firePercentage%",
                             financialIndependenceProgress: fireProgressValue,
                             textStyle: progressIndicatorStyle),
                       ),
@@ -116,7 +117,7 @@ class _Dashboard extends State<Dashboard> {
                             labelStyle: labelMedium,
                             valueStyle: headlineSmall,
                             icon: const Icon(Icons.attach_money),
-                            labelText: incomeExpensesLocalizations.translate(expenses_key_words.KeyWords.expense),
+                            labelText: incomeExpensesLocalizations.translate(ExpensesKeyWords.expense),
                             currency: "$currency ",
                             value: getCompactFormatter().format(transactions.where((element) => element.type == TransactionType.expense)
                                 .map((element) => element.amount)

@@ -1,14 +1,20 @@
-class KeyWords {
-  KeyWords._();
+class MainScreenKeyWords {
+  MainScreenKeyWords._();
 
   static const String title = 'title';
+
   static const String incomeAndExpenses = 'iAnde';
   static const String netWorth = 'netWorth';
   static const String investment = 'investment';
   static const String debt = 'debt';
+  static const String dashboard = 'dashboard';
 
   static const String signIn = 'signIn';
   static const String signUp = 'signUp';
+
+  static const String termsAndConditions = 'termsAndConditions';
+  static const String logIn = 'logIn';
+  static const String register = 'register';
 
   static const String agreement = 'agreement';
 

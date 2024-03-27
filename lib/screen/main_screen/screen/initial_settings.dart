@@ -5,12 +5,12 @@ import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:provider/provider.dart';
 
 import '../../../commons/widgets/user_profile_action.dart';
-import '../i18n/key_words.dart';
+import '../i18n/main_screen_key_words.dart';
 import '../i18n/localizations.dart';
 import '../screen_data_model/debt.dart';
 import '../screen_data_model/user_settings.dart';
 import '../screen_state/auth_state.dart';
-import 'debt_dialog.dart';
+import '../../../commons/dialogs/add_debt_dialog.dart';
 
 class InitialSettings extends StatefulWidget {
   const InitialSettings({super.key});
@@ -33,7 +33,7 @@ class _InitialSettingsState extends State<InitialSettings> {
     TextStyle? hintStyle = Theme.of(context).textTheme.labelSmall;
 
     return ScrollableScaffold(
-        title: Text(localizations.translate(KeyWords.initialSettings)),
+        title: Text(localizations.translate(MainScreenKeyWords.initialSettings)),
         headerExpandedHeight: 0.18,
         floatingActionButton:
             Consumer<FireAuthState>(builder: (context, fireAuthState, _) {
@@ -77,9 +77,9 @@ class _InitialSettingsState extends State<InitialSettings> {
                           name: 'activeIncome',
                           decoration: InputDecoration(
                               labelText: localizations
-                                  .translate(KeyWords.activeIncome),
+                                  .translate(MainScreenKeyWords.activeIncome),
                               hintText: localizations
-                                  .translate(KeyWords.activeIncomeHint),
+                                  .translate(MainScreenKeyWords.activeIncomeHint),
                               hintStyle: hintStyle),
                           validator: FormBuilderValidators.compose([
                             FormBuilderValidators.required(),
@@ -89,9 +89,9 @@ class _InitialSettingsState extends State<InitialSettings> {
                           name: 'passiveIncome',
                           decoration: InputDecoration(
                               labelText: localizations
-                                  .translate(KeyWords.passiveIncome),
+                                  .translate(MainScreenKeyWords.passiveIncome),
                               hintText: localizations
-                                  .translate(KeyWords.passiveIncomeHint),
+                                  .translate(MainScreenKeyWords.passiveIncomeHint),
                               hintStyle: hintStyle),
                           validator: FormBuilderValidators.compose([
                             FormBuilderValidators.required(),
@@ -101,9 +101,9 @@ class _InitialSettingsState extends State<InitialSettings> {
                           name: 'monthlyExpenses',
                           decoration: InputDecoration(
                               labelText: localizations
-                                  .translate(KeyWords.monthlyExpenses),
+                                  .translate(MainScreenKeyWords.monthlyExpenses),
                               hintText: localizations
-                                  .translate(KeyWords.monthlyExpensesHint),
+                                  .translate(MainScreenKeyWords.monthlyExpensesHint),
                               hintStyle: hintStyle),
                           validator: FormBuilderValidators.compose([
                             FormBuilderValidators.required(),
@@ -124,7 +124,7 @@ class _InitialSettingsState extends State<InitialSettings> {
                             },
                           ).then((_) => setState(() {}));
                         },
-                        child: Text(localizations.translate(KeyWords.addDebt))),
+                        child: Text(localizations.translate(MainScreenKeyWords.addDebt))),
                   ),
                 ),
                 if (debts.isNotEmpty)
@@ -147,7 +147,7 @@ class _InitialSettingsState extends State<InitialSettings> {
                                 alignment: Alignment.center,
                                 color: Colors.red,
                                 child: Text(
-                                    localizations.translate(KeyWords.delete))),
+                                    localizations.translate(MainScreenKeyWords.delete))),
                             child: Card(
                               child: ListTile(
                                   leading: const Icon(Icons.payments),

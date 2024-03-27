@@ -1,6 +1,6 @@
 import 'package:fire_wealth_flow/screen/investments/screen_data_model/investment.dart';
 
-class SummariseInvestments {
+class InvestmentsData {
 
   double stockPercentage = 0;
   double cryptoPercentage = 0;

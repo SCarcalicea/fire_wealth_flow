@@ -1,4 +1,4 @@
-import 'key_words.dart';
+import 'investments_key_words.dart';
 
 const translations = <String, Map<String, String>>{
   'en': {

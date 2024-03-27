@@ -1,5 +1,5 @@
-class KeyWords {
-  KeyWords._();
+class ExpensesKeyWords {
+  ExpensesKeyWords._();
 
   static const String addTransaction = 'addTransaction';
   static const String editTransaction = 'editTransaction';

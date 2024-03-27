@@ -1,7 +1,7 @@
 
 import 'package:fire_wealth_flow/screen/expenses/screen_data_model/transaction.dart';
 
-class SummariseTransactions {
+class IncomeAndExpensesData {
   double needsPercentage = 0;
   double wantsPercentage = 0;
   double savingsPercentage = 0;

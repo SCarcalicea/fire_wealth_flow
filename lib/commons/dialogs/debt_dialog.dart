@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 
-import '../../screen/main_screen/i18n/key_words.dart';
+import '../../screen/main_screen/i18n/main_screen_key_words.dart';
 import '../../screen/main_screen/i18n/localizations.dart';
 import '../../screen/main_screen/screen_data_model/debt.dart';
 
@@ -19,7 +19,7 @@ FormBuilder buildDebtDialog(
             initialValue: debt.title,
             decoration: InputDecoration(
               labelText:
-              localizations.translate(KeyWords.debtTitle),
+              localizations.translate(MainScreenKeyWords.debtTitle),
             ),
             validator: FormBuilderValidators.compose([
               FormBuilderValidators.required(),
@@ -30,7 +30,7 @@ FormBuilder buildDebtDialog(
             initialValue: debt.debt.toString(),
             decoration: InputDecoration(
               labelText:
-              localizations.translate(KeyWords.debtValue),
+              localizations.translate(MainScreenKeyWords.debtValue),
             ),
             validator: FormBuilderValidators.compose([
               FormBuilderValidators.required(),
@@ -41,7 +41,7 @@ FormBuilder buildDebtDialog(
             initialValue: debt.period.toString(),
             decoration: InputDecoration(
               labelText:
-              localizations.translate(KeyWords.period),
+              localizations.translate(MainScreenKeyWords.period),
             ),
             validator: FormBuilderValidators.compose([
               FormBuilderValidators.required(),
@@ -52,7 +52,7 @@ FormBuilder buildDebtDialog(
             initialValue: debt.yield.toString(),
             decoration: InputDecoration(
               labelText:
-              localizations.translate(KeyWords.yield),
+              localizations.translate(MainScreenKeyWords.yield),
             ),
             validator: FormBuilderValidators.compose([
               FormBuilderValidators.required(),
@@ -63,9 +63,9 @@ FormBuilder buildDebtDialog(
             initialValue: debt.income.toString(),
             decoration: InputDecoration(
                 labelText:
-                localizations.translate(KeyWords.income),
+                localizations.translate(MainScreenKeyWords.income),
                 hintText: localizations
-                    .translate(KeyWords.incomeDetails)
+                    .translate(MainScreenKeyWords.incomeDetails)
             ),
             validator: FormBuilderValidators.compose([
               FormBuilderValidators.required(),
@@ -76,7 +76,7 @@ FormBuilder buildDebtDialog(
             initialValue: debt.payment.toString(),
             decoration: InputDecoration(
               labelText:
-              localizations.translate(KeyWords.payment),
+              localizations.translate(MainScreenKeyWords.payment),
             ),
             validator: FormBuilderValidators.compose([
               FormBuilderValidators.required(),
@@ -87,7 +87,7 @@ FormBuilder buildDebtDialog(
             initialValue: debt.debtReselValue.toString(),
             decoration: InputDecoration(
               labelText:
-              localizations.translate(KeyWords.debtResellValue),
+              localizations.translate(MainScreenKeyWords.debtResellValue),
             ),
             validator: FormBuilderValidators.compose([
               FormBuilderValidators.required(),

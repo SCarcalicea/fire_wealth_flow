@@ -7,12 +7,12 @@ import 'package:provider/provider.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../commons/dialogs/investment_dialog.dart';
-import '../../../commons/functions/math_utils.dart';
-import '../i18n/key_words.dart';
+import '../../../commons/utils/math_utils.dart';
+import '../i18n/investments_key_words.dart';
 import '../i18n/localizations.dart';
 import '../screen_data_model/investment.dart';
 import '../screen_state/investment_state.dart';
-import '../summarize_investments.dart';
+import '../../../commons/functions/investments_data.dart';
 
 class Investments extends StatefulWidget {
   const Investments({super.key});
@@ -22,7 +22,7 @@ class Investments extends StatefulWidget {
 }
 
 class _Investments extends State<Investments> {
-  SummariseInvestments summariseInvestments = SummariseInvestments();
+  InvestmentsData summariseInvestments = InvestmentsData();
   List<Investment> investments = [];
 
   @override

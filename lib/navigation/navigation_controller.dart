@@ -1,4 +1,5 @@
 import 'package:fire_core_components/fire_core_components.dart';
+import 'package:fire_wealth_flow/screen/main_screen/i18n/localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -18,13 +19,16 @@ class _NavigationControllerState extends State<NavigationController> {
   @override
   Widget build(BuildContext context) {
 
+    MainScreenLocalizations localizations = MainScreenLocalizations.of(context)!;
+    DestinationsConfiguration configuration = DestinationsConfiguration(localizations);
+
     LargeMediumScreenHandler largeOrMediumScreen = LargeMediumScreenHandler(
-        destinations: destinations,
+        destinations: configuration.destinations,
         contentBuilderListener: Provider.of<PageContentBuilderImpl>(context),
         contentBuilderNoListen: Provider.of<PageContentBuilderImpl>(context));
 
     SmallScreenHandler smallScreen = SmallScreenHandler(
-        destinations: destinations,
+        destinations: configuration.destinations,
         contentBuilderListener: Provider.of<PageContentBuilderImpl>(context),
         contentBuilderNoListen: Provider.of<PageContentBuilderImpl>(context));
 

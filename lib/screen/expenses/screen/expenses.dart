@@ -5,14 +5,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../commons/functions/math_utils.dart';
-import '../../expenses/i18n/key_words.dart';
+import '../../../commons/utils/math_utils.dart';
+import '../../expenses/i18n/expenses_key_words.dart';
 import '../i18n/localizations.dart';
 import '../screen_data_model/transaction.dart';
 import '../screen_state/state.dart';
-import '../summarize_transactions.dart';
-import 'add.dart';
-import 'edit.dart';
+import '../../../commons/functions/expenses_data.dart';
+import '../../../commons/dialogs/add_transaction_dialog.dart';
+import '../../../commons/dialogs/edit_transaction_dialog.dart';
 
 class Expenses extends StatefulWidget {
   const Expenses({super.key});
@@ -27,7 +27,7 @@ class _Expenses extends State<Expenses> {
   double totalExpense = 0;
 
   int touchedIndex = -1;
-  SummariseTransactions summariseTransactions = SummariseTransactions();
+  IncomeAndExpensesData summariseTransactions = IncomeAndExpensesData();
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +53,7 @@ class _Expenses extends State<Expenses> {
           title: FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(
-                  localizations.translate(KeyWords.incomeExpenseScreenTitle),
+                  localizations.translate(ExpensesKeyWords.incomeExpenseScreenTitle),
                   style: appBarTitleStyle)
           ),
           headerWidget: Container(
@@ -61,7 +61,7 @@ class _Expenses extends State<Expenses> {
             child:
 
             RoundedRectangularButton(
-              label: Text(localizations.translate(KeyWords.addTransaction)),
+              label: Text(localizations.translate(ExpensesKeyWords.addTransaction)),
               action: () {
                 // Show dialog to add a new transaction
                 showDialog(
@@ -95,38 +95,38 @@ class _Expenses extends State<Expenses> {
                       valueStyle: headlineSmall,
                       gapSize: 100,
                       topMargin: 0,
-                      firstText: localizations.translate(KeyWords.totalIncome),
+                      firstText: localizations.translate(ExpensesKeyWords.totalIncome),
                       firstValue: '${getCompactFormatter().format(transactions.where((element) => element.type == TransactionType.income).map((element) => element.amount).fold(0.0, (previousValue, element) => previousValue + element))}'
-                          ' ${localizations.translate(KeyWords.currency)}',
-                      secondText: localizations.translate(KeyWords.totalExpense),
+                          ' ${localizations.translate(ExpensesKeyWords.currency)}',
+                      secondText: localizations.translate(ExpensesKeyWords.totalExpense),
                       secondValue: '${getCompactFormatter().format(transactions.where((element) => element.type == TransactionType.expense).map((element) => element.amount).fold(0.0, (previousValue, element) => previousValue + element))}'
-                          ' ${localizations.translate(KeyWords.currency)}'
+                          ' ${localizations.translate(ExpensesKeyWords.currency)}'
                   ),
                   IncomeExpenseChart(
                     pieChartSectionData: [
                       PieChartSectionData(
                           color: Colors.green,
                           value: twoDigitsDouble(summariseTransactions.needsPercentage),
-                          title: localizations.translate(KeyWords.needsCategory),
+                          title: localizations.translate(ExpensesKeyWords.needsCategory),
                           titleStyle: titleSmall,
                           radius: 20.00),
                       PieChartSectionData(
                           color: Colors.blue,
                           value: twoDigitsDouble(summariseTransactions.wantsPercentage),
                           titleStyle: titleSmall,
-                          title: localizations.translate(KeyWords.wantsCategory),
+                          title: localizations.translate(ExpensesKeyWords.wantsCategory),
                           radius: 20.00),
                       PieChartSectionData(
                           color: Colors.red,
                           value: twoDigitsDouble(summariseTransactions.savingsPercentage),
                           titleStyle: titleSmall,
-                          title: localizations.translate(KeyWords.savingsCategory),
+                          title: localizations.translate(ExpensesKeyWords.savingsCategory),
                           radius: 20.00)
                     ],
                     pieChartSectionDetails: [
-                      ChartDetail(color: Colors.green, text: localizations.translate(KeyWords.needsCategory), isSquare: false),
-                      ChartDetail(color: Colors.blue, text: localizations.translate(KeyWords.wantsCategory), isSquare: false),
-                      ChartDetail(color: Colors.red, text: localizations.translate(KeyWords.savingsCategory), isSquare: false)
+                      ChartDetail(color: Colors.green, text: localizations.translate(ExpensesKeyWords.needsCategory), isSquare: false),
+                      ChartDetail(color: Colors.blue, text: localizations.translate(ExpensesKeyWords.wantsCategory), isSquare: false),
+                      ChartDetail(color: Colors.red, text: localizations.translate(ExpensesKeyWords.savingsCategory), isSquare: false)
                     ],
                   ),
                   Padding(
@@ -134,19 +134,19 @@ class _Expenses extends State<Expenses> {
                     child: Column(
                       children: [
                         SubcategoryProgressIndicator(
-                            description: Text(localizations.translate(KeyWords.needsCategory), style: bodySmall),
+                            description: Text(localizations.translate(ExpensesKeyWords.needsCategory), style: bodySmall),
                             percentage: Text('${twoDigitsDouble(summariseTransactions.needsPercentage)}%', style: bodySmall),
                             percentageValue: twoDigitsDouble(summariseTransactions.needsPercentage),
                             gapSize: 50,
                             color: Colors.green),
                         SubcategoryProgressIndicator(
-                            description: Text(localizations.translate(KeyWords.wantsCategory), style: bodySmall),
+                            description: Text(localizations.translate(ExpensesKeyWords.wantsCategory), style: bodySmall),
                             percentage: Text('${twoDigitsDouble(summariseTransactions.wantsPercentage)}%', style: bodySmall),
                             percentageValue: twoDigitsDouble(summariseTransactions.wantsPercentage),
                             gapSize: 50,
                             color: Colors.blue),
                         SubcategoryProgressIndicator(
-                            description: Text(localizations.translate(KeyWords.savingsCategory), style: bodySmall),
+                            description: Text(localizations.translate(ExpensesKeyWords.savingsCategory), style: bodySmall),
                             percentage: Text('${twoDigitsDouble(summariseTransactions.savingsPercentage)}%', style: bodySmall),
                             percentageValue: twoDigitsDouble(summariseTransactions.savingsPercentage),
                             gapSize: 50,
@@ -239,7 +239,7 @@ class _Expenses extends State<Expenses> {
           isExpense: transaction.type == TransactionType.expense,
           itemDetails: transaction.title,
           itemDate: transaction.date.toString(),
-          itemValue: '${getCompactFormatter().format(transaction.amount)} ${localizations.translate(KeyWords.currency)}'
+          itemValue: '${getCompactFormatter().format(transaction.amount)} ${localizations.translate(ExpensesKeyWords.currency)}'
       ));
     }
 

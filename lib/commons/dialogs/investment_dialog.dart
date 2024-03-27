@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 
-import '../../screen/investments/i18n/key_words.dart';
+import '../../screen/investments/i18n/investments_key_words.dart';
 import '../../screen/investments/i18n/localizations.dart';
 import '../../screen/investments/screen_data_model/investment.dart';
 

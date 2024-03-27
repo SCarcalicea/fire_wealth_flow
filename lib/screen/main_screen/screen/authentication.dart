@@ -1,3 +1,5 @@
+import 'package:fire_wealth_flow/screen/main_screen/i18n/localizations.dart';
+import 'package:fire_wealth_flow/screen/main_screen/i18n/main_screen_key_words.dart';
 import 'package:firebase_auth/firebase_auth.dart' hide EmailAuthProvider;
 import 'package:flutter/material.dart';
 import 'package:firebase_ui_auth/firebase_ui_auth.dart';
@@ -18,6 +20,7 @@ class _AuthenticationState extends State<Authentication> {
   @override
   Widget build(BuildContext context) {
     final providers = [EmailAuthProvider()];
+    MainScreenLocalizations localizations = MainScreenLocalizations.of(context)!;
 
     return StreamBuilder<User?>(
       stream: FirebaseAuth.instance.authStateChanges(),
@@ -39,15 +42,15 @@ class _AuthenticationState extends State<Authentication> {
               return Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8.0),
                 child: action == AuthAction.signIn
-                    ? const Text("Login")
-                    : const Text("Register"),
+                    ? Text(localizations.translate(MainScreenKeyWords.logIn))
+                    : Text(localizations.translate(MainScreenKeyWords.register)),
               );
             },
             footerBuilder: (context, action) {
-              return const Padding(
-                padding: EdgeInsets.only(top: 16),
-                child: Text('By signing in, you agree to our terms and conditions.',
-                  style: TextStyle(color: Colors.grey),
+              return Padding(
+                padding: const EdgeInsets.only(top: 16),
+                child: Text(localizations.translate(MainScreenKeyWords.termsAndConditions),
+                  style: const TextStyle(color: Colors.grey),
                 ),
               );
             },

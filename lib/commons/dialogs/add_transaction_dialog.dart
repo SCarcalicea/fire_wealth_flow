@@ -4,9 +4,9 @@ import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:uuid/uuid.dart';
 
-import '../i18n/key_words.dart';
-import '../i18n/localizations.dart';
-import '../screen_data_model/transaction.dart';
+import '../../screen/expenses/i18n/expenses_key_words.dart';
+import '../../screen/expenses/i18n/localizations.dart';
+import '../../screen/expenses/screen_data_model/transaction.dart';
 
 class AddTransactionDialog extends StatefulWidget {
   final Function(FinancialTransaction) onTransactionAdded;
@@ -31,7 +31,7 @@ class _AddTransactionDialogState extends State<AddTransactionDialog> {
     String userId = context.watch<FireAuthState>().userId!;
 
     return AlertDialog(
-      title: Text(localizations.translate(KeyWords.addTransaction)),
+      title: Text(localizations.translate(ExpensesKeyWords.addTransaction)),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -39,13 +39,13 @@ class _AddTransactionDialogState extends State<AddTransactionDialog> {
             TextField(
               controller: titleController,
               decoration: InputDecoration(
-                  labelText: localizations.translate(KeyWords.title)),
+                  labelText: localizations.translate(ExpensesKeyWords.title)),
             ),
             TextField(
               controller: amountController,
               keyboardType: TextInputType.number,
               decoration: InputDecoration(
-                  labelText: localizations.translate(KeyWords.amount)),
+                  labelText: localizations.translate(ExpensesKeyWords.amount)),
             ),
             const SizedBox(height: 10),
             ElevatedButton(
@@ -66,8 +66,8 @@ class _AddTransactionDialogState extends State<AddTransactionDialog> {
                 return DropdownMenuItem<TransactionType>(
                   value: type,
                   child: Text(type == TransactionType.income
-                      ? localizations.translate(KeyWords.income)
-                      : localizations.translate(KeyWords.expense)),
+                      ? localizations.translate(ExpensesKeyWords.income)
+                      : localizations.translate(ExpensesKeyWords.expense)),
                 );
               }).toList(),
             ),
@@ -83,8 +83,8 @@ class _AddTransactionDialogState extends State<AddTransactionDialog> {
                   return DropdownMenuItem<IncomeType>(
                     value: type,
                     child: Text(type == IncomeType.active
-                        ? localizations.translate(KeyWords.active)
-                        : localizations.translate(KeyWords.passive)),
+                        ? localizations.translate(ExpensesKeyWords.active)
+                        : localizations.translate(ExpensesKeyWords.passive)),
                   );
                 }).toList(),
               )
@@ -102,10 +102,10 @@ class _AddTransactionDialogState extends State<AddTransactionDialog> {
                   return DropdownMenuItem<ExpenseType>(
                     value: type,
                     child: Text(type == ExpenseType.needs
-                        ? localizations.translate(KeyWords.needs)
+                        ? localizations.translate(ExpensesKeyWords.needs)
                         : type == ExpenseType.wants
-                            ? localizations.translate(KeyWords.wants)
-                            : localizations.translate(KeyWords.savings)),
+                            ? localizations.translate(ExpensesKeyWords.wants)
+                            : localizations.translate(ExpensesKeyWords.savings)),
                   );
                 }).toList(),
               )
@@ -119,7 +119,7 @@ class _AddTransactionDialogState extends State<AddTransactionDialog> {
           onPressed: () {
             Navigator.pop(context);
           },
-          child: Text(localizations.translate(KeyWords.cancel)),
+          child: Text(localizations.translate(ExpensesKeyWords.cancel)),
         ),
         TextButton(
           onPressed: () {
@@ -143,7 +143,7 @@ class _AddTransactionDialogState extends State<AddTransactionDialog> {
               Navigator.pop(context);
             }
           },
-          child: Text(localizations.translate(KeyWords.add)),
+          child: Text(localizations.translate(ExpensesKeyWords.add)),
         ),
       ],
     );

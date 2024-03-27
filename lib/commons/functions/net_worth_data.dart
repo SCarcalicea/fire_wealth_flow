@@ -1,11 +1,13 @@
+import 'package:fire_wealth_flow/screen/debts/i18n/localizations.dart';
 import 'package:fire_wealth_flow/screen/expenses/screen_state/state.dart';
 import 'package:fire_wealth_flow/screen/net_worth/screen_state/asset_state.dart';
 
+import '../../screen/debts/i18n/debts_key_words.dart';
 import '../../screen/expenses/screen_data_model/transaction.dart';
 import '../../screen/main_screen/screen_data_model/user_settings.dart';
 import '../../screen/net_worth/screen_data_model/asset.dart';
 import '../utils/debt_to_asset.dart';
-import 'math_utils.dart';
+import '../utils/math_utils.dart';
 
 class NetWorthData {
 
@@ -19,11 +21,13 @@ class NetWorthData {
   double incomePercentage = 0.0;
   double savingsPercentage = 0.0;
 
-  NetWorthData(IncomeExpensesState incomeExpensesState, UserSettings userInitialSettings, AssetState assetState) {
-    _calculate(incomeExpensesState, userInitialSettings, assetState);
+  String currency = '';
+
+  NetWorthData(IncomeExpensesState incomeExpensesState, UserSettings userInitialSettings, AssetState assetState, DebtManagementLocalizations localizations) {
+    _calculate(incomeExpensesState, userInitialSettings, assetState, localizations);
   }
 
-  void _calculate(IncomeExpensesState incomeExpensesState, UserSettings userInitialSettings, AssetState assetState) {
+  void _calculate(IncomeExpensesState incomeExpensesState, UserSettings userInitialSettings, AssetState assetState, DebtManagementLocalizations localizations) {
     List<Asset> assets = assetState.asset
         .where((element) => element.createdBy == userInitialSettings.userId)
         .toList();
@@ -69,5 +73,7 @@ class NetWorthData {
     }
 
     totalNetValue = totalGrossValue - totalDebtValue;
+
+    currency = localizations.translate(DebtKeyWords.currency);
   }
 }
