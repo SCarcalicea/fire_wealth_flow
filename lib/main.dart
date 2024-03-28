@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:fire_wealth_flow/screen/debts/i18n/localizations_delegate.dart';
 import 'package:fire_wealth_flow/screen/expenses/i18n/localizations_delegate.dart';
 import 'package:fire_wealth_flow/screen/expenses/screen_state/expense_state.dart';
@@ -11,6 +13,7 @@ import 'package:fire_wealth_flow/screen/net_worth/i18n/localizations_delegate.da
 import 'package:fire_wealth_flow/screen/net_worth/screen_state/asset_state.dart';
 import 'package:fire_wealth_flow/theme/theme_model.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:firebase_ui_localizations/firebase_ui_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -24,6 +27,15 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
+  FlutterError.onError = (errorDetails) {
+    FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);
+  };
+  // Pass all uncaught asynchronous errors that aren't handled by the Flutter framework to Crashlytics
+  PlatformDispatcher.instance.onError = (error, stack) {
+    FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+    return true;
+  };
 
   runApp(
       MultiProvider(

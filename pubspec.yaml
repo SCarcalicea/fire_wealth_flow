@@ -45,8 +45,8 @@ dependencies:
   cloud_firestore: ^4.8.5
   google_fonts: ^6.1.0
   fl_chart: ^0.66.2
-  firebase_crashlytics: ^3.4.19
-  firebase_analytics: ^10.8.10
+  firebase_crashlytics: ^3.4.20
+  firebase_analytics: ^10.9.0
   collection: ^1.18.0
   uuid: ^4.3.3
   intl: ^0.18.1
