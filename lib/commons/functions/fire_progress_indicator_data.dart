@@ -1,3 +1,5 @@
+import 'package:fire_wealth_flow/commons/functions/net_worth_data.dart';
+
 import '../../screen/main_screen/screen_data_model/user_settings.dart';
 
 class FireProgressCalculator {
@@ -15,11 +17,13 @@ class FireProgressCalculator {
   double passiveIncomeFromDebt = 0.0;
   double progressPercentage = 0.0;
 
-  FireProgressCalculator(UserSettings? userSettings) {
-    _calculateFireProgress(userSettings);
+  double totalPassiveIncome = 0.0;
+
+  FireProgressCalculator(UserSettings? userSettings, NetWorthData netWorthData) {
+    _calculateFireProgress(userSettings, netWorthData);
   }
 
-  double _calculateFireProgress(UserSettings? userSettings) {
+  double _calculateFireProgress(UserSettings? userSettings, NetWorthData netWorthData) {
     if (_toDouble(userSettings!.monthlyExpenses) == 0) {
       return 0.0;
     }
@@ -38,11 +42,14 @@ class FireProgressCalculator {
     }
 
     passiveIncome = _toDouble(userSettings.passiveIncome);
-    passiveIncomeFromDebt =
-    userSettings.debts.fold(0.0, (value, element) => value + element.income);
+    totalPassiveIncome = netWorthData.allAssets.map((asset) => asset.monthlyIncome)
+        .fold(0.0, (previousValue, element) => element + previousValue);
+    if (totalPassiveIncome == 0.0) {
+      totalPassiveIncome = passiveIncome;
+    }
 
     progressPercentage =
-        (passiveIncome + passiveIncomeFromDebt) / monthlyIncomeFromFire;
+        totalPassiveIncome / monthlyIncomeFromFire;
 
     if (progressPercentage > 1) return 1;
     if (progressPercentage < 0) return 0;

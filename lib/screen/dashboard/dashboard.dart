@@ -2,7 +2,7 @@ import 'package:fire_core_components/fire_core_components.dart';
 import 'package:fire_wealth_flow/commons/functions/fire_progress_indicator_data.dart';
 import 'package:fire_wealth_flow/commons/utils/math_utils.dart';
 import 'package:fire_wealth_flow/screen/expenses/i18n/localizations.dart';
-import 'package:fire_wealth_flow/screen/expenses/screen_state/state.dart';
+import 'package:fire_wealth_flow/screen/expenses/screen_state/expense_state.dart';
 import 'package:fire_wealth_flow/screen/investments/i18n/investments_key_words.dart';
 import 'package:fire_wealth_flow/screen/investments/i18n/localizations.dart';
 import 'package:fire_wealth_flow/screen/investments/screen_state/investment_state.dart';
@@ -44,16 +44,17 @@ class _Dashboard extends State<Dashboard> {
         return Consumer<InvestmentState>(builder: (context, investmentState, _) {
           return Consumer<IncomeExpensesState>(builder: (context, incomeExpensesState, _) {
 
-            UserSettings userSettings = fireAuthState.userSettings!;
-            FireProgressCalculator fireProgressCalculator = FireProgressCalculator(userSettings);
-            double fireProgressValue = fireProgressCalculator.progressPercentage;
-            int firePercentage = (fireProgressValue * 100).floor();
-
             var localizations = DebtManagementLocalizations.of(context)!;
             var mainScreenLocalization = MainScreenLocalizations.of(context)!;
             var netWorthLocalizations = NetWorthLocalizations.of(context)!;
             var investmentLocalizations = InvestmentsManagementLocalizations.of(context)!;
             var incomeExpensesLocalizations = IncomeExpensesLocalizations.of(context)!;
+
+            UserSettings userSettings = fireAuthState.userSettings!;
+            NetWorthData netWorthData = NetWorthData(incomeExpensesState, fireAuthState.userSettings!, assetState, localizations);
+            FireProgressCalculator fireProgressCalculator = FireProgressCalculator(userSettings, netWorthData);
+            double fireProgressValue = fireProgressCalculator.progressPercentage;
+            int firePercentage = (fireProgressValue * 100).floor();
 
             String currency = localizations.translate(DebtKeyWords.currency);
             String userId = fireAuthState.userId!;
@@ -62,13 +63,8 @@ class _Dashboard extends State<Dashboard> {
                 .where((element) => element.userId == userId)
                 .toList();
 
-            NetWorthData netWorthData = NetWorthData(incomeExpensesState, fireAuthState.userSettings!, assetState, localizations);
             double monthlyIncome = double.parse(userSettings.activeIncome) + double.parse(userSettings.passiveIncome);
-
-            double passiveIncome = double.parse(userSettings.passiveIncome);
-            double passiveIncomeFromDebt =
-                userSettings.debts.fold(0.0, (value, element) => value + element.income);
-            double totalPassiveIncome = passiveIncomeFromDebt + passiveIncome;
+            double totalPassiveIncome = fireProgressCalculator.totalPassiveIncome;
 
             return ScrollableScaffold(title: Text(mainScreenLocalization.translate(MainScreenKeyWords.dashboard), style: appBarTitleStyle), actions: const [
               UserProfileAction()
@@ -133,7 +129,7 @@ class _Dashboard extends State<Dashboard> {
                             icon: const Icon(Icons.money),
                             labelText: netWorthLocalizations.translate(NetWorthKeyWords.netWorthScreenTitle),
                             currency: "$currency ",
-                            value: getCompactFormatter().format(netWorthData.totalNetValue),
+                            value: getCompactFormatter().format(netWorthData.totalGrossValue),
                             elevation: 10),
                         CategorySummary(
                             labelStyle: labelMedium,

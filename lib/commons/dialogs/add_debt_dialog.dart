@@ -4,7 +4,7 @@ import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'debt_dialog.dart';
 import '../../screen/main_screen/i18n/main_screen_key_words.dart';
 import '../../screen/main_screen/i18n/localizations.dart';
-import '../../screen/main_screen/screen_data_model/debt.dart';
+import '../../screen/debts/screen_data_model/debt.dart';
 
 class AddDebtDialog extends StatefulWidget {
   final List<Debt> debts;
@@ -32,12 +32,9 @@ class _AddDebtDialogState extends State<AddDebtDialog> {
     return AlertDialog(
       title: Text(localizations.translate(MainScreenKeyWords.addDebtDialogTitle)),
       content: SingleChildScrollView(
-        child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              buildDebtDialog(localizations, _formKey, Debt.empty()) // TODO: Check initial setting for default values. Are the hints still available???
-            ]),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
+          buildDebtDialog(localizations, _formKey, Debt.empty())
+        ]),
       ),
       actions: [
         TextButton(
@@ -57,7 +54,8 @@ class _AddDebtDialogState extends State<AddDebtDialog> {
                   payment: double.parse(data['payment']),
                   period: int.parse(data['period']),
                   yield: double.parse(data['yield']),
-                  debtReselValue: double.parse(data['debtReselValue'])));
+                  debtReselValue: double.parse(data['debtReselValue']),
+                  createdAt: DateTime.now()));
 
               Navigator.pop(context, debts);
             }

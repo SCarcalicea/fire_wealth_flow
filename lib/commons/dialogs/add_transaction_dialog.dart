@@ -21,8 +21,8 @@ class _AddTransactionDialogState extends State<AddTransactionDialog> {
   final titleController = TextEditingController();
   final amountController = TextEditingController();
   TransactionType selectedType = TransactionType.income;
-  IncomeType selectedIncomeType = IncomeType.passive;
-  ExpenseType selectedExpenseType = ExpenseType.savings;
+  IncomeType selectedIncomeType = IncomeType.active;
+  ExpenseType selectedExpenseType = ExpenseType.needs;
   DateTime currentDate = DateTime.now();
 
   @override

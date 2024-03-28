@@ -143,7 +143,7 @@ class _Investments extends State<Investments> {
                             "${twoDigitsDouble(summariseInvestments.stockPercentage)}%",
                             style: bodySmall),
                         percentageValue: twoDigitsDouble(
-                            summariseInvestments.stockPercentage),
+                            summariseInvestments.stockPercentage/100),
                         gapSize: 100,
                         color: Colors.purple),
                     SubcategoryProgressIndicator(
@@ -154,7 +154,7 @@ class _Investments extends State<Investments> {
                             "${twoDigitsDouble(summariseInvestments.cryptoPercentage)}%",
                             style: bodySmall),
                         percentageValue: twoDigitsDouble(
-                            summariseInvestments.cryptoPercentage),
+                            summariseInvestments.cryptoPercentage/100),
                         gapSize: 50,
                         color: Colors.blue),
                     SubcategoryProgressIndicator(
@@ -166,7 +166,7 @@ class _Investments extends State<Investments> {
                             "${twoDigitsDouble(summariseInvestments.realEstatePercentage)}%",
                             style: bodySmall),
                         percentageValue: twoDigitsDouble(
-                            summariseInvestments.realEstatePercentage),
+                            summariseInvestments.realEstatePercentage/100),
                         gapSize: 50,
                         color: Colors.orange),
                     SubcategoryProgressIndicator(
@@ -177,7 +177,7 @@ class _Investments extends State<Investments> {
                             "${twoDigitsDouble(summariseInvestments.othersPercentage)}%",
                             style: bodySmall),
                         percentageValue: twoDigitsDouble(
-                            summariseInvestments.othersPercentage),
+                            summariseInvestments.othersPercentage/100),
                         gapSize: 50,
                         color: Colors.grey)
                   ],
@@ -257,52 +257,57 @@ class _Investments extends State<Investments> {
                     ])),
           ),
           actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.pop(context);
-              },
-              child: Text(localizations.translate(InvestmentsKeyWords.cancel)),
-            ),
-            if (isEditMode)
-              Consumer<InvestmentState>(builder: (context, investmentState, _) {
-                return TextButton(
+            Row(
+              children: [
+                TextButton(
                   onPressed: () {
-                    deleteInvestment(investment, investmentState);
                     Navigator.pop(context);
                   },
-                  child:
+                  child: Text(localizations.translate(InvestmentsKeyWords.cancel)),
+                ),
+                if (isEditMode)
+                  Consumer<InvestmentState>(builder: (context, investmentState, _) {
+                    return TextButton(
+                      onPressed: () {
+                        deleteInvestment(investment, investmentState);
+                        Navigator.pop(context);
+                      },
+                      child:
                       Text(localizations.translate(InvestmentsKeyWords.delete)),
-                );
-              }),
-            Consumer<InvestmentState>(builder: (context, investmentState, _) {
-              return TextButton(
-                onPressed: () {
-                  if (formKey.currentState!.saveAndValidate()) {
-                    Map<String, dynamic> data = formKey.currentState!.value;
+                    );
+                  }),
+                Consumer<InvestmentState>(builder: (context, investmentState, _) {
+                  return TextButton(
+                    onPressed: () {
+                      if (formKey.currentState!.saveAndValidate()) {
+                        Map<String, dynamic> data = formKey.currentState!.value;
 
-                    Investment newInvestment = Investment(
-                        createdBy: fireAuthState.userId!,
-                        uuid: isEditMode ? investment.uuid : const Uuid().v4(),
-                        type: InvestmentType.values.firstWhere(
-                            (element) => element.name == data['type']),
-                        amount: double.parse(data['amount']),
-                        reselValue: double.parse(data['reselValue']),
-                        instrumentName: data['instrumentName']);
+                        Investment newInvestment = Investment(
+                            createdBy: fireAuthState.userId!,
+                            uuid: isEditMode ? investment.uuid : const Uuid().v4(),
+                            type: InvestmentType.values.firstWhere(
+                                    (element) => element.name == data['type']),
+                            amount: double.parse(data['amount']),
+                            reselValue: double.parse(data['reselValue']),
+                            instrumentName: data['instrumentName'],
+                            createdAt: DateTime.now());
 
-                    if (newInvestment != Investment.empty()) {
-                      isEditMode
-                          ? investmentState.update(newInvestment)
-                          : investmentState.create(newInvestment);
-                    }
+                        if (newInvestment != Investment.empty()) {
+                          isEditMode
+                              ? investmentState.update(newInvestment)
+                              : investmentState.create(newInvestment);
+                        }
 
-                    Navigator.pop(context);
-                  }
-                },
-                child: Text(isEditMode
-                    ? localizations.translate(InvestmentsKeyWords.edit)
-                    : localizations.translate(InvestmentsKeyWords.add)),
-              );
-            }),
+                        Navigator.pop(context);
+                      }
+                    },
+                    child: Text(isEditMode
+                        ? localizations.translate(InvestmentsKeyWords.edit)
+                        : localizations.translate(InvestmentsKeyWords.add)),
+                  );
+                }),
+              ],
+            )
           ],
         );
       },

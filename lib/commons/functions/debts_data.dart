@@ -1,4 +1,4 @@
-import 'package:fire_wealth_flow/screen/expenses/screen_state/state.dart';
+import 'package:fire_wealth_flow/screen/expenses/screen_state/expense_state.dart';
 
 import '../../screen/debts/i18n/debts_key_words.dart';
 import '../../screen/debts/i18n/localizations.dart';

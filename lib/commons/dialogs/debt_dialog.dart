@@ -4,7 +4,7 @@ import 'package:form_builder_validators/form_builder_validators.dart';
 
 import '../../screen/main_screen/i18n/main_screen_key_words.dart';
 import '../../screen/main_screen/i18n/localizations.dart';
-import '../../screen/main_screen/screen_data_model/debt.dart';
+import '../../screen/debts/screen_data_model/debt.dart';
 
 FormBuilder buildDebtDialog(
     MainScreenLocalizations localizations,

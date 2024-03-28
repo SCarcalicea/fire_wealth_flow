@@ -42,17 +42,17 @@ class FinancialTransaction {
 }
 
 enum TransactionType {
-  income,
-  expense,
+  income,  // 0
+  expense, // 1
 }
 
 enum ExpenseType {
-  needs,
-  wants,
-  savings
+  needs,  // 0
+  wants,  // 1
+  savings // 2
 }
 
 enum IncomeType {
-  active,
-  passive
+  active,  // 0
+  passive  // 1
 }

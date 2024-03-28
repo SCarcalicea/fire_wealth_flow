@@ -1,5 +1,5 @@
 import 'package:fire_wealth_flow/screen/debts/i18n/localizations.dart';
-import 'package:fire_wealth_flow/screen/expenses/screen_state/state.dart';
+import 'package:fire_wealth_flow/screen/expenses/screen_state/expense_state.dart';
 import 'package:fire_wealth_flow/screen/net_worth/screen_state/asset_state.dart';
 
 import '../../screen/debts/i18n/debts_key_words.dart';
@@ -68,8 +68,8 @@ class NetWorthData {
       incomePercentage = 0.0;
       savingsPercentage = 0.0;
     } else {
-      incomePercentage = calculatePercentage(savings, income);
-      savingsPercentage = 100 - incomePercentage;
+      savingsPercentage = calculatePercentage(savings, income);
+      incomePercentage = 100 - savingsPercentage;
     }
 
     totalNetValue = totalGrossValue - totalDebtValue;

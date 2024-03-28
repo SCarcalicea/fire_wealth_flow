@@ -7,7 +7,7 @@ import 'package:provider/provider.dart';
 import '../../../commons/widgets/user_profile_action.dart';
 import '../i18n/main_screen_key_words.dart';
 import '../i18n/localizations.dart';
-import '../screen_data_model/debt.dart';
+import '../../debts/screen_data_model/debt.dart';
 import '../screen_data_model/user_settings.dart';
 import '../screen_state/auth_state.dart';
 import '../../../commons/dialogs/add_debt_dialog.dart';
@@ -89,7 +89,7 @@ class _InitialSettingsState extends State<InitialSettings> {
                           name: 'passiveIncome',
                           decoration: InputDecoration(
                               labelText: localizations
-                                  .translate(MainScreenKeyWords.passiveIncome),
+                                  .translate(MainScreenKeyWords.passiveIncomeInitialConfig),
                               hintText: localizations
                                   .translate(MainScreenKeyWords.passiveIncomeHint),
                               hintStyle: hintStyle),

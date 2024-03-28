@@ -35,6 +35,16 @@ class IncomeExpensesState extends ChangeNotifier {
           );
         }
       }
+
+      // Filter out transactions and show only the ones for current month.
+      List<FinancialTransaction> currentMonthTransactions = [];
+      for (FinancialTransaction transaction in _transactions) {
+        if(transaction.date.month == DateTime.now().month) {
+          currentMonthTransactions.add(transaction);
+        }
+      }
+      _transactions = currentMonthTransactions;
+
       notifyListeners();
     });
   }

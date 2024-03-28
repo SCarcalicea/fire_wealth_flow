@@ -134,43 +134,47 @@ class _EditTransactionDialogState extends State<EditTransactionDialog> {
         ),
       ),
       actions: [
-        TextButton(
-          onPressed: () {
-            Navigator.pop(context);
-          },
-          child: Text(localizations.translate(ExpensesKeyWords.cancel)),
-        ),
-        TextButton(
-          onPressed: () {
-            widget.onTransactionDeleted();
-            Navigator.pop(context);
-          },
-          child: Text(localizations.translate(ExpensesKeyWords.delete)),
-        ),
-        TextButton(
-          onPressed: () {
-            String title = titleController.text.trim();
-            double amount = double.tryParse(amountController.text.trim()) ?? 0;
+       Row(
+         children: [
+           TextButton(
+             onPressed: () {
+               Navigator.pop(context);
+             },
+             child: Text(localizations.translate(ExpensesKeyWords.cancel)),
+           ),
+           TextButton(
+             onPressed: () {
+               widget.onTransactionDeleted();
+               Navigator.pop(context);
+             },
+             child: Text(localizations.translate(ExpensesKeyWords.delete)),
+           ),
+           TextButton(
+             onPressed: () {
+               String title = titleController.text.trim();
+               double amount = double.tryParse(amountController.text.trim()) ?? 0;
 
-            if (title.isNotEmpty && amount > 0) {
-              FinancialTransaction updatedTransaction = FinancialTransaction(
-                selectedIncomeType,
-                selectedExpenseType,
-                userId: widget.transaction.userId,
-                uuid: widget.transaction.uuid,
-                title: title,
-                amount: amount,
-                date: currentDate,
-                type: selectedType,
-              );
+               if (title.isNotEmpty && amount > 0) {
+                 FinancialTransaction updatedTransaction = FinancialTransaction(
+                   selectedIncomeType,
+                   selectedExpenseType,
+                   userId: widget.transaction.userId,
+                   uuid: widget.transaction.uuid,
+                   title: title,
+                   amount: amount,
+                   date: currentDate,
+                   type: selectedType,
+                 );
 
-              widget.onTransactionUpdated(updatedTransaction);
+                 widget.onTransactionUpdated(updatedTransaction);
 
-              Navigator.pop(context);
-            }
-          },
-          child: Text(localizations.translate(ExpensesKeyWords.update)),
-        ),
+                 Navigator.pop(context);
+               }
+             },
+             child: Text(localizations.translate(ExpensesKeyWords.update)),
+           ),
+         ],
+       )
       ],
     );
   }

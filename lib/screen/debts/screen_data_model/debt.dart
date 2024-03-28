@@ -1,4 +1,3 @@
-
 import '../../../commons/utils/dynamic_to_double.dart';
 
 class Debt {
@@ -9,6 +8,7 @@ class Debt {
   double income;
   double payment;
   double debtReselValue;
+  DateTime? createdAt;
 
   Debt(
       {required this.title,
@@ -17,7 +17,8 @@ class Debt {
       required this.yield,
       required this.income,
       required this.payment,
-      required this.debtReselValue});
+      required this.debtReselValue,
+      required this.createdAt});
 
   factory Debt.fromMap(Map<String, dynamic> data) {
     return Debt(
@@ -27,19 +28,12 @@ class Debt {
         yield: convertToDouble(data['yield']),
         income: convertToDouble(data['income']),
         payment: convertToDouble(data['payment']),
-        debtReselValue: convertToDouble(data['debtReselValue']));
+        debtReselValue: convertToDouble(data['debtReselValue']),
+        createdAt: data['createdAt'] == null ? DateTime.now() : data['createdAt'].toDate());
   }
 
   factory Debt.empty() {
-    return Debt(
-      title: '',
-      debt: 0,
-      debtReselValue: 0,
-      income: 0,
-      payment: 0,
-      period: 0,
-      yield: 0
-    );
+    return Debt(title: '', debt: 0, debtReselValue: 0, income: 0, payment: 0, period: 0, yield: 0, createdAt: DateTime.now());
   }
 
   Map<String, dynamic> toMap() {
@@ -50,7 +44,8 @@ class Debt {
       'yield': yield,
       'income': income,
       'payment': payment,
-      'debtReselValue': debtReselValue
+      'debtReselValue': debtReselValue,
+      'createdAt': createdAt
     };
   }
 }

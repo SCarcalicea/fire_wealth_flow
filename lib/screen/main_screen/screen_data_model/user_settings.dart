@@ -1,4 +1,4 @@
-import 'debt.dart';
+import '../../debts/screen_data_model/debt.dart';
 
 class UserSettings {
   String userId;

@@ -1,4 +1,3 @@
-
 import '../../../commons/utils/dynamic_to_double.dart';
 
 class Investment {
@@ -8,6 +7,7 @@ class Investment {
   final double amount;
   final double reselValue;
   final String instrumentName;
+  final DateTime? createdAt;
 
   Investment(
       {required this.uuid,
@@ -15,7 +15,8 @@ class Investment {
       required this.type,
       required this.amount,
       required this.reselValue,
-      required this.instrumentName});
+      required this.instrumentName,
+      required this.createdAt});
 
   factory Investment.fromMap(Map<String, dynamic> data) {
     return Investment(
@@ -24,17 +25,12 @@ class Investment {
         type: InvestmentType.values[data['type']],
         amount: convertToDouble(data['amount']),
         reselValue: convertToDouble(data['reselValue']),
-        instrumentName: data['instrumentName']);
+        instrumentName: data['instrumentName'],
+        createdAt: data['createdAt'] == null ? DateTime.now() : data['createdAt'].toDate());
   }
 
   factory Investment.empty() {
-    return Investment(
-        uuid: '',
-        createdBy: '',
-        type: InvestmentType.CRYPTO,
-        amount: 0,
-        reselValue: 0,
-        instrumentName: '');
+    return Investment(uuid: '', createdBy: '', type: InvestmentType.CRYPTO, amount: 0, reselValue: 0, instrumentName: '', createdAt: DateTime.now());
   }
 
   Map<String, dynamic> toMap() {
@@ -43,8 +39,9 @@ class Investment {
       'createdBy': createdBy,
       'type': type.index,
       'amount': amount,
-      'reselValue' : reselValue,
-      'instrumentName': instrumentName
+      'reselValue': reselValue,
+      'instrumentName': instrumentName,
+      'createdAt': createdAt
     };
   }
 }

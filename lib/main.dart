@@ -1,6 +1,6 @@
 import 'package:fire_wealth_flow/screen/debts/i18n/localizations_delegate.dart';
 import 'package:fire_wealth_flow/screen/expenses/i18n/localizations_delegate.dart';
-import 'package:fire_wealth_flow/screen/expenses/screen_state/state.dart';
+import 'package:fire_wealth_flow/screen/expenses/screen_state/expense_state.dart';
 import 'package:fire_wealth_flow/screen/investments/i18n/localizations_delegate.dart';
 import 'package:fire_wealth_flow/screen/investments/screen_state/investment_state.dart';
 import 'package:fire_wealth_flow/screen/main_screen/firebase_i18n/firebase_delegate.dart';

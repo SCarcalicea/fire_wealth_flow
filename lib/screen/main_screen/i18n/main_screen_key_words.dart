@@ -23,6 +23,7 @@ class MainScreenKeyWords {
   static const String activeIncome = 'activeIncome';
   static const String activeIncomeHint = 'activeIncomeHint';
   static const String passiveIncome = 'passiveIncome';
+  static const String passiveIncomeInitialConfig = 'passiveIncomeInitialConfig';
   static const String passiveIncomeHint = 'passiveIncomeHint';
   static const String monthlyExpenses = 'monthlyExpenses';
   static const String monthlyExpensesHint = 'monthlyExpensesHint';

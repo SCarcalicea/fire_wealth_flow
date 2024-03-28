@@ -1,6 +1,6 @@
 import 'package:fire_core_components/fire_core_components.dart';
 import 'package:fire_wealth_flow/commons/functions/debts_data.dart';
-import 'package:fire_wealth_flow/screen/expenses/screen_state/state.dart';
+import 'package:fire_wealth_flow/screen/expenses/screen_state/expense_state.dart';
 import 'package:fire_wealth_flow/screen/main_screen/screen_state/auth_state.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
@@ -12,7 +12,7 @@ import '../../../commons/utils/math_utils.dart';
 import '../../debts/i18n/debts_key_words.dart';
 import '../../main_screen/i18n/main_screen_key_words.dart';
 import '../../main_screen/i18n/localizations.dart';
-import '../../main_screen/screen_data_model/debt.dart';
+import '../screen_data_model/debt.dart';
 import '../../main_screen/screen_data_model/user_settings.dart';
 import '../i18n/localizations.dart';
 
@@ -33,7 +33,6 @@ class _Debts extends State<Debts> {
 
     return Consumer<FireAuthState>(builder: (context, fireAuthState, _) {
       return Consumer<IncomeExpensesState>(builder: (context, incomeExpensesState, _) {
-
         var localizations = DebtManagementLocalizations.of(context)!;
         UserSettings userInitialSettings = fireAuthState.userSettings!;
         DebtsData debtsData = DebtsData(incomeExpensesState, userInitialSettings, localizations);
@@ -97,13 +96,13 @@ class _Debts extends State<Debts> {
                   SubcategoryProgressIndicator(
                       description: Text(localizations.translate(DebtKeyWords.income), style: bodySmall),
                       percentage: Text("$incomePercentage%", style: bodySmall),
-                      percentageValue: incomePercentage,
+                      percentageValue: incomePercentage / 100,
                       gapSize: 50,
                       color: Colors.purple),
                   SubcategoryProgressIndicator(
                       description: Text(localizations.translate(DebtKeyWords.debt), style: bodySmall),
                       percentage: Text("$debtPercentageOfIncome %", style: bodySmall),
-                      percentageValue: debtPercentageOfIncome,
+                      percentageValue: debtPercentageOfIncome / 100,
                       gapSize: 50,
                       color: Colors.blueAccent),
                 ],
@@ -170,42 +169,47 @@ Future<void> manageDebt(BuildContext context, Debt debt, FireAuthState fireAuthS
                   children: [buildDebtDialog(localizations, formKey, debt)])),
         ),
         actions: [
-          TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-            },
-            child: Text(localizations.translate(MainScreenKeyWords.cancel)),
-          ),
-          if (isEditMode)
-            TextButton(
-              onPressed: () {
-                userSettings.debts.remove(debt);
-                fireAuthState.update(userSettings);
-                Navigator.pop(context);
-              },
-              child: Text(localizations.translate(MainScreenKeyWords.delete)),
-            ),
-          TextButton(
-            onPressed: () {
-              if (formKey.currentState!.saveAndValidate()) {
-                Map<String, dynamic> data = formKey.currentState!.value;
-                Debt editedDebt = Debt(
-                    title: data['title'],
-                    debt: double.parse(data['debt']),
-                    income: double.parse(data['income']),
-                    payment: double.parse(data['payment']),
-                    period: int.parse(data['period']),
-                    yield: double.parse(data['yield']),
-                    debtReselValue: double.parse(data['debtReselValue']));
+          Row(
+            children: [
+              TextButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                child: Text(localizations.translate(MainScreenKeyWords.cancel)),
+              ),
+              if (isEditMode)
+                TextButton(
+                  onPressed: () {
+                    userSettings.debts.remove(debt);
+                    fireAuthState.update(userSettings);
+                    Navigator.pop(context);
+                  },
+                  child: Text(localizations.translate(MainScreenKeyWords.delete)),
+                ),
+              TextButton(
+                onPressed: () {
+                  if (formKey.currentState!.saveAndValidate()) {
+                    Map<String, dynamic> data = formKey.currentState!.value;
+                    Debt editedDebt = Debt(
+                        title: data['title'],
+                        debt: double.parse(data['debt']),
+                        income: double.parse(data['income']),
+                        payment: double.parse(data['payment']),
+                        period: int.parse(data['period']),
+                        yield: double.parse(data['yield']),
+                        debtReselValue: double.parse(data['debtReselValue']),
+                        createdAt: DateTime.now());
 
-                userSettings.debts.remove(debt);
-                userSettings.debts.add(editedDebt);
-                fireAuthState.update(userSettings);
-                Navigator.pop(context);
-              }
-            },
-            child: Text(isEditMode ? localizations.translate(MainScreenKeyWords.update) : localizations.translate(MainScreenKeyWords.add)),
-          ),
+                    userSettings.debts.remove(debt);
+                    userSettings.debts.add(editedDebt);
+                    fireAuthState.update(userSettings);
+                    Navigator.pop(context);
+                  }
+                },
+                child: Text(isEditMode ? localizations.translate(MainScreenKeyWords.update) : localizations.translate(MainScreenKeyWords.add)),
+              ),
+            ],
+          )
         ],
       );
     },

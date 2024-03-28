@@ -11,7 +11,7 @@ import 'package:uuid/uuid.dart';
 import '../../../commons/dialogs/asset_dialog.dart';
 import '../../../commons/utils/math_utils.dart';
 import '../../debts/i18n/localizations.dart';
-import '../../expenses/screen_state/state.dart';
+import '../../expenses/screen_state/expense_state.dart';
 import '../../main_screen/screen_data_model/user_settings.dart';
 import '../i18n/key_words.dart';
 import '../i18n/localizations.dart';
@@ -94,13 +94,13 @@ class _NetWorth extends State<NetWorth> {
                     SubcategoryProgressIndicator(
                         description: Text(debtLocalizations.translate(DebtKeyWords.income), style: bodySmall),
                         percentage: Text("${netWorthData.incomePercentage} %", style: bodySmall),
-                        percentageValue: netWorthData.incomePercentage,
+                        percentageValue: netWorthData.incomePercentage / 100,
                         gapSize: 50,
                         color: Colors.purple),
                     SubcategoryProgressIndicator(
                         description: Text(debtLocalizations.translate(DebtKeyWords.savings), style: bodySmall),
                         percentage: Text("${netWorthData.savingsPercentage} %", style: bodySmall),
-                        percentageValue: netWorthData.savingsPercentage,
+                        percentageValue: netWorthData.savingsPercentage / 100,
                         gapSize: 50,
                         color: Colors.blue)
                   ],
@@ -167,45 +167,50 @@ Future<void> manageAssets(BuildContext context, Asset asset, FireAuthState fireA
                   children: [buildAssetDialog(localizations, formKey, asset)])),
         ),
         actions: [
-          TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-            },
-            child: Text(localizations.translate(NetWorthKeyWords.cancel)),
-          ),
-          if (isEditMode)
-            Consumer<AssetState>(builder: (context, assetState, _) {
-              return TextButton(
+          Row(
+            children: [
+              TextButton(
                 onPressed: () {
-                  deleteAsset(asset, assetState);
                   Navigator.pop(context);
                 },
-                child: Text(localizations.translate(NetWorthKeyWords.delete)),
-              );
-            }),
-          Consumer<AssetState>(builder: (context, assetState, _) {
-            return TextButton(
-              onPressed: () {
-                if (formKey.currentState!.saveAndValidate()) {
-                  Map<String, dynamic> data = formKey.currentState!.value;
+                child: Text(localizations.translate(NetWorthKeyWords.cancel)),
+              ),
+              if (isEditMode)
+                Consumer<AssetState>(builder: (context, assetState, _) {
+                  return TextButton(
+                    onPressed: () {
+                      deleteAsset(asset, assetState);
+                      Navigator.pop(context);
+                    },
+                    child: Text(localizations.translate(NetWorthKeyWords.delete)),
+                  );
+                }),
+              Consumer<AssetState>(builder: (context, assetState, _) {
+                return TextButton(
+                  onPressed: () {
+                    if (formKey.currentState!.saveAndValidate()) {
+                      Map<String, dynamic> data = formKey.currentState!.value;
 
-                  Asset newAsset = Asset(
-                      title: data['title'],
-                      createdBy: userSettings.userId,
-                      value: double.parse(data['value']),
-                      monthlyIncome: double.parse(data['monthlyIncome']),
-                      uuid: isEditMode ? asset.uuid : const Uuid().v4());
+                      Asset newAsset = Asset(
+                          title: data['title'],
+                          createdBy: userSettings.userId,
+                          value: double.parse(data['value']),
+                          monthlyIncome: double.parse(data['monthlyIncome']),
+                          uuid: isEditMode ? asset.uuid : const Uuid().v4(),
+                          createdAt: DateTime.now());
 
-                  if (newAsset != Asset.empty()) {
-                    isEditMode ? assetState.update(newAsset) : assetState.create(newAsset);
-                  }
+                      if (newAsset != Asset.empty()) {
+                        isEditMode ? assetState.update(newAsset) : assetState.create(newAsset);
+                      }
 
-                  Navigator.pop(context);
-                }
-              },
-              child: Text(isEditMode ? localizations.translate(NetWorthKeyWords.edit) : localizations.translate(NetWorthKeyWords.add)),
-            );
-          }),
+                      Navigator.pop(context);
+                    }
+                  },
+                  child: Text(isEditMode ? localizations.translate(NetWorthKeyWords.edit) : localizations.translate(NetWorthKeyWords.add)),
+                );
+              }),
+            ],
+          )
         ],
       );
     },

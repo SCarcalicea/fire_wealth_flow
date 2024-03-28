@@ -9,7 +9,7 @@ import '../../../commons/utils/math_utils.dart';
 import '../../expenses/i18n/expenses_key_words.dart';
 import '../i18n/localizations.dart';
 import '../screen_data_model/transaction.dart';
-import '../screen_state/state.dart';
+import '../screen_state/expense_state.dart';
 import '../../../commons/functions/expenses_data.dart';
 import '../../../commons/dialogs/add_transaction_dialog.dart';
 import '../../../commons/dialogs/edit_transaction_dialog.dart';
@@ -93,7 +93,7 @@ class _Expenses extends State<Expenses> {
                   InvestmentExpenseSummary(
                       textStyle: bodySmall,
                       valueStyle: headlineSmall,
-                      gapSize: 100,
+                      gapSize: 80,
                       topMargin: 0,
                       firstText: localizations.translate(ExpensesKeyWords.totalIncome),
                       firstValue: '${getCompactFormatter().format(transactions.where((element) => element.type == TransactionType.income).map((element) => element.amount).fold(0.0, (previousValue, element) => previousValue + element))}'
@@ -136,19 +136,19 @@ class _Expenses extends State<Expenses> {
                         SubcategoryProgressIndicator(
                             description: Text(localizations.translate(ExpensesKeyWords.needsCategory), style: bodySmall),
                             percentage: Text('${twoDigitsDouble(summariseTransactions.needsPercentage)}%', style: bodySmall),
-                            percentageValue: twoDigitsDouble(summariseTransactions.needsPercentage),
+                            percentageValue: twoDigitsDouble(summariseTransactions.needsPercentage/100),
                             gapSize: 50,
                             color: Colors.green),
                         SubcategoryProgressIndicator(
                             description: Text(localizations.translate(ExpensesKeyWords.wantsCategory), style: bodySmall),
                             percentage: Text('${twoDigitsDouble(summariseTransactions.wantsPercentage)}%', style: bodySmall),
-                            percentageValue: twoDigitsDouble(summariseTransactions.wantsPercentage),
+                            percentageValue: twoDigitsDouble(summariseTransactions.wantsPercentage/100),
                             gapSize: 50,
                             color: Colors.blue),
                         SubcategoryProgressIndicator(
                             description: Text(localizations.translate(ExpensesKeyWords.savingsCategory), style: bodySmall),
                             percentage: Text('${twoDigitsDouble(summariseTransactions.savingsPercentage)}%', style: bodySmall),
-                            percentageValue: twoDigitsDouble(summariseTransactions.savingsPercentage),
+                            percentageValue: twoDigitsDouble(summariseTransactions.savingsPercentage/100),
                             gapSize: 50,
                             color: Colors.red),
                       ],
@@ -236,7 +236,7 @@ class _Expenses extends State<Expenses> {
           },
           titleStyle: Theme.of(context).textTheme.titleMedium,
           detailsStyle: Theme.of(context).textTheme.bodySmall,
-          isExpense: transaction.type == TransactionType.expense,
+          isExpense: transaction.type == TransactionType.income,
           itemDetails: transaction.title,
           itemDate: transaction.date.toString(),
           itemValue: '${getCompactFormatter().format(transaction.amount)} ${localizations.translate(ExpensesKeyWords.currency)}'
