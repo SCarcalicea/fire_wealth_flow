@@ -1,7 +1,7 @@
 class MainScreenKeyWords {
   MainScreenKeyWords._();
 
-  static const String title = 'title';
+  static const String fireUserProfileTitle = 'title';
 
   static const String incomeAndExpenses = 'iAnde';
   static const String netWorth = 'netWorth';

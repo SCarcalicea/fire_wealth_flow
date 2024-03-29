@@ -2,7 +2,7 @@ import 'main_screen_key_words.dart';
 
 const translations = <String, Map<String, String>>{
   'en': {
-    MainScreenKeyWords.title: 'Financial Independence, Retire Early',
+    MainScreenKeyWords.fireUserProfileTitle: 'F.I.R.E. User Profile',
     MainScreenKeyWords.incomeAndExpenses: 'Expenses',
     MainScreenKeyWords.netWorth: 'Net Worth',
     MainScreenKeyWords.investment: 'Investments',
@@ -13,7 +13,7 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.initialSettings: 'Initial Settings',
     MainScreenKeyWords.activeIncome: 'Monthly active income: ',
     MainScreenKeyWords.activeIncomeHint: 'Your time and presence is mandatory!',
-    MainScreenKeyWords.passiveIncome: 'MONTHLY PASSIVE INCOME: ',
+    MainScreenKeyWords.passiveIncome: 'MONTHLY PASSIVE INCOME ',
     MainScreenKeyWords.passiveIncomeInitialConfig: 'Monthly passive income: ',
     MainScreenKeyWords.passiveIncomeHint: 'Your time and presence is rarely required!',
     MainScreenKeyWords.monthlyExpenses: 'Monthly expenses: ',
@@ -44,7 +44,7 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.register: 'Register'
   },
   'ro': {
-    MainScreenKeyWords.title: 'Fără Îngrijorări, Revenire Entuziastă',
+    MainScreenKeyWords.fireUserProfileTitle: 'F.I.R.E. Profil Utilizator',
     MainScreenKeyWords.incomeAndExpenses: 'Cheltuieli',
     MainScreenKeyWords.netWorth: 'Avere',
     MainScreenKeyWords.investment: 'Investitii',

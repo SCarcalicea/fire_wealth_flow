@@ -14,7 +14,7 @@ const translations = <String, Map<String, String>>{
     InvestmentsKeyWords.potentialGain : 'Potential monthly income',
     InvestmentsKeyWords.investmentTitle : 'Investment name',
     InvestmentsKeyWords.investmentValue : 'Investment value',
-    InvestmentsKeyWords.totalInvested : 'Total Invested:',
+    InvestmentsKeyWords.totalInvested : 'Total Invested',
     InvestmentsKeyWords.investedInitially : 'Initial value',
     InvestmentsKeyWords.currentValue : 'Current value',
     InvestmentsKeyWords.stock : 'Stock',

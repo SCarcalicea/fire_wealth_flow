@@ -18,8 +18,8 @@ const translations = <String, Map<String, String>>{
     NetWorthKeyWords.assetMonthlyIncome : 'Monthly income from asset',
     NetWorthKeyWords.assetValue : 'Asset value',
     NetWorthKeyWords.currentAssets : 'Current assets',
-    NetWorthKeyWords.totalAssetValue : 'Assets Total: ',
-    NetWorthKeyWords.totalNetWorth : 'Net Worth: '
+    NetWorthKeyWords.totalAssetValue : 'Assets Total ',
+    NetWorthKeyWords.totalNetWorth : 'Net Worth '
 
   },
   'ro': {

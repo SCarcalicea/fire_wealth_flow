@@ -61,13 +61,14 @@ class FireWealthFlow extends StatelessWidget {
         title: 'FIRE Wealth Flow',
         theme: Provider.of<ThemeModel>(context).currentTheme,
         localeListResolutionCallback: (locales, supportedLocales) {
-          for (Locale locale in locales!) {
-            if (supportedLocales.any((element) => element.toString() == locale.toString())) {
-              return locale;
-            }
-          }
+          // for (Locale locale in locales!) {
+          //   if (supportedLocales.any((element) => element.toString() == locale.toString())) {
+          //     return locale;
+          //   }
+          // }
           return const Locale('en', 'US');
         },
+        debugShowCheckedModeBanner: false,
         supportedLocales: const [
           Locale('en'),
           Locale('ro'),

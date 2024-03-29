@@ -34,7 +34,7 @@ class _AuthenticationState extends State<Authentication> {
                 child: AspectRatio(
                   aspectRatio: 1,
                   child:
-                  Image(image: AssetImage('assets/flutterfire_300x.png')),
+                  Image(image: AssetImage('assets/logo.png')),
                 ),
               );
             },
@@ -60,7 +60,7 @@ class _AuthenticationState extends State<Authentication> {
                 child: AspectRatio(
                   aspectRatio: 1,
                   child:
-                  Image(image: AssetImage('assets/flutterfire_300x.png')),
+                  Image(image: AssetImage('assets/logo.png')),
                 ),
               );
             },
