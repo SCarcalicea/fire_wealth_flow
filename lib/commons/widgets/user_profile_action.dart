@@ -1,7 +1,7 @@
 import 'package:fire_wealth_flow/screen/main_screen/i18n/localizations.dart';
 import 'package:fire_wealth_flow/screen/main_screen/i18n/main_screen_key_words.dart';
 import 'package:fire_wealth_flow/theme/theme_switcher.dart';
-import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_auth/firebase_auth.dart' hide EmailAuthProvider;
 import 'package:firebase_ui_auth/firebase_ui_auth.dart';
 import 'package:flutter/material.dart';
 
@@ -26,6 +26,9 @@ class UserProfileAction extends StatelessWidget {
                   title: Text(localizations.translate(MainScreenKeyWords.fireUserProfileTitle)),
                   centerTitle: true,
                 ),
+                providers: [
+                  EmailAuthProvider(),
+                ],
                 actions: [
                   SignedOutAction((context) {
                     FirebaseAuth.instance.signOut();
