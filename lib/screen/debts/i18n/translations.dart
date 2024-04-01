@@ -3,7 +3,7 @@ import 'debts_key_words.dart';
 const translations = <String, Map<String, String>>{
   'en': {
     DebtKeyWords.addDebt: 'Add Debt',
-    DebtKeyWords.debtManagementScreenTitle: 'Debt management',
+    DebtKeyWords.debtManagementScreenTitle: 'Debts',
     DebtKeyWords.debtToolTip: 'Green = Income; Red = Expense; Blue = Months Left',
     DebtKeyWords.totalValueHint: 'Current value if asset is sold',
     DebtKeyWords.effectiveness: 'Credit effectiveness',
@@ -28,5 +28,89 @@ const translations = <String, Map<String, String>>{
     DebtKeyWords.income: 'VENIT',
     DebtKeyWords.debt: 'DATORIE',
     DebtKeyWords.savings: 'ECONOMII'
+  },
+  'fr': {
+    DebtKeyWords.addDebt: 'Ajouter une dette',
+    DebtKeyWords.debtManagementScreenTitle: 'Dettes',
+    DebtKeyWords.debtToolTip: 'Vert = Revenu; Rouge = Dépense; Bleu = Mois restants',
+    DebtKeyWords.totalValueHint: 'Valeur actuelle si l’actif est vendu',
+    DebtKeyWords.effectiveness: 'Efficacité du crédit',
+    DebtKeyWords.currency : '€',
+    DebtKeyWords.monthsLeft : 'Mois restants',
+    DebtKeyWords.totalDebtTitle : 'Dette totale',
+    DebtKeyWords.totalMonthlyPaymentTitle : 'Paiement mensuel',
+    DebtKeyWords.income: 'REVENU',
+    DebtKeyWords.debt: 'DETTE',
+    DebtKeyWords.savings: 'ÉPARGNE'
+  },
+  'de': {
+    DebtKeyWords.addDebt: 'Schulden hinzufügen',
+    DebtKeyWords.debtManagementScreenTitle: 'Schuldenverwaltung',
+    DebtKeyWords.debtToolTip: 'Grün = Einkommen; Rot = Ausgaben; Blau = Verbleibende Monate',
+    DebtKeyWords.totalValueHint: 'Aktueller Wert bei Verkauf des Vermögenswerts',
+    DebtKeyWords.effectiveness: 'Kreditwirksamkeit',
+    DebtKeyWords.currency : '€',
+    DebtKeyWords.monthsLeft : 'Verbleibende Monate',
+    DebtKeyWords.totalDebtTitle : 'Gesamtschulden',
+    DebtKeyWords.totalMonthlyPaymentTitle : 'Monatliche Zahlung',
+    DebtKeyWords.income: 'EINKOMMEN',
+    DebtKeyWords.debt: 'SCHULDEN',
+    DebtKeyWords.savings: 'ERSPARNISSE'
+  },
+  'es': {
+    DebtKeyWords.addDebt: 'Agregar deuda',
+    DebtKeyWords.debtManagementScreenTitle: 'Deudas',
+    DebtKeyWords.debtToolTip: 'Verde = Ingresos; Rojo = Gastos; Azul = Meses restantes',
+    DebtKeyWords.totalValueHint: 'Valor actual si se vende el activo',
+    DebtKeyWords.effectiveness: 'Eficacia del crédito',
+    DebtKeyWords.currency : '€',
+    DebtKeyWords.monthsLeft : 'Meses restantes',
+    DebtKeyWords.totalDebtTitle : 'Deuda total',
+    DebtKeyWords.totalMonthlyPaymentTitle : 'Pago mensual',
+    DebtKeyWords.income: 'INGRESOS',
+    DebtKeyWords.debt: 'DEUDA',
+    DebtKeyWords.savings: 'AHORROS'
+  },
+  'zh': {
+    DebtKeyWords.addDebt: '添加债务',
+    DebtKeyWords.debtManagementScreenTitle: '债务管理',
+    DebtKeyWords.debtToolTip: '绿色 = 收入；红色 = 支出；蓝色 = 剩余月份',
+    DebtKeyWords.totalValueHint: '资产出售的当前价值',
+    DebtKeyWords.effectiveness: '信贷效率',
+    DebtKeyWords.currency : '¥',
+    DebtKeyWords.monthsLeft : '剩余月份',
+    DebtKeyWords.totalDebtTitle : '总债务',
+    DebtKeyWords.totalMonthlyPaymentTitle : '每月付款',
+    DebtKeyWords.income: '收入',
+    DebtKeyWords.debt: '债务',
+    DebtKeyWords.savings: '储蓄'
+  },
+  'hi': {
+    DebtKeyWords.addDebt: 'कर्ज जोड़ें',
+    DebtKeyWords.debtManagementScreenTitle: 'कर्ज प्रबंधन',
+    DebtKeyWords.debtToolTip: 'हरा = आय; लाल = खर्च; नीला = शेष महीने',
+    DebtKeyWords.totalValueHint: 'संपत्ति बेचने पर वर्तमान मूल्य',
+    DebtKeyWords.effectiveness: 'क्रेडिट प्रभावशीलता',
+    DebtKeyWords.currency : '₹',
+    DebtKeyWords.monthsLeft : 'शेष महीने',
+    DebtKeyWords.totalDebtTitle : 'कुल कर्ज',
+    DebtKeyWords.totalMonthlyPaymentTitle : 'मासिक भुगतान',
+    DebtKeyWords.income: 'आय',
+    DebtKeyWords.debt: 'कर्ज',
+    DebtKeyWords.savings: 'बचत'
+  },
+  'bn': {
+    DebtKeyWords.addDebt: 'ঋণ যোগ করুন',
+    DebtKeyWords.debtManagementScreenTitle: 'ঋণ পরিচালনা',
+    DebtKeyWords.debtToolTip: 'সবুজ = আয়; লাল = ব্যয়; নীল = বাকি মাসগুলি',
+    DebtKeyWords.totalValueHint: 'সম্পত্তি বিক্রি হলে বর্তমান মূল্য',
+    DebtKeyWords.effectiveness: 'ক্রেডিটের কার্যকারিতা',
+    DebtKeyWords.currency : '৳',
+    DebtKeyWords.monthsLeft : 'বাকি মাসগুলি',
+    DebtKeyWords.totalDebtTitle : 'মোট ঋণ',
+    DebtKeyWords.totalMonthlyPaymentTitle : 'মাসিক পেমেন্ট',
+    DebtKeyWords.income: 'আয়',
+    DebtKeyWords.debt: 'ঋণ',
+    DebtKeyWords.savings: 'সঞ্চয়'
   }
 };

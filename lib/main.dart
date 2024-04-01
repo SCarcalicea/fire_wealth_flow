@@ -61,19 +61,23 @@ class FireWealthFlow extends StatelessWidget {
         title: 'FIRE Wealth Flow',
         theme: Provider.of<ThemeModel>(context).currentTheme,
         localeListResolutionCallback: (locales, supportedLocales) {
-          // for (Locale locale in locales!) {
-          //   if (supportedLocales.any((element) => element.toString() == locale.toString())) {
-          //     return locale;
-          //   }
-          // }
+          for (Locale locale in locales!) {
+            if (supportedLocales.any((element) => element.languageCode == locale.languageCode)) {
+              return locale;
+            }
+          }
           return const Locale('en', 'US');
         },
         debugShowCheckedModeBanner: false,
         supportedLocales: const [
-          Locale('en'),
-          Locale('ro'),
-          Locale('en_US'),
-          Locale('ro_RO')
+          Locale('en'), // English
+          Locale('ro'), // Romanian
+          Locale('fr'), // French
+          Locale('es'), // Spanish
+          Locale('de'), // German
+          Locale('zh'), // Mandarin Chinese
+          Locale('hi'), // Hindi
+          Locale('bn'), // Bengali
         ],
         localizationsDelegates: [
           const MainScreenLocalizationsDelegate(),

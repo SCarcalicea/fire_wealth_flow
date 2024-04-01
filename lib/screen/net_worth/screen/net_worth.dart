@@ -3,6 +3,7 @@ import 'package:fire_wealth_flow/commons/functions/net_worth_data.dart';
 import 'package:fire_wealth_flow/screen/debts/i18n/debts_key_words.dart';
 import 'package:fire_wealth_flow/screen/main_screen/screen_state/auth_state.dart';
 import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:provider/provider.dart';
@@ -43,7 +44,7 @@ class _NetWorth extends State<NetWorth> {
           String currency = netWorthData.currency;
 
           return ScrollableScaffold(
-            title: Text(localizations.translate(NetWorthKeyWords.netWorthScreenTitle), style: appBarTitleStyle),
+            title: FittedBox(fit:BoxFit.scaleDown, child: Text(localizations.translate(NetWorthKeyWords.netWorthScreenTitle), style: appBarTitleStyle)),
             headerWidget: Container(
               color: Theme.of(context).primaryColor,
               child: RoundedRectangularButton(
@@ -57,15 +58,18 @@ class _NetWorth extends State<NetWorth> {
             body: [
               SingleChildScrollView(
                   child: Column(children: [
-                InvestmentExpenseSummary(
-                    textStyle: bodySmall,
-                    valueStyle: headlineSmall,
-                    gapSize: 100,
-                    topMargin: 0,
-                    firstText: localizations.translate(NetWorthKeyWords.totalAssetValue),
-                    firstValue: "${getCompactFormatter().format(netWorthData.totalGrossValue)} $currency",
-                    secondText: localizations.translate(NetWorthKeyWords.totalNetWorth),
-                    secondValue: "${getCompactFormatter().format(netWorthData.totalNetValue)} $currency"),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: InvestmentExpenseSummary(
+                      textStyle: bodySmall,
+                      valueStyle: headlineSmall,
+                      gapSize: 80,
+                      topMargin: 0,
+                      firstText: localizations.translate(NetWorthKeyWords.totalAssetValue),
+                      firstValue: "${getCompactFormatter().format(netWorthData.totalGrossValue)} $currency",
+                      secondText: localizations.translate(NetWorthKeyWords.totalNetWorth),
+                      secondValue: "${getCompactFormatter().format(netWorthData.totalNetValue)} $currency"),
+                ),
               ])),
               IncomeExpenseChart(
                 pieChartSectionData: [

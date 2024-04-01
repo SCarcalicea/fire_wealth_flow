@@ -1,6 +1,7 @@
 import 'package:fire_core_components/fire_core_components.dart';
 import 'package:fire_wealth_flow/screen/main_screen/screen_state/auth_state.dart';
 import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -90,17 +91,20 @@ class _Expenses extends State<Expenses> {
           body: [
             SingleChildScrollView(
                 child: Column(children: [
-                  InvestmentExpenseSummary(
-                      textStyle: bodySmall,
-                      valueStyle: headlineSmall,
-                      gapSize: 80,
-                      topMargin: 0,
-                      firstText: localizations.translate(ExpensesKeyWords.totalIncome),
-                      firstValue: '${getCompactFormatter().format(transactions.where((element) => element.type == TransactionType.income).map((element) => element.amount).fold(0.0, (previousValue, element) => previousValue + element))}'
-                          ' ${localizations.translate(ExpensesKeyWords.currency)}',
-                      secondText: localizations.translate(ExpensesKeyWords.totalExpense),
-                      secondValue: '${getCompactFormatter().format(transactions.where((element) => element.type == TransactionType.expense).map((element) => element.amount).fold(0.0, (previousValue, element) => previousValue + element))}'
-                          ' ${localizations.translate(ExpensesKeyWords.currency)}'
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: InvestmentExpenseSummary(
+                        textStyle: bodySmall,
+                        valueStyle: headlineSmall,
+                        gapSize: 80,
+                        topMargin: 0,
+                        firstText: localizations.translate(ExpensesKeyWords.totalIncome),
+                        firstValue: '${getCompactFormatter().format(transactions.where((element) => element.type == TransactionType.income).map((element) => element.amount).fold(0.0, (previousValue, element) => previousValue + element))}'
+                            ' ${localizations.translate(ExpensesKeyWords.currency)}',
+                        secondText: localizations.translate(ExpensesKeyWords.totalExpense),
+                        secondValue: '${getCompactFormatter().format(transactions.where((element) => element.type == TransactionType.expense).map((element) => element.amount).fold(0.0, (previousValue, element) => previousValue + element))}'
+                            ' ${localizations.translate(ExpensesKeyWords.currency)}'
+                    ),
                   ),
                   IncomeExpenseChart(
                     pieChartSectionData: [
@@ -135,19 +139,19 @@ class _Expenses extends State<Expenses> {
                       children: [
                         SubcategoryProgressIndicator(
                             description: Text(localizations.translate(ExpensesKeyWords.needsCategory), style: bodySmall),
-                            percentage: Text('${twoDigitsDouble(summariseTransactions.needsPercentage)}%', style: bodySmall),
+                            percentage: Text('${twoDigitsDouble(summariseTransactions.needsPercentage)} %', style: bodySmall),
                             percentageValue: twoDigitsDouble(summariseTransactions.needsPercentage/100),
                             gapSize: 50,
                             color: Colors.green),
                         SubcategoryProgressIndicator(
                             description: Text(localizations.translate(ExpensesKeyWords.wantsCategory), style: bodySmall),
-                            percentage: Text('${twoDigitsDouble(summariseTransactions.wantsPercentage)}%', style: bodySmall),
+                            percentage: Text('${twoDigitsDouble(summariseTransactions.wantsPercentage)} %', style: bodySmall),
                             percentageValue: twoDigitsDouble(summariseTransactions.wantsPercentage/100),
                             gapSize: 50,
                             color: Colors.blue),
                         SubcategoryProgressIndicator(
                             description: Text(localizations.translate(ExpensesKeyWords.savingsCategory), style: bodySmall),
-                            percentage: Text('${twoDigitsDouble(summariseTransactions.savingsPercentage)}%', style: bodySmall),
+                            percentage: Text('${twoDigitsDouble(summariseTransactions.savingsPercentage)} %', style: bodySmall),
                             percentageValue: twoDigitsDouble(summariseTransactions.savingsPercentage/100),
                             gapSize: 50,
                             color: Colors.red),

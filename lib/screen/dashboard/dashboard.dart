@@ -43,7 +43,6 @@ class _Dashboard extends State<Dashboard> {
       return Consumer<AssetState>(builder: (context, assetState, _) {
         return Consumer<InvestmentState>(builder: (context, investmentState, _) {
           return Consumer<IncomeExpensesState>(builder: (context, incomeExpensesState, _) {
-
             var localizations = DebtManagementLocalizations.of(context)!;
             var mainScreenLocalization = MainScreenLocalizations.of(context)!;
             var netWorthLocalizations = NetWorthLocalizations.of(context)!;
@@ -58,94 +57,97 @@ class _Dashboard extends State<Dashboard> {
 
             String currency = localizations.translate(DebtKeyWords.currency);
             String userId = fireAuthState.userId!;
-            List<FinancialTransaction> transactions = incomeExpensesState
-                .transactions
-                .where((element) => element.userId == userId)
-                .toList();
+            List<FinancialTransaction> transactions = incomeExpensesState.transactions.where((element) => element.userId == userId).toList();
 
             double monthlyIncome = double.parse(userSettings.activeIncome) + double.parse(userSettings.passiveIncome);
             double totalPassiveIncome = fireProgressCalculator.totalPassiveIncome;
 
-            return ScrollableScaffold(title: Text(mainScreenLocalization.translate(MainScreenKeyWords.dashboard), style: appBarTitleStyle), actions: const [
-              UserProfileAction()
-            ], body: [
-              Center(
-                  child: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    Text('${mainScreenLocalization.translate(MainScreenKeyWords.welcome)} ${fireAuthState.userName ?? ' '}', style: welcomeStyle),
-                    OverallSummary(
-                      currentBalance: getCompactFormatter().format(monthlyIncome),
-                      fireAmount: getCompactFormatter().format(fireProgressCalculator.estimatedInvestmentsForFIRE),
-                      netWorth: getCompactFormatter().format(totalPassiveIncome),
-                      currency: '${localizations.translate(DebtKeyWords.currency)} ',
-                      currentBalanceLabel: mainScreenLocalization.translate(MainScreenKeyWords.monthlyIncome),
-                      fireAmountLabel: mainScreenLocalization.translate(MainScreenKeyWords.fireNumber),
-                      netWorthLabel: mainScreenLocalization.translate(MainScreenKeyWords.passiveIncome),
-                      labelStyle: labelMedium,
-                      valueStyle: headlineSmall,
-                    ),
-                    Container(
-                      margin: const EdgeInsets.only(left: 20, right: 20),
-                      child: Card(
-                        surfaceTintColor: Theme.of(context).cardColor,
-                        elevation: 10,
-                        child: FireProgressIndicator(
-                            progressPercentageText: "${mainScreenLocalization.translate(MainScreenKeyWords.progressIndicatorText)} $firePercentage%",
-                            financialIndependenceProgress: fireProgressValue,
-                            textStyle: progressIndicatorStyle),
-                      ),
-                    ),
-                    Row(
+            return ScrollableScaffold(
+                title: FittedBox(
+                    fit: BoxFit.scaleDown, child: Text(mainScreenLocalization.translate(MainScreenKeyWords.dashboard), style: appBarTitleStyle)),
+                actions: const [
+                  UserProfileAction()
+                ],
+                body: [
+                  Center(
+                      child: SingleChildScrollView(
+                    child: Column(
                       children: [
-                        CategorySummary(
-                            labelStyle: labelMedium,
-                            valueStyle: headlineSmall,
-                            icon: const Icon(Icons.trending_up),
-                            labelText: investmentLocalizations.translate(InvestmentsKeyWords.investmentManagementScreenTitle),
-                            currency: "$currency ",
-                            value: getCompactFormatter().format(investmentState.investments
-                                .where((element) => element.createdBy == fireAuthState.userId)
-                                .map((e) => e.amount)
-                                .fold(0.0, (previousValue, element) => element + previousValue)),
-                            elevation: 10),
-                        CategorySummary(
-                            labelStyle: labelMedium,
-                            valueStyle: headlineSmall,
-                            icon: const Icon(Icons.attach_money),
-                            labelText: incomeExpensesLocalizations.translate(ExpensesKeyWords.expense),
-                            currency: "$currency ",
-                            value: getCompactFormatter().format(transactions.where((element) => element.type == TransactionType.expense)
-                                .map((element) => element.amount)
-                                .fold(0.0, (previousValue, element) => previousValue + element)),
-                            elevation: 10)
+                        Text('${mainScreenLocalization.translate(MainScreenKeyWords.welcome)} ${fireAuthState.userName ?? ' '}', style: welcomeStyle),
+                        OverallSummary(
+                          currentBalance: getCompactFormatter().format(monthlyIncome),
+                          fireAmount: getCompactFormatter().format(fireProgressCalculator.estimatedInvestmentsForFIRE),
+                          netWorth: getCompactFormatter().format(totalPassiveIncome),
+                          currency: '${localizations.translate(DebtKeyWords.currency)} ',
+                          currentBalanceLabel: mainScreenLocalization.translate(MainScreenKeyWords.monthlyIncome),
+                          fireAmountLabel: mainScreenLocalization.translate(MainScreenKeyWords.fireNumber),
+                          netWorthLabel: mainScreenLocalization.translate(MainScreenKeyWords.passiveIncome),
+                          labelStyle: labelMedium,
+                          valueStyle: headlineSmall,
+                        ),
+                        Container(
+                          margin: const EdgeInsets.only(left: 20, right: 20),
+                          child: Card(
+                            surfaceTintColor: Theme.of(context).cardColor,
+                            elevation: 10,
+                            child: FireProgressIndicator(
+                                progressPercentageText:
+                                    "${mainScreenLocalization.translate(MainScreenKeyWords.progressIndicatorText)} $firePercentage%",
+                                financialIndependenceProgress: fireProgressValue,
+                                textStyle: progressIndicatorStyle),
+                          ),
+                        ),
+                        Row(
+                          children: [
+                            CategorySummary(
+                                labelStyle: labelMedium,
+                                valueStyle: headlineSmall,
+                                icon: const Icon(Icons.trending_up),
+                                labelText: investmentLocalizations.translate(InvestmentsKeyWords.investmentManagementScreenTitle),
+                                currency: "$currency ",
+                                value: getCompactFormatter().format(investmentState.investments
+                                    .where((element) => element.createdBy == fireAuthState.userId)
+                                    .map((e) => e.amount)
+                                    .fold(0.0, (previousValue, element) => element + previousValue)),
+                                elevation: 10),
+                            CategorySummary(
+                                labelStyle: labelMedium,
+                                valueStyle: headlineSmall,
+                                icon: const Icon(Icons.attach_money),
+                                labelText: incomeExpensesLocalizations.translate(ExpensesKeyWords.expense),
+                                currency: "$currency ",
+                                value: getCompactFormatter().format(transactions
+                                    .where((element) => element.type == TransactionType.expense)
+                                    .map((element) => element.amount)
+                                    .fold(0.0, (previousValue, element) => previousValue + element)),
+                                elevation: 10)
+                          ],
+                        ),
+                        Row(
+                          children: [
+                            CategorySummary(
+                                labelStyle: labelMedium,
+                                valueStyle: headlineSmall,
+                                icon: const Icon(Icons.money),
+                                labelText: netWorthLocalizations.translate(NetWorthKeyWords.netWorthScreenTitle),
+                                currency: "$currency ",
+                                value: getCompactFormatter().format(netWorthData.totalGrossValue),
+                                elevation: 10),
+                            CategorySummary(
+                                labelStyle: labelMedium,
+                                valueStyle: headlineSmall,
+                                icon: const Icon(Icons.money_off),
+                                labelText: localizations.translate(DebtKeyWords.debtManagementScreenTitle),
+                                currency: "$currency ",
+                                value: getCompactFormatter().format(
+                                    userSettings.debts.map((element) => element.debt).fold(0.0, (previousValue, element) => previousValue + element)),
+                                elevation: 10)
+                          ],
+                        )
                       ],
                     ),
-                    Row(
-                      children: [
-                        CategorySummary(
-                            labelStyle: labelMedium,
-                            valueStyle: headlineSmall,
-                            icon: const Icon(Icons.money),
-                            labelText: netWorthLocalizations.translate(NetWorthKeyWords.netWorthScreenTitle),
-                            currency: "$currency ",
-                            value: getCompactFormatter().format(netWorthData.totalGrossValue),
-                            elevation: 10),
-                        CategorySummary(
-                            labelStyle: labelMedium,
-                            valueStyle: headlineSmall,
-                            icon: const Icon(Icons.money_off),
-                            labelText: localizations.translate(DebtKeyWords.debtManagementScreenTitle),
-                            currency: "$currency ",
-                            value: getCompactFormatter().format(
-                                userSettings.debts.map((element) => element.debt).fold(0.0, (previousValue, element) => previousValue + element)),
-                            elevation: 10)
-                      ],
-                    )
-                  ],
-                ),
-              ))
-            ]);
+                  ))
+                ]);
           });
         });
       });

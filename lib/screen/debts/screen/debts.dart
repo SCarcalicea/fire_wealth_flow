@@ -3,6 +3,7 @@ import 'package:fire_wealth_flow/commons/functions/debts_data.dart';
 import 'package:fire_wealth_flow/screen/expenses/screen_state/expense_state.dart';
 import 'package:fire_wealth_flow/screen/main_screen/screen_state/auth_state.dart';
 import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:provider/provider.dart';
@@ -42,7 +43,8 @@ class _Debts extends State<Debts> {
         String currency = debtsData.currency;
 
         return ScrollableScaffold(
-          title: Text(localizations.translate(DebtKeyWords.debtManagementScreenTitle), style: appBarTitleStyle),
+          title:
+              FittedBox(fit: BoxFit.scaleDown, child: Text(localizations.translate(DebtKeyWords.debtManagementScreenTitle), style: appBarTitleStyle)),
           headerWidget: Container(
             color: Theme.of(context).primaryColor,
             child: RoundedRectangularButton(
@@ -56,17 +58,20 @@ class _Debts extends State<Debts> {
           body: [
             SingleChildScrollView(
                 child: Column(children: [
-              InvestmentExpenseSummary(
-                textStyle: bodySmall,
-                valueStyle: headlineSmall,
-                gapSize: 100,
-                topMargin: 0,
-                firstText: localizations.translate(DebtKeyWords.totalDebtTitle),
-                firstValue:
-                    '${getCompactFormatter().format(userInitialSettings.debts.map((element) => element.debt).fold(0.0, (previousValue, element) => previousValue + element))} $currency',
-                secondText: localizations.translate(DebtKeyWords.totalMonthlyPaymentTitle),
-                secondValue:
-                    '${getCompactFormatter().format(userInitialSettings.debts.map((element) => element.payment).fold(0.0, (previousValue, element) => previousValue + element))} $currency',
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: InvestmentExpenseSummary(
+                  textStyle: bodySmall,
+                  valueStyle: headlineSmall,
+                  gapSize: 80,
+                  topMargin: 0,
+                  firstText: localizations.translate(DebtKeyWords.totalDebtTitle),
+                  firstValue:
+                      '${getCompactFormatter().format(userInitialSettings.debts.map((element) => element.debt).fold(0.0, (previousValue, element) => previousValue + element))} $currency',
+                  secondText: localizations.translate(DebtKeyWords.totalMonthlyPaymentTitle),
+                  secondValue:
+                      '${getCompactFormatter().format(userInitialSettings.debts.map((element) => element.payment).fold(0.0, (previousValue, element) => previousValue + element))} $currency',
+                ),
               )
             ])),
             IncomeExpenseChart(
@@ -95,7 +100,7 @@ class _Debts extends State<Debts> {
                 children: [
                   SubcategoryProgressIndicator(
                       description: Text(localizations.translate(DebtKeyWords.income), style: bodySmall),
-                      percentage: Text("$incomePercentage%", style: bodySmall),
+                      percentage: Text("$incomePercentage %", style: bodySmall),
                       percentageValue: incomePercentage / 100,
                       gapSize: 50,
                       color: Colors.purple),

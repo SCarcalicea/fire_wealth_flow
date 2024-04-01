@@ -92,10 +92,10 @@ class ThemeModel extends ChangeNotifier {
         if (states.contains(MaterialState.selected)) {
           // Return selected text style
           return GoogleFonts.permanentMarker(
-              fontSize: 12, fontWeight: FontWeight.bold);
+              fontSize: 10, fontWeight: FontWeight.bold);
         } else {
           // Return unselected text style
-          return GoogleFonts.permanentMarker(fontSize: 12);
+          return GoogleFonts.permanentMarker(fontSize: 10);
         }
       }),
     );

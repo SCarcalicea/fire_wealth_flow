@@ -23,7 +23,10 @@ class UserProfileAction extends StatelessWidget {
             MaterialPageRoute<ProfileScreen>(
               builder: (context) => ProfileScreen(
                 appBar: AppBar(
-                  title: Text(localizations.translate(MainScreenKeyWords.fireUserProfileTitle)),
+                  title: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(localizations.translate(MainScreenKeyWords.fireUserProfileTitle)),
+                  ),
                   centerTitle: true,
                 ),
                 providers: [

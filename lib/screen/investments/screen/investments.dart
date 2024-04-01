@@ -43,10 +43,13 @@ class _Investments extends State<Investments> {
         summariseInvestments.summarize(investments);
 
         return ScrollableScaffold(
-          title: Text(
-              localizations.translate(
-                  InvestmentsKeyWords.investmentManagementScreenTitle),
-              style: appBarTitleStyle),
+          title: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+                localizations.translate(
+                    InvestmentsKeyWords.investmentManagementScreenTitle),
+                style: appBarTitleStyle),
+          ),
           headerWidget: Container(
             color: Theme.of(context).primaryColor,
             child: RoundedRectangularButton(
@@ -62,21 +65,24 @@ class _Investments extends State<Investments> {
           body: [
             SingleChildScrollView(
                 child: Column(children: [
-              InvestmentExpenseSummary(
-                  textStyle: bodySmall,
-                  valueStyle: headlineSmall,
-                  gapSize: 100,
-                  topMargin: 0,
-                  firstText: localizations
-                      .translate(InvestmentsKeyWords.totalInvested),
-                  firstValue:
-                      '${getCompactFormatter().format(investmentState.investments.where((element) => element.createdBy == fireAuthState.userId).map((e) => e.amount).fold(0.0, (previousValue, element) => element + previousValue))}'
-                      ' ${localizations.translate(InvestmentsKeyWords.currency)}',
-                  secondText:
-                      localizations.translate(InvestmentsKeyWords.currentValue),
-                  secondValue:
-                      '${getCompactFormatter().format(investmentState.investments.where((element) => element.createdBy == fireAuthState.userId).map((e) => e.reselValue).fold(0.0, (previousValue, element) => element + previousValue))}'
-                      ' ${localizations.translate(InvestmentsKeyWords.currency)}'),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: InvestmentExpenseSummary(
+                        textStyle: bodySmall,
+                        valueStyle: headlineSmall,
+                        gapSize: 80,
+                        topMargin: 0,
+                        firstText: localizations
+                            .translate(InvestmentsKeyWords.totalInvested),
+                        firstValue:
+                        '${getCompactFormatter().format(investmentState.investments.where((element) => element.createdBy == fireAuthState.userId).map((e) => e.amount).fold(0.0, (previousValue, element) => element + previousValue))}'
+                            ' ${localizations.translate(InvestmentsKeyWords.currency)}',
+                        secondText:
+                        localizations.translate(InvestmentsKeyWords.currentValue),
+                        secondValue:
+                        '${getCompactFormatter().format(investmentState.investments.where((element) => element.createdBy == fireAuthState.userId).map((e) => e.reselValue).fold(0.0, (previousValue, element) => element + previousValue))}'
+                            ' ${localizations.translate(InvestmentsKeyWords.currency)}'),
+                  ),
               IncomeExpenseChart(
                 margins: 20,
                 pieChartSectionData: [
@@ -140,18 +146,18 @@ class _Investments extends State<Investments> {
                             localizations.translate(InvestmentsKeyWords.stock),
                             style: bodySmall),
                         percentage: Text(
-                            "${twoDigitsDouble(summariseInvestments.stockPercentage)}%",
+                            "${twoDigitsDouble(summariseInvestments.stockPercentage)} %",
                             style: bodySmall),
                         percentageValue: twoDigitsDouble(
                             summariseInvestments.stockPercentage/100),
-                        gapSize: 100,
+                        gapSize: 50,
                         color: Colors.purple),
                     SubcategoryProgressIndicator(
                         description: Text(
                             localizations.translate(InvestmentsKeyWords.crypto),
                             style: bodySmall),
                         percentage: Text(
-                            "${twoDigitsDouble(summariseInvestments.cryptoPercentage)}%",
+                            "${twoDigitsDouble(summariseInvestments.cryptoPercentage)} %",
                             style: bodySmall),
                         percentageValue: twoDigitsDouble(
                             summariseInvestments.cryptoPercentage/100),
@@ -163,7 +169,7 @@ class _Investments extends State<Investments> {
                                 .translate(InvestmentsKeyWords.realEstate),
                             style: bodySmall),
                         percentage: Text(
-                            "${twoDigitsDouble(summariseInvestments.realEstatePercentage)}%",
+                            "${twoDigitsDouble(summariseInvestments.realEstatePercentage)} %",
                             style: bodySmall),
                         percentageValue: twoDigitsDouble(
                             summariseInvestments.realEstatePercentage/100),
@@ -174,7 +180,7 @@ class _Investments extends State<Investments> {
                             localizations.translate(InvestmentsKeyWords.other),
                             style: bodySmall),
                         percentage: Text(
-                            "${twoDigitsDouble(summariseInvestments.othersPercentage)}%",
+                            "${twoDigitsDouble(summariseInvestments.othersPercentage)} %",
                             style: bodySmall),
                         percentageValue: twoDigitsDouble(
                             summariseInvestments.othersPercentage/100),
