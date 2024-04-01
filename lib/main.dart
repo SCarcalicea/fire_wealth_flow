@@ -58,7 +58,7 @@ class FireWealthFlow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-        title: 'FIRE Wealth Flow',
+        title: 'FIRE Wealth Flow PRO',
         theme: Provider.of<ThemeModel>(context).currentTheme,
         localeListResolutionCallback: (locales, supportedLocales) {
           for (Locale locale in locales!) {
