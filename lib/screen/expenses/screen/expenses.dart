@@ -1,19 +1,19 @@
 import 'package:fire_core_components/fire_core_components.dart';
 import 'package:fire_wealth_flow/screen/main_screen/screen_state/auth_state.dart';
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../commons/dialogs/add_transaction_dialog.dart';
+import '../../../commons/dialogs/edit_transaction_dialog.dart';
+import '../../../commons/functions/expenses_data.dart';
 import '../../../commons/utils/math_utils.dart';
+import '../../../commons/widgets/coming_soon.dart';
 import '../../expenses/i18n/expenses_key_words.dart';
 import '../i18n/localizations.dart';
 import '../screen_data_model/transaction.dart';
 import '../screen_state/expense_state.dart';
-import '../../../commons/functions/expenses_data.dart';
-import '../../../commons/dialogs/add_transaction_dialog.dart';
-import '../../../commons/dialogs/edit_transaction_dialog.dart';
 
 class Expenses extends StatefulWidget {
   const Expenses({super.key});
@@ -47,7 +47,6 @@ class _Expenses extends State<Expenses> {
             .toList();
 
         summariseTransactions.summarize(transactions);
-
         final localizations = IncomeExpensesLocalizations.of(context)!;
 
         return ScrollableScaffold(
@@ -87,6 +86,9 @@ class _Expenses extends State<Expenses> {
               },
               icon: const Icon(Icons.add),
             ),
+          ),
+          expandedBody: ComingSoon(
+              textStyle: headlineSmall
           ),
           body: [
             SingleChildScrollView(

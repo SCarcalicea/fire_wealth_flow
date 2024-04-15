@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:fire_wealth_flow/screen/dashboard/top_left_menu_i18n/top_left_menu_localizations_delegate.dart';
 import 'package:fire_wealth_flow/screen/debts/i18n/localizations_delegate.dart';
 import 'package:fire_wealth_flow/screen/expenses/i18n/localizations_delegate.dart';
 import 'package:fire_wealth_flow/screen/expenses/screen_state/expense_state.dart';
@@ -105,6 +106,7 @@ class FireWealthFlow extends StatelessWidget {
           const NetWorthLocalizationsDelegate(),
           const InvestmentsManagementLocalizationsDelegate(),
           const IncomeExpensesLocalizationsDelegate(),
+          const TopLeftMenuLocalizationsDelegate(),
           FlutterFireUIRoLocalizationsDelegate(),
           FormBuilderLocalizations.delegate,
           FirebaseUILocalizations.delegate,

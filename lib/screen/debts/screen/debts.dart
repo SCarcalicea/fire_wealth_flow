@@ -3,19 +3,19 @@ import 'package:fire_wealth_flow/commons/functions/debts_data.dart';
 import 'package:fire_wealth_flow/screen/expenses/screen_state/expense_state.dart';
 import 'package:fire_wealth_flow/screen/main_screen/screen_state/auth_state.dart';
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:provider/provider.dart';
 
 import '../../../commons/dialogs/debt_dialog.dart';
 import '../../../commons/utils/math_utils.dart';
+import '../../../commons/widgets/coming_soon.dart';
 import '../../debts/i18n/debts_key_words.dart';
-import '../../main_screen/i18n/main_screen_key_words.dart';
 import '../../main_screen/i18n/localizations.dart';
-import '../screen_data_model/debt.dart';
+import '../../main_screen/i18n/main_screen_key_words.dart';
 import '../../main_screen/screen_data_model/user_settings.dart';
 import '../i18n/localizations.dart';
+import '../screen_data_model/debt.dart';
 
 class Debts extends StatefulWidget {
   const Debts({super.key});
@@ -34,7 +34,9 @@ class _Debts extends State<Debts> {
 
     return Consumer<FireAuthState>(builder: (context, fireAuthState, _) {
       return Consumer<IncomeExpensesState>(builder: (context, incomeExpensesState, _) {
+
         var localizations = DebtManagementLocalizations.of(context)!;
+
         UserSettings userInitialSettings = fireAuthState.userSettings!;
         DebtsData debtsData = DebtsData(incomeExpensesState, userInitialSettings, localizations);
 
@@ -54,6 +56,9 @@ class _Debts extends State<Debts> {
               },
               label: Text(localizations.translate(DebtKeyWords.addDebt)),
             ),
+          ),
+          expandedBody: ComingSoon(
+              textStyle: headlineSmall
           ),
           body: [
             SingleChildScrollView(

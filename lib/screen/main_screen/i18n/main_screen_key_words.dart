@@ -53,4 +53,5 @@ class MainScreenKeyWords {
   static const String welcome = 'welcome';
 
   static const String fireProgressIndicator = 'fireProgressIndicator';
+  static const String comingSoon = "comingSoon";
 }

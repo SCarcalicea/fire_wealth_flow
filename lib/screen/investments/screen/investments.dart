@@ -1,18 +1,20 @@
 import 'package:fire_core_components/fire_core_components.dart';
 import 'package:fire_wealth_flow/screen/main_screen/screen_state/auth_state.dart';
 import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:provider/provider.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../commons/dialogs/investment_dialog.dart';
+import '../../../commons/functions/investments_data.dart';
 import '../../../commons/utils/math_utils.dart';
+import '../../../commons/widgets/coming_soon.dart';
 import '../i18n/investments_key_words.dart';
 import '../i18n/localizations.dart';
 import '../screen_data_model/investment.dart';
 import '../screen_state/investment_state.dart';
-import '../../../commons/functions/investments_data.dart';
 
 class Investments extends StatefulWidget {
   const Investments({super.key});
@@ -61,6 +63,9 @@ class _Investments extends State<Investments> {
               },
               icon: const Icon(Icons.add),
             ),
+          ),
+          expandedBody: ComingSoon(
+              textStyle: headlineSmall
           ),
           body: [
             SingleChildScrollView(

@@ -17,6 +17,7 @@ class UserProfileAction extends StatelessWidget {
 
     return IconButton(
         icon: const Icon(Icons.person),
+        color: Colors.black,
         onPressed: () {
           Navigator.push(
             context,

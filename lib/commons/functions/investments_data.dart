@@ -21,10 +21,10 @@ class InvestmentsData {
       return;
     }
 
-    stockPercentage = _calculatePercentage(investments, totalInvested, InvestmentType.STOCK);
-    cryptoPercentage = _calculatePercentage(investments, totalInvested, InvestmentType.CRYPTO);
-    realEstatePercentage = _calculatePercentage(investments, totalInvested, InvestmentType.REAL_ESTATE);
-    othersPercentage = _calculatePercentage(investments, totalInvested, InvestmentType.OTHERS);
+    stockPercentage = _calculatePercentage(investments, totalInvested, InvestmentType.stock);
+    cryptoPercentage = _calculatePercentage(investments, totalInvested, InvestmentType.crypto);
+    realEstatePercentage = _calculatePercentage(investments, totalInvested, InvestmentType.realEstate);
+    othersPercentage = _calculatePercentage(investments, totalInvested, InvestmentType.others);
 
   }
 

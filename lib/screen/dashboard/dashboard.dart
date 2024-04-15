@@ -1,6 +1,12 @@
 import 'package:fire_core_components/fire_core_components.dart';
+import 'package:fire_wealth_flow/commons/constants/dialog_constants.dart';
+import 'package:fire_wealth_flow/commons/dialogs/debt_payoff/payoff_profit_dialog.dart';
+import 'package:fire_wealth_flow/commons/dialogs/how_much_car/how_much_car_dialog.dart';
+import 'package:fire_wealth_flow/commons/dialogs/how_much_house/how_much_house_dialog.dart';
+import 'package:fire_wealth_flow/commons/dialogs/time_till_fire/time_till_fire_dialog.dart';
 import 'package:fire_wealth_flow/commons/functions/fire_progress_indicator_data.dart';
 import 'package:fire_wealth_flow/commons/utils/math_utils.dart';
+import 'package:fire_wealth_flow/screen/dashboard/top_left_menu_i18n/top_left_menu_localizations.dart';
 import 'package:fire_wealth_flow/screen/expenses/i18n/localizations.dart';
 import 'package:fire_wealth_flow/screen/expenses/screen_state/expense_state.dart';
 import 'package:fire_wealth_flow/screen/investments/i18n/investments_key_words.dart';
@@ -13,6 +19,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../commons/functions/net_worth_data.dart';
+import '../../commons/widgets/coming_soon.dart';
 import '../../commons/widgets/user_profile_action.dart';
 import '../debts/i18n/debts_key_words.dart';
 import '../debts/i18n/localizations.dart';
@@ -48,6 +55,7 @@ class _Dashboard extends State<Dashboard> {
             var netWorthLocalizations = NetWorthLocalizations.of(context)!;
             var investmentLocalizations = InvestmentsManagementLocalizations.of(context)!;
             var incomeExpensesLocalizations = IncomeExpensesLocalizations.of(context)!;
+            var topLeftMenuLocalizations = TopLeftMenuLocalizations.of(context)!;
 
             UserSettings userSettings = fireAuthState.userSettings!;
             NetWorthData netWorthData = NetWorthData(incomeExpensesState, fireAuthState.userSettings!, assetState, localizations);
@@ -65,9 +73,23 @@ class _Dashboard extends State<Dashboard> {
             return ScrollableScaffold(
                 title: FittedBox(
                     fit: BoxFit.scaleDown, child: Text(mainScreenLocalization.translate(MainScreenKeyWords.dashboard), style: appBarTitleStyle)),
-                actions: const [
-                  UserProfileAction()
-                ],
+                actions: const [UserProfileAction()],
+                leading: PopupMenuButton(
+                    icon: const Icon(Icons.menu),
+                    onSelected: (String choice) {
+                      handleChoice(context, choice);
+                    },
+                    itemBuilder: (BuildContext context) {
+                      return {
+                        DialogConstants.timeTillFire,
+                        DialogConstants.howMuchCar,
+                        DialogConstants.howMuchHouse,
+                        DialogConstants.howMuchCanISave}
+                          .map((String choice) {
+                        return PopupMenuItem<String>(value: choice, child: Text(topLeftMenuLocalizations.translate(choice)));
+                      }).toList();
+                    }),
+                expandedBody: ComingSoon(textStyle: headlineSmall),
                 body: [
                   Center(
                       child: SingleChildScrollView(
@@ -152,5 +174,43 @@ class _Dashboard extends State<Dashboard> {
         });
       });
     });
+  }
+
+  void handleChoice(BuildContext context, String choice) {
+    switch (choice) {
+      case DialogConstants.timeTillFire:
+        showDialog(
+          context: context,
+          builder: (BuildContext context) {
+            return const TimeTillFireDialog();
+          },
+        );
+        break;
+      case DialogConstants.howMuchCar:
+        showDialog(
+          context: context,
+          builder: (BuildContext context) {
+            return const HowMuchCarDialog();
+          },
+        );
+        break;
+      case DialogConstants.howMuchHouse:
+        showDialog(
+          context: context,
+          builder: (BuildContext context) {
+            return const HowMuchHouseDialog();
+          },
+        );
+        break;
+      case DialogConstants.howMuchCanISave:
+        showDialog(
+          context: context,
+          builder: (BuildContext context) {
+            return const DebtPayoffProfitDialog();
+          },
+        );
+        break;
+      default:
+    }
   }
 }

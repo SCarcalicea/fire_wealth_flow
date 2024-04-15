@@ -3,7 +3,6 @@ import 'package:fire_wealth_flow/commons/functions/net_worth_data.dart';
 import 'package:fire_wealth_flow/screen/debts/i18n/debts_key_words.dart';
 import 'package:fire_wealth_flow/screen/main_screen/screen_state/auth_state.dart';
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:provider/provider.dart';
@@ -11,6 +10,7 @@ import 'package:uuid/uuid.dart';
 
 import '../../../commons/dialogs/asset_dialog.dart';
 import '../../../commons/utils/math_utils.dart';
+import '../../../commons/widgets/coming_soon.dart';
 import '../../debts/i18n/localizations.dart';
 import '../../expenses/screen_state/expense_state.dart';
 import '../../main_screen/screen_data_model/user_settings.dart';
@@ -54,6 +54,9 @@ class _NetWorth extends State<NetWorth> {
                 },
                 icon: const Icon(Icons.add),
               ),
+            ),
+            expandedBody: ComingSoon(
+                textStyle: headlineSmall
             ),
             body: [
               SingleChildScrollView(

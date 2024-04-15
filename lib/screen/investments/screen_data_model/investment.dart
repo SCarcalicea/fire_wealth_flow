@@ -30,7 +30,7 @@ class Investment {
   }
 
   factory Investment.empty() {
-    return Investment(uuid: '', createdBy: '', type: InvestmentType.CRYPTO, amount: 0, reselValue: 0, instrumentName: '', createdAt: DateTime.now());
+    return Investment(uuid: '', createdBy: '', type: InvestmentType.crypto, amount: 0, reselValue: 0, instrumentName: '', createdAt: DateTime.now());
   }
 
   Map<String, dynamic> toMap() {
@@ -47,8 +47,8 @@ class Investment {
 }
 
 enum InvestmentType {
-  STOCK,
-  CRYPTO,
-  REAL_ESTATE,
-  OTHERS;
+  stock,
+  crypto,
+  realEstate,
+  others;
 }

@@ -11,15 +11,15 @@ class DestinationsConfiguration {
 
     destinations = <PageDestinationModel>[
       PageDestinationModel(
-          localizations.translate(MainScreenKeyWords.investment), Icon(Icons.trending_up), Icon(Icons.trending_up_outlined)),
+          localizations.translate(MainScreenKeyWords.investment), const Icon(Icons.trending_up), const Icon(Icons.trending_up_outlined)),
       PageDestinationModel(
-          localizations.translate(MainScreenKeyWords.incomeAndExpenses), Icon(Icons.attach_money), Icon(Icons.attach_money_outlined)),
+          localizations.translate(MainScreenKeyWords.incomeAndExpenses), const Icon(Icons.attach_money), const Icon(Icons.attach_money_outlined)),
       PageDestinationModel(
-          localizations.translate(MainScreenKeyWords.dashboard), Icon(Icons.dashboard), Icon(Icons.dashboard_outlined)),
+          localizations.translate(MainScreenKeyWords.dashboard), const Icon(Icons.dashboard), const Icon(Icons.dashboard_outlined)),
       PageDestinationModel(
-          localizations.translate(MainScreenKeyWords.netWorth), Icon(Icons.money), Icon(Icons.money_outlined)),
+          localizations.translate(MainScreenKeyWords.netWorth), const Icon(Icons.money), const Icon(Icons.money_outlined)),
       PageDestinationModel(
-          localizations.translate(MainScreenKeyWords.debt), Icon(Icons.money_off), Icon(Icons.money_off_outlined)),
+          localizations.translate(MainScreenKeyWords.debt), const Icon(Icons.money_off), const Icon(Icons.money_off_outlined)),
     ];
   }
 }

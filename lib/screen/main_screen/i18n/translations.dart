@@ -41,7 +41,8 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.dashboard: 'Dashboard',
     MainScreenKeyWords.termsAndConditions: 'By signing in, you agree to our terms and conditions.',
     MainScreenKeyWords.logIn: 'Login',
-    MainScreenKeyWords.register: 'Register'
+    MainScreenKeyWords.register: 'Register',
+    MainScreenKeyWords.comingSoon: 'Coming soon, scroll up to go back'
   },
   'ro': {
     MainScreenKeyWords.fireUserProfileTitle: 'F.I.R.E. Profil Utilizator',
@@ -82,7 +83,8 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.dashboard: 'Sumar',
     MainScreenKeyWords.termsAndConditions: 'Prin autentificare, ești de acord cu termenii și condițiile noastre.',
     MainScreenKeyWords.logIn: 'Autentificare',
-    MainScreenKeyWords.register: 'Înregistrare'
+    MainScreenKeyWords.register: 'Înregistrare',
+    MainScreenKeyWords.comingSoon: 'In curand, derulati in sus pentur a reveni'
   },
   'fr': {
     MainScreenKeyWords.fireUserProfileTitle: 'Profil Utilisateur F.I.R.E.',
@@ -124,7 +126,8 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.dashboard: 'Accueil',
     MainScreenKeyWords.termsAndConditions: 'En vous connectant, vous acceptez nos termes et conditions.',
     MainScreenKeyWords.logIn: 'Connexion',
-    MainScreenKeyWords.register: 'Inscription'
+    MainScreenKeyWords.register: 'Inscription',
+    MainScreenKeyWords.comingSoon: 'Bientôt disponible, faites défiler vers le haut pour revenir'
   },
   'es': {
     MainScreenKeyWords.fireUserProfileTitle: 'Perfil de Usuario F.I.R.E.',
@@ -166,7 +169,8 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.dashboard: 'Panel',
     MainScreenKeyWords.termsAndConditions: 'Al iniciar sesión, aceptas nuestros términos y condiciones.',
     MainScreenKeyWords.logIn: 'Iniciar Sesión',
-    MainScreenKeyWords.register: 'Registrarse'
+    MainScreenKeyWords.register: 'Registrarse',
+    MainScreenKeyWords.comingSoon: 'Próximamente, desplázate hacia arriba para volver'
   },
   'de': {
     MainScreenKeyWords.fireUserProfileTitle: 'F.I.R.E. Benutzerprofil',
@@ -208,7 +212,8 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.dashboard: 'Dashboard',
     MainScreenKeyWords.termsAndConditions: 'Mit Ihrer Anmeldung stimmen Sie unseren Allgemeinen Geschäftsbedingungen zu.',
     MainScreenKeyWords.logIn: 'Anmelden',
-    MainScreenKeyWords.register: 'Registrieren'
+    MainScreenKeyWords.register: 'Registrieren',
+    MainScreenKeyWords.comingSoon: 'Demnächst, scrollen Sie nach oben, um zurückzugehen'
   },
   'zh': {
     MainScreenKeyWords.fireUserProfileTitle: 'F.I.R.E. 用户档案',
@@ -250,7 +255,8 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.dashboard: '仪表板',
     MainScreenKeyWords.termsAndConditions: '登录即表示您同意我们的条款和条件。',
     MainScreenKeyWords.logIn: '登录',
-    MainScreenKeyWords.register: '注册'
+    MainScreenKeyWords.register: '注册',
+    MainScreenKeyWords.comingSoon: '即将推出，向上滚动以返回'
   },
   'hi': {
     MainScreenKeyWords.fireUserProfileTitle: 'F.I.R.E. उपयोगकर्ता प्रोफ़ाइल',
@@ -292,7 +298,8 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.dashboard: 'डैशबोर्ड',
     MainScreenKeyWords.termsAndConditions: 'साइन इन करके, आप हमारे नियम और शर्तों से सहमत होते हैं।',
     MainScreenKeyWords.logIn: 'लॉग इन',
-    MainScreenKeyWords.register: 'रजिस्टर करें'
+    MainScreenKeyWords.register: 'रजिस्टर करें',
+    MainScreenKeyWords.comingSoon: 'जल्द आ रहा है, वापस जाने के लिए ऊपर स्क्रोल करें'
   },
   'bn': {
     MainScreenKeyWords.fireUserProfileTitle: 'F.I.R.E. ব্যবহারকারীর প্রোফাইল',
@@ -334,6 +341,7 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.dashboard: 'ড্যাশবোর্ড',
     MainScreenKeyWords.termsAndConditions: 'সাইন ইন করে, আপনি আমাদের শর্তাবলী মেনে নিচ্ছেন।',
     MainScreenKeyWords.logIn: 'লগ ইন',
-    MainScreenKeyWords.register: 'নিবন্ধন'
+    MainScreenKeyWords.register: 'নিবন্ধন',
+    MainScreenKeyWords.comingSoon: 'শীঘ্রই আসছে, ফিরে যেতে উপরে স্ক্রোল করুন'
   }
 };
