@@ -8,7 +8,7 @@
 PRODUCT_NAME = FIRE Wealth Flow PRO
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.example.fireWealthFlow
+PRODUCT_BUNDLE_IDENTIFIER = fire.wealth.flow.pro.ios
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2024 com.example. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2024 Carcalicea Sorin. All rights reserved.
