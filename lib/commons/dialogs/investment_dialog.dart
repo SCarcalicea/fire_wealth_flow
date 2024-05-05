@@ -1,3 +1,4 @@
+import 'package:fire_wealth_flow/commons/utils/investment_type_mapper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
@@ -49,11 +50,15 @@ FormBuilder buildInvestmentDialog(
         FormBuilderDropdown(
             name: 'type',
             initialValue: investment.type.name,
-            items: List.of(InvestmentType.values.map((e) => e.name).toList())
+            items: List.of(InvestmentType.values
+                .map((e) => e.name)
+                .toList())
                 .map((type) => DropdownMenuItem<String>(
               alignment: AlignmentDirectional.center,
                 value: type,
-                child: Text(type)
+                child: Text(localizations.translate(
+                    mapInvestmentTypeToKeyword(InvestmentType.values
+                        .firstWhere((element) => element.name == type))))
             ))
                 .toList())
       ]));

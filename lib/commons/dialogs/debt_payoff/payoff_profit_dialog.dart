@@ -80,8 +80,8 @@ class _DebtPayoffProfitDialogState extends State<DebtPayoffProfitDialog> {
 
     double savings = totalInterestPaid - totalInterestPaidWithExtra;
 
-    return "${localizations.translate(TopLeftMenuKeywords.debtPayoffResponseLine1)} \$ ${getCompactFormatter().format(savings)} \n "
-        "${localizations.translate(TopLeftMenuKeywords.debtPayoffResponseLine2)} \$ $newTermMonths";
+    return "${localizations.translate(TopLeftMenuKeywords.debtPayoffResponseLine1)} ${getCompactFormatter().format(savings)} \n "
+        "${localizations.translate(TopLeftMenuKeywords.debtPayoffResponseLine2)} $newTermMonths";
   }
 
   int _calculateNewTermMonths(double principal, double monthlyInterestRate, double payment) {

@@ -27,6 +27,16 @@ class IncomeAndExpensesData {
         .map((e) => e.amount)
         .fold(0, (previousValue, element) => element + previousValue);
 
+    if(monthlyTransactions.isEmpty) {
+      needsPercentage = 0.0;
+      wantsPercentage = 0.0;
+      savingsPercentage = 0.0;
+      incomePercentage = 0.0;
+      incomeVsSavingsPercentage = 0.0;
+      showExpensesChart = false;
+      showIncomeChart = false;
+    }
+
     if (totalMonthExpenses != 0) {
       needsPercentage =
           _calculatePercentage(expenses, totalMonthExpenses, ExpenseType.needs);

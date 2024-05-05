@@ -1,10 +1,14 @@
 import 'package:fire_core_components/fire_core_components.dart';
+import 'package:fire_wealth_flow/commons/dialogs/month_selector/month_selector_dialog.dart';
+import 'package:fire_wealth_flow/screen/dashboard/top_left_menu_i18n/top_left_menu_localizations.dart';
 import 'package:fire_wealth_flow/screen/main_screen/screen_state/auth_state.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
+import '../../../commons/constants/dialog_constants.dart';
 import '../../../commons/dialogs/add_transaction_dialog.dart';
 import '../../../commons/dialogs/edit_transaction_dialog.dart';
 import '../../../commons/functions/expenses_data.dart';
@@ -36,18 +40,21 @@ class _Expenses extends State<Expenses> {
     TextStyle? headlineSmall = Theme.of(context).textTheme.headlineSmall;
     TextStyle? bodySmall = Theme.of(context).textTheme.bodyMedium;
     TextStyle? titleSmall = Theme.of(context).textTheme.titleSmall;
+    // Format the dates to extract only the date part
+    DateFormat dateOnly = DateFormat('yyyy-MM-dd');
 
     return Consumer<FireAuthState>(builder: (context, fireAuthState, _) {
       return Consumer<IncomeExpensesState>(builder: (context, incomeExpensesState, _) {
 
         String userId = fireAuthState.userId!;
         transactions = incomeExpensesState
+            .withUser(userId)
             .transactions
-            .where((element) => element.userId == userId)
             .toList();
 
         summariseTransactions.summarize(transactions);
         final localizations = IncomeExpensesLocalizations.of(context)!;
+        final topLeftMenuLocalizations = TopLeftMenuLocalizations.of(context)!;
 
         return ScrollableScaffold(
           title: FittedBox(
@@ -56,10 +63,22 @@ class _Expenses extends State<Expenses> {
                   localizations.translate(ExpensesKeyWords.incomeExpenseScreenTitle),
                   style: appBarTitleStyle)
           ),
+          leading: PopupMenuButton(
+              icon: const Icon(Icons.menu),
+              onSelected: (String choice) {
+                handleChoice(context, choice, incomeExpensesState);
+              },
+              itemBuilder: (BuildContext context) {
+                return {
+                  DialogConstants.selectMonth
+                }
+                    .map((String choice) {
+                  return PopupMenuItem<String>(value: choice, child: Text(topLeftMenuLocalizations.translate(choice)));
+                }).toList();
+              }),
           headerWidget: Container(
             color: Theme.of(context).primaryColor,
             child:
-
             RoundedRectangularButton(
               label: Text(localizations.translate(ExpensesKeyWords.addTransaction)),
               action: () {
@@ -160,6 +179,21 @@ class _Expenses extends State<Expenses> {
                       ],
                     ),
                   ),
+                  Card(
+                    child: TextButton(
+                        onPressed: (){
+                          showDialog(
+                            context: context,
+                            builder: (BuildContext context) {
+                              return MonthSelectorDialog(incomeExpensesState: incomeExpensesState);
+                            },
+                          ).then((value) => setState(() {
+                            summariseTransactions.summarize(transactions);
+                          }));
+                        },
+                        child: Text("${dateOnly.format(incomeExpensesState.startOfMonth.toLocal())} - ${dateOnly.format(incomeExpensesState.endOfMonth.toLocal())}")
+                    ),
+                  ),
                   IncomeExpenseListView(
                       modelType: ExpenseModel.type,
                       expenseModels: buildExpenseModel(context, incomeExpensesState, transactions, localizations),
@@ -250,5 +284,19 @@ class _Expenses extends State<Expenses> {
     }
 
     return expenseModel;
+  }
+
+  void handleChoice(BuildContext context, String choice, IncomeExpensesState incomeExpensesState) {
+    switch (choice) {
+      case DialogConstants.selectMonth:
+        showDialog(
+          context: context,
+          builder: (BuildContext context) {
+            return MonthSelectorDialog(incomeExpensesState: incomeExpensesState);
+          },
+        );
+        break;
+      default:
+    }
   }
 }

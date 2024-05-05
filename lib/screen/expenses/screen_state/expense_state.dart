@@ -1,52 +1,57 @@
 import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 
 import '../screen_data_model/transaction.dart';
 
 class IncomeExpensesState extends ChangeNotifier {
-  IncomeExpensesState() {
-    init();
-  }
 
   static const String _collectionName = 'transaction';
+  late String currentUserId = '';
+  bool initialized = false;
+  var startOfMonth = DateTime(DateTime.now().year, DateTime.now().month);
+  var endOfMonth = DateTime(DateTime.now().year, DateTime.now().month + 1, 0);
 
   // ignore: unused_field
   StreamSubscription<QuerySnapshot>? _incomeExpensesSub;
   List<FinancialTransaction> _transactions = [];
   List<FinancialTransaction> get transactions => _transactions;
 
-  // TODO: Performance improvement: get only current user transactions.
   Future<void> init() async {
+
     _incomeExpensesSub = FirebaseFirestore.instance
         .collection(_collectionName)
+        .where('userId', isEqualTo: currentUserId)
+        .where('date', isGreaterThanOrEqualTo: startOfMonth)
+        .where('date', isLessThanOrEqualTo: endOfMonth)
         .snapshots()
         .listen((snapshot) {
-      _transactions = [];
-
-      for (final document in snapshot.docs) {
-        if (document.data().isEmpty) {
-          _transactions = [];
-          break;
-        } else {
-          _transactions.add(
-            FinancialTransaction.fromMap(document.data()),
-          );
-        }
-      }
-
-      // Filter out transactions and show only the ones for current month.
-      List<FinancialTransaction> currentMonthTransactions = [];
-      for (FinancialTransaction transaction in _transactions) {
-        if(transaction.date.month == DateTime.now().month) {
-          currentMonthTransactions.add(transaction);
-        }
-      }
-      _transactions = currentMonthTransactions;
+      _transactions = snapshot.docs
+          .map((doc) => FinancialTransaction.fromMap(doc.data()))
+          .toList();
 
       notifyListeners();
+
     });
+  }
+
+  IncomeExpensesState setPeriod(DateTime startTime, DateTime endTime) {
+    startOfMonth = startTime;
+    endOfMonth = endTime;
+    init();
+    return this;
+  }
+
+  IncomeExpensesState withUser(String userId) {
+    if (initialized) {
+      return this;
+    }
+    currentUserId = userId;
+    init();
+    initialized = true;
+    return this;
   }
 
   Future<void> create(FinancialTransaction transaction) async {

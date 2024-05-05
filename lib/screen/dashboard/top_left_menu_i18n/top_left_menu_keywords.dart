@@ -7,9 +7,11 @@ class TopLeftMenuKeywords {
   static const String howMuchCar = DialogConstants.howMuchCar;
   static const String howMuchHouse = DialogConstants.howMuchHouse;
   static const String howMuchCanISave = DialogConstants.howMuchCanISave;
+  static const String monthPicker = DialogConstants.selectMonth;
 
   // Dialog actions
   static const String calculate = 'calculate';
+  static const String ok = 'Ok';
   static const String cancel = 'cancel';
 
   // Dialog key

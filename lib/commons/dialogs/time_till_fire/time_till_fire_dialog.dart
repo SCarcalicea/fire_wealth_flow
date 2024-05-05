@@ -84,6 +84,6 @@ class _TimeTillFireDialogState extends State<TimeTillFireDialog> {
     }
 
     return '${localizations.translate(TopLeftMenuKeywords.timeTillFireResponseLine1)} $yearsUntilFIREWithoutInvestment \n'
-        '${localizations.translate(TopLeftMenuKeywords.timeTillFireResponseLine1)} $yearsUntilFIREWithInvestment';
+        '${localizations.translate(TopLeftMenuKeywords.timeTillFireResponseLine2)} $yearsUntilFIREWithInvestment';
   }
 }

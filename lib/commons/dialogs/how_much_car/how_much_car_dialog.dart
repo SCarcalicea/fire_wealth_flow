@@ -75,8 +75,8 @@ class _HowMuchCarDialogState extends State<HowMuchCarDialog> {
     // Calculate the down payment explicitly as 20% of the calculated max car price
     double downPayment = maxCarPrice * 0.20;
 
-    return "${localizations.translate(TopLeftMenuKeywords.howMuchCarResponseLine1)} \$ ${getCompactFormatter().format(maxCarPrice)}\n"
-        "${localizations.translate(TopLeftMenuKeywords.howMuchCarResponseLine2)} \$ ${getCompactFormatter().format(downPayment)}";
+    return "${localizations.translate(TopLeftMenuKeywords.howMuchCarResponseLine1)} ${getCompactFormatter().format(maxCarPrice)}\n"
+        "${localizations.translate(TopLeftMenuKeywords.howMuchCarResponseLine2)} ${getCompactFormatter().format(downPayment)}";
   }
 
 }

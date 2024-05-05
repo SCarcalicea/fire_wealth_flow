@@ -40,7 +40,7 @@ class _HowMuchHouseDialogState extends State<HowMuchHouseDialog> {
             if (_formKey.currentState!.saveAndValidate()) {
               Map<String, dynamic> data = _formKey.currentState!.value;
               maxHousePrice = _calculateAffordableHousePrice(data[TopLeftMenuKeywords.monthlyIncome], data[TopLeftMenuKeywords.annualInterestRate],
-                  data[TopLeftMenuKeywords.howManyYears], localizations);
+                  data[TopLeftMenuKeywords.years], localizations);
               showSnackBar(context, maxHousePrice);
               Navigator.pop(context);
             }
@@ -71,7 +71,7 @@ class _HowMuchHouseDialogState extends State<HowMuchHouseDialog> {
 
     double downPayment = maxHousePrice * 0.20;
 
-    return "${localizations.translate(TopLeftMenuKeywords.howMuchHouseResponseLine1)} \$${getCompactFormatter().format(maxHousePrice)}\n"
-        "${localizations.translate(TopLeftMenuKeywords.howMuchHouseResponseLine2)} \$${getCompactFormatter().format(downPayment)}";
+    return "${localizations.translate(TopLeftMenuKeywords.howMuchHouseResponseLine1)} ${getCompactFormatter().format(maxHousePrice)}\n"
+        "${localizations.translate(TopLeftMenuKeywords.howMuchHouseResponseLine2)} ${getCompactFormatter().format(downPayment)}";
   }
 }
