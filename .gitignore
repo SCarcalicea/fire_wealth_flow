@@ -38,6 +38,10 @@ migrate_working_dir/
 .gradle/
 android/.gradle/
 
+# Xcode/Apple related
+**/xcshareddata/IDEWorkspaceChecks.plist
+**/xcshareddata/WorkspaceSettings.xcsettings
+
 # Symbolication related
 app.*.symbols
 
