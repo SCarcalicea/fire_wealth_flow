@@ -1,3 +1,5 @@
+import 'package:fire_wealth_flow/commons/constants/dialog_constants.dart';
+
 import 'debts_key_words.dart';
 
 const translations = <String, Map<String, String>>{
@@ -13,7 +15,10 @@ const translations = <String, Map<String, String>>{
     DebtKeyWords.totalMonthlyPaymentTitle : 'Monthly Payment ',
     DebtKeyWords.income: 'INCOME',
     DebtKeyWords.debt: 'DEBT',
-    DebtKeyWords.savings: 'SAVINGS'
+    DebtKeyWords.savings: 'SAVINGS',
+    DebtKeyWords.aboutDebtsTitle: DialogConstants.aboutDebts,
+    DebtKeyWords.aboutDebtsContent: 'Debt is something that you will need to pay for on a monthly basis, a credit card, a mortgage, a utility bill is not a debt is an expense.',
+    DebtKeyWords.cancel: 'Cancel'
   },
   'ro': {
     DebtKeyWords.addDebt: 'Adauga Datorie',
@@ -27,7 +32,10 @@ const translations = <String, Map<String, String>>{
     DebtKeyWords.totalMonthlyPaymentTitle : 'Rata Lunara ',
     DebtKeyWords.income: 'VENIT',
     DebtKeyWords.debt: 'DATORIE',
-    DebtKeyWords.savings: 'ECONOMII'
+    DebtKeyWords.savings: 'ECONOMII',
+    DebtKeyWords.aboutDebtsTitle: "Ce este o datorie?",
+    DebtKeyWords.aboutDebtsContent: "O datorie este ceva ce trebuie platit lunar. Un card de credit, un credit ipotecar, o factura la utilitati nu sunt datorii, ci cheltuieli.",
+    DebtKeyWords.cancel: "Anuleaza"
   },
   'fr': {
     DebtKeyWords.addDebt: 'Ajouter une dette',
@@ -41,7 +49,10 @@ const translations = <String, Map<String, String>>{
     DebtKeyWords.totalMonthlyPaymentTitle : 'Paiement mensuel',
     DebtKeyWords.income: 'REVENU',
     DebtKeyWords.debt: 'DETTE',
-    DebtKeyWords.savings: 'ÉPARGNE'
+    DebtKeyWords.savings: 'ÉPARGNE',
+    DebtKeyWords.aboutDebtsTitle: "Qu'est-ce qu'une dette ?",
+    DebtKeyWords.aboutDebtsContent: "Une dette est quelque chose que vous devez payer chaque mois. Une carte de crédit, un prêt hypothécaire ou une facture de services publics ne sont pas des dettes, mais des dépenses.",
+    DebtKeyWords.cancel: "Annuler"
   },
   'de': {
     DebtKeyWords.addDebt: 'Schulden hinzufügen',
@@ -55,7 +66,10 @@ const translations = <String, Map<String, String>>{
     DebtKeyWords.totalMonthlyPaymentTitle : 'Monatliche Zahlung',
     DebtKeyWords.income: 'EINKOMMEN',
     DebtKeyWords.debt: 'SCHULDEN',
-    DebtKeyWords.savings: 'ERSPARNISSE'
+    DebtKeyWords.savings: 'ERSPARNISSE',
+    DebtKeyWords.aboutDebtsTitle: "Was ist eine Schuld?",
+    DebtKeyWords.aboutDebtsContent: "Eine Schuld ist etwas, das Sie monatlich bezahlen müssen. Eine Kreditkarte, eine Hypothek oder eine Stromrechnung sind keine Schulden, sondern Ausgaben.",
+    DebtKeyWords.cancel: "Abbrechen"
   },
   'es': {
     DebtKeyWords.addDebt: 'Agregar deuda',
@@ -69,7 +83,10 @@ const translations = <String, Map<String, String>>{
     DebtKeyWords.totalMonthlyPaymentTitle : 'Pago mensual',
     DebtKeyWords.income: 'INGRESOS',
     DebtKeyWords.debt: 'DEUDA',
-    DebtKeyWords.savings: 'AHORROS'
+    DebtKeyWords.savings: 'AHORROS',
+    DebtKeyWords.aboutDebtsTitle: "¿Qué es una deuda?",
+    DebtKeyWords.aboutDebtsContent: "Una deuda es algo que debes pagar mensualmente. Una tarjeta de crédito, una hipoteca o una factura de servicios públicos no son deudas, sino gastos.",
+    DebtKeyWords.cancel: "Cancelar"
   },
   'zh': {
     DebtKeyWords.addDebt: '添加债务',
@@ -83,7 +100,10 @@ const translations = <String, Map<String, String>>{
     DebtKeyWords.totalMonthlyPaymentTitle : '每月付款',
     DebtKeyWords.income: '收入',
     DebtKeyWords.debt: '债务',
-    DebtKeyWords.savings: '储蓄'
+    DebtKeyWords.savings: '储蓄',
+    DebtKeyWords.aboutDebtsTitle: "什么是债务？",
+    DebtKeyWords.aboutDebtsContent: "债务是您每月需要偿还的东西。信用卡、房贷或水电费不是债务，而是支出。",
+    DebtKeyWords.cancel: "取消"
   },
   'hi': {
     DebtKeyWords.addDebt: 'कर्ज जोड़ें',
@@ -97,7 +117,10 @@ const translations = <String, Map<String, String>>{
     DebtKeyWords.totalMonthlyPaymentTitle : 'मासिक भुगतान',
     DebtKeyWords.income: 'आय',
     DebtKeyWords.debt: 'कर्ज',
-    DebtKeyWords.savings: 'बचत'
+    DebtKeyWords.savings: 'बचत',
+    DebtKeyWords.aboutDebtsTitle: "कर्ज क्या है?",
+    DebtKeyWords.aboutDebtsContent: "कर्ज वह चीज़ है जिसे आपको हर महीने चुकाना होता है। क्रेडिट कार्ड, होम लोन या बिजली-पानी का बिल कर्ज नहीं बल्कि खर्च हैं।",
+    DebtKeyWords.cancel: "रद्द करें"
   },
   'bn': {
     DebtKeyWords.addDebt: 'ঋণ যোগ করুন',
@@ -111,6 +134,9 @@ const translations = <String, Map<String, String>>{
     DebtKeyWords.totalMonthlyPaymentTitle : 'মাসিক পেমেন্ট',
     DebtKeyWords.income: 'আয়',
     DebtKeyWords.debt: 'ঋণ',
-    DebtKeyWords.savings: 'সঞ্চয়'
+    DebtKeyWords.savings: 'সঞ্চয়',
+    DebtKeyWords.aboutDebtsTitle: "ঋণ কী?",
+    DebtKeyWords.aboutDebtsContent: "ঋণ এমন কিছু যা আপনাকে প্রতি মাসে পরিশোধ করতে হয়। ক্রেডিট কার্ড, বন্ধক বা বিদ্যুৎ বিল ঋণ নয়, ব্যয়।",
+    DebtKeyWords.cancel: "বাতিল করুন"
   }
 };

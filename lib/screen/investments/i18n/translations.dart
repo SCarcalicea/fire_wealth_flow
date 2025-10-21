@@ -1,8 +1,12 @@
+import 'package:fire_wealth_flow/commons/constants/dialog_constants.dart';
+
 import 'investments_key_words.dart';
 
 const translations = <String, Map<String, String>>{
   'en': {
     InvestmentsKeyWords.currency: '\$',
+    InvestmentsKeyWords.investmentAboutTitle: DialogConstants.aboutInvestments,
+    InvestmentsKeyWords.investmentAboutContent: 'Investments are basically assets that are putting money in your pocket.',
     InvestmentsKeyWords.investmentManagementScreenTitle: 'Investments',
     InvestmentsKeyWords.addInvestment: 'Add Investment',
     InvestmentsKeyWords.edit: 'Update',
@@ -24,16 +28,18 @@ const translations = <String, Map<String, String>>{
   },
   'ro': {
     InvestmentsKeyWords.currency: 'Lei',
+    InvestmentsKeyWords.investmentAboutTitle: "Ce este o investitie?",
+    InvestmentsKeyWords.investmentAboutContent: 'O investitie este un bun care iti baga bani in buzunar.',
     InvestmentsKeyWords.investmentManagementScreenTitle: 'Investitii',
     InvestmentsKeyWords.addInvestment: 'Adauga Investitie',
-    InvestmentsKeyWords.edit: 'Adauga',
+    InvestmentsKeyWords.edit: 'Actualizeaza',
     InvestmentsKeyWords.add: 'Adauga',
     InvestmentsKeyWords.cancel: 'Anuleaza',
     InvestmentsKeyWords.delete: 'Sterge',
     InvestmentsKeyWords.addInvestmentDialog: 'Adauga Detalii Investitie',
     InvestmentsKeyWords.tooltipWealth: 'Daca investitia ar fi fost intr-un ETF!',
     InvestmentsKeyWords.potentialGain: 'Castig potential lunar',
-    InvestmentsKeyWords.investmentTitle: 'Denumire investiie',
+    InvestmentsKeyWords.investmentTitle: 'Denumire investitie',
     InvestmentsKeyWords.investmentValue: 'Valoare investitie',
     InvestmentsKeyWords.totalInvested: 'Total Investitii',
     InvestmentsKeyWords.investedInitially: 'Valoare initiala',
@@ -45,6 +51,8 @@ const translations = <String, Map<String, String>>{
   },
   'fr': {
     InvestmentsKeyWords.currency: '€',
+    InvestmentsKeyWords.investmentAboutTitle: "Qu'est-ce qu'un investissement?",
+    InvestmentsKeyWords.investmentAboutContent: 'Les placements sont des actifs qui mettent de l\'argent dans votre poche.',
     InvestmentsKeyWords.investmentManagementScreenTitle: 'Placements',
     InvestmentsKeyWords.addInvestment: 'Ajouter un investissement',
     InvestmentsKeyWords.edit: 'Mettre à jour',
@@ -66,6 +74,8 @@ const translations = <String, Map<String, String>>{
   },
   'es': {
     InvestmentsKeyWords.currency: '€',
+    InvestmentsKeyWords.investmentAboutTitle: "¿Qué es una inversión?",
+    InvestmentsKeyWords.investmentAboutContent: 'Las inversiones son activos que ponen dinero en tu bolsillo.',
     InvestmentsKeyWords.investmentManagementScreenTitle: 'Inversiones',
     InvestmentsKeyWords.addInvestment: 'Agregar inversión',
     InvestmentsKeyWords.edit: 'Actualizar',
@@ -87,6 +97,8 @@ const translations = <String, Map<String, String>>{
   },
   'de': {
     InvestmentsKeyWords.currency: '€',
+    InvestmentsKeyWords.investmentAboutTitle: "Was ist eine Investition?",
+    InvestmentsKeyWords.investmentAboutContent: 'Investitionen sind Vermögenswerte, die Ihnen Geld einbringen.',
     InvestmentsKeyWords.investmentManagementScreenTitle: 'Investitionen',
     InvestmentsKeyWords.addInvestment: 'Investition hinzufügen',
     InvestmentsKeyWords.edit: 'Aktualisieren',
@@ -108,6 +120,8 @@ const translations = <String, Map<String, String>>{
   },
   'zh': {
     InvestmentsKeyWords.currency: '¥',
+    InvestmentsKeyWords.investmentAboutTitle: "什么是投资？",
+    InvestmentsKeyWords.investmentAboutContent: '投资是能够把钱放进你口袋的资产。',
     InvestmentsKeyWords.investmentManagementScreenTitle: '投资',
     InvestmentsKeyWords.addInvestment: '添加投资',
     InvestmentsKeyWords.edit: '更新',
@@ -129,6 +143,8 @@ const translations = <String, Map<String, String>>{
   },
   'hi': {
     InvestmentsKeyWords.currency: '₹',
+    InvestmentsKeyWords.investmentAboutTitle: "निवेश क्या है?",
+    InvestmentsKeyWords.investmentAboutContent: 'निवेश वे परिसंपत्तियाँ हैं जो आपके जेब में पैसा डालती हैं।',
     InvestmentsKeyWords.investmentManagementScreenTitle: 'निवेश',
     InvestmentsKeyWords.addInvestment: 'निवेश जोड़ें',
     InvestmentsKeyWords.edit: 'अपडेट करें',
@@ -150,6 +166,8 @@ const translations = <String, Map<String, String>>{
   },
   'bn': {
     InvestmentsKeyWords.currency: '৳',
+    InvestmentsKeyWords.investmentAboutTitle: "বিনিয়োগ কী?",
+    InvestmentsKeyWords.investmentAboutContent: 'বিনিয়োগ হল এমন সম্পদ যা আপনার পকেটে টাকা আনে।',
     InvestmentsKeyWords.investmentManagementScreenTitle: 'বিনিয়োগ',
     InvestmentsKeyWords.addInvestment: 'বিনিয়োগ যোগ করুন',
     InvestmentsKeyWords.edit: 'আপডেট',

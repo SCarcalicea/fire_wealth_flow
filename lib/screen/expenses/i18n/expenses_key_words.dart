@@ -1,3 +1,5 @@
+import 'package:fire_wealth_flow/commons/constants/dialog_constants.dart';
+
 class ExpensesKeyWords {
   ExpensesKeyWords._();
 
@@ -38,4 +40,8 @@ class ExpensesKeyWords {
   static const String pieChartSecondLine = 'pieChartSecondLine';
 
   static const String statistics = 'statistics';
+
+  static const String aboutExpensesTitle = DialogConstants.aboutExpenses;
+  static const String aboutExpensesContent = 'aboutExpensesContent';
+
 }

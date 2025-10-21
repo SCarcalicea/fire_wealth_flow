@@ -1,3 +1,5 @@
+import '../../../commons/constants/dialog_constants.dart';
+
 class NetWorthKeyWords {
   NetWorthKeyWords._();
 
@@ -24,4 +26,7 @@ class NetWorthKeyWords {
 
   static const String totalAssetValue = 'totalAssetValue';
   static const String totalNetWorth = 'totalNetWorth';
+
+  static const String aboutNetWorthTitle = DialogConstants.aboutNetWorth;
+  static const String aboutNetWorthContent = 'aboutNetworthContent';
 }

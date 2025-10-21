@@ -2,6 +2,8 @@
 
 Financial Independence, Retire Early cross-platform application
 
+For contributor workflow details, see the [Repository Guidelines](AGENTS.md).
+
 # [Financial Independence, Retire Early](https://www.notion.so/Financial-Independence-Retire-Early-31f72c5b30cb41d0a7ee85a4dc299078)
 
 

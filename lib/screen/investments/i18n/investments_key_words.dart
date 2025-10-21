@@ -1,3 +1,5 @@
+import 'package:fire_wealth_flow/commons/constants/dialog_constants.dart';
+
 class InvestmentsKeyWords {
   InvestmentsKeyWords._();
 
@@ -20,4 +22,7 @@ class InvestmentsKeyWords {
   static const String crypto = 'crypto';
   static const String realEstate = 'realEstate';
   static const String other = 'other';
+
+  static const String investmentAboutTitle = DialogConstants.aboutInvestments;
+  static const String investmentAboutContent = 'investmentAboutContent';
 }

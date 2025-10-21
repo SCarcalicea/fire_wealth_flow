@@ -19,7 +19,9 @@ const translations = <String, Map<String, String>>{
     NetWorthKeyWords.assetValue: 'Asset value',
     NetWorthKeyWords.currentAssets: 'Current assets',
     NetWorthKeyWords.totalAssetValue: 'Assets Total ',
-    NetWorthKeyWords.totalNetWorth: 'Net Worth '
+    NetWorthKeyWords.totalNetWorth: 'Net Worth ',
+    NetWorthKeyWords.aboutNetWorthTitle: 'What is net worth?',
+    NetWorthKeyWords.aboutNetWorthContent: 'Net worth is the difference between assets value and debts value.'
   },
   'ro': {
     NetWorthKeyWords.netWorthScreenTitle: 'Valoare Neta',
@@ -39,7 +41,9 @@ const translations = <String, Map<String, String>>{
     NetWorthKeyWords.assetValue: 'Valoare curenta',
     NetWorthKeyWords.currentAssets: 'Lista de active',
     NetWorthKeyWords.totalAssetValue: 'Total Active ',
-    NetWorthKeyWords.totalNetWorth: 'Valoare Neta '
+    NetWorthKeyWords.totalNetWorth: 'Valoare Neta ',
+    NetWorthKeyWords.aboutNetWorthTitle: "Ce este valoarea neta?",
+    NetWorthKeyWords.aboutNetWorthContent: "Valoarea neta este diferenta dintre valoarea activelor si valoarea datoriilor.",
   },
   'fr': {
     NetWorthKeyWords.netWorthScreenTitle: 'Valeur Nette',
@@ -59,7 +63,9 @@ const translations = <String, Map<String, String>>{
     NetWorthKeyWords.assetValue: 'Valeur de l\'actif',
     NetWorthKeyWords.currentAssets: 'Actifs actuels',
     NetWorthKeyWords.totalAssetValue: 'Total des actifs',
-    NetWorthKeyWords.totalNetWorth: 'Valeur Nette '
+    NetWorthKeyWords.totalNetWorth: 'Valeur Nette ',
+    NetWorthKeyWords.aboutNetWorthTitle: "Qu'est-ce que la valeur nette ?",
+    NetWorthKeyWords.aboutNetWorthContent: "La valeur nette est la différence entre la valeur des actifs et celle des dettes.",
   },
   'es': {
     NetWorthKeyWords.netWorthScreenTitle: 'Patrimonio Neto',
@@ -79,7 +85,9 @@ const translations = <String, Map<String, String>>{
     NetWorthKeyWords.assetValue: 'Valor del activo',
     NetWorthKeyWords.currentAssets: 'Activos actuales',
     NetWorthKeyWords.totalAssetValue: 'Total de activos',
-    NetWorthKeyWords.totalNetWorth: 'Patrimonio Neto '
+    NetWorthKeyWords.totalNetWorth: 'Patrimonio Neto ',
+    NetWorthKeyWords.aboutNetWorthTitle: "¿Qué es el patrimonio neto?",
+    NetWorthKeyWords.aboutNetWorthContent: "El patrimonio neto es la diferencia entre el valor de los activos y el valor de las deudas.",
   },
   'de': {
     NetWorthKeyWords.netWorthScreenTitle: 'Nettovermögen',
@@ -99,7 +107,9 @@ const translations = <String, Map<String, String>>{
     NetWorthKeyWords.assetValue: 'Wert des Vermögenswerts',
     NetWorthKeyWords.currentAssets: 'Aktuelle Vermögenswerte',
     NetWorthKeyWords.totalAssetValue: 'Gesamtwert der Vermögenswerte',
-    NetWorthKeyWords.totalNetWorth: 'Nettovermögen '
+    NetWorthKeyWords.totalNetWorth: 'Nettovermögen ',
+    NetWorthKeyWords.aboutNetWorthTitle: "Was ist das Nettovermögen?",
+    NetWorthKeyWords.aboutNetWorthContent: "Das Nettovermögen ist die Differenz zwischen dem Wert der Vermögenswerte und dem Wert der Schulden.",
   },
   'zh': {
     NetWorthKeyWords.netWorthScreenTitle: '净值',
@@ -119,7 +129,9 @@ const translations = <String, Map<String, String>>{
     NetWorthKeyWords.assetValue: '资产价值',
     NetWorthKeyWords.currentAssets: '当前资产',
     NetWorthKeyWords.totalAssetValue: '资产总计',
-    NetWorthKeyWords.totalNetWorth: '净值 '
+    NetWorthKeyWords.totalNetWorth: '净值 ',
+    NetWorthKeyWords.aboutNetWorthTitle: "什么是净值？",
+    NetWorthKeyWords.aboutNetWorthContent: "净值是资产价值与债务价值之间的差额。",
   },
   'hi': {
     NetWorthKeyWords.netWorthScreenTitle: 'नेट वर्थ',
@@ -139,7 +151,9 @@ const translations = <String, Map<String, String>>{
     NetWorthKeyWords.assetValue: 'एसेट मूल्य',
     NetWorthKeyWords.currentAssets: 'वर्तमान एसेट्स',
     NetWorthKeyWords.totalAssetValue: 'संपत्तियों का कुल मूल्य',
-    NetWorthKeyWords.totalNetWorth: 'नेट वर्थ '
+    NetWorthKeyWords.totalNetWorth: 'नेट वर्थ ',
+    NetWorthKeyWords.aboutNetWorthTitle: "नेट वर्थ क्या है?",
+    NetWorthKeyWords.aboutNetWorthContent: "नेट वर्थ संपत्ति के मूल्य और ऋण के मूल्य के बीच का अंतर है।",
   },
   'bn': {
     NetWorthKeyWords.netWorthScreenTitle: 'নেট ওয়ার্থ',
@@ -159,6 +173,8 @@ const translations = <String, Map<String, String>>{
     NetWorthKeyWords.assetValue: 'সম্পদের মূল্য',
     NetWorthKeyWords.currentAssets: 'বর্তমান সম্পদ',
     NetWorthKeyWords.totalAssetValue: 'সম্পদের মোট মূল্য',
-    NetWorthKeyWords.totalNetWorth: 'নেট ওয়ার্থ '
+    NetWorthKeyWords.totalNetWorth: 'নেট ওয়ার্থ ',
+    NetWorthKeyWords.aboutNetWorthTitle: "নেট ওয়ার্থ কী?",
+    NetWorthKeyWords.aboutNetWorthContent: "নেট ওয়ার্থ হল সম্পদের মূল্য এবং ঋণের মূল্যের মধ্যে পার্থক্য।",
   }
 };
