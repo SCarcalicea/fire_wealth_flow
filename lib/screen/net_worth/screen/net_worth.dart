@@ -8,6 +8,8 @@ import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:provider/provider.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../../commons/constants/dialog_constants.dart';
+import '../../../commons/dialogs/about/about_networth.dart';
 import '../../../commons/dialogs/asset_dialog.dart';
 import '../../../commons/utils/math_utils.dart';
 import '../../../commons/widgets/coming_soon.dart';
@@ -55,6 +57,17 @@ class _NetWorth extends State<NetWorth> {
                 icon: const Icon(Icons.add),
               ),
             ),
+            leading: PopupMenuButton(
+                icon: const Icon(Icons.info_outline),
+                onSelected: (String choice) {
+                  handleChoice(context, choice);
+                },
+                itemBuilder: (BuildContext context) {
+                  return {DialogConstants.aboutNetWorth}
+                      .map((String choice) {
+                    return PopupMenuItem<String>(value: choice, child: Text(localizations.translate(choice)));
+                  }).toList();
+                }),
             expandedBody: ComingSoon(
                 textStyle: headlineSmall
             ),
@@ -150,6 +163,21 @@ class _NetWorth extends State<NetWorth> {
     return investmentModel;
   }
 }
+
+void handleChoice(BuildContext context, String choice) {
+  switch (choice) {
+    case DialogConstants.aboutNetWorth:
+      showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return const AboutNetworth();
+        },
+      );
+      break;
+    default:
+  }
+}
+
 
 void deleteAsset(Asset asset, AssetState assetState) {
   assetState.delete(asset);

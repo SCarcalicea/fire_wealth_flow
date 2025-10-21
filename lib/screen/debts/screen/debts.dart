@@ -1,4 +1,5 @@
 import 'package:fire_core_components/fire_core_components.dart';
+import 'package:fire_wealth_flow/commons/dialogs/about/about_debts.dart';
 import 'package:fire_wealth_flow/commons/functions/debts_data.dart';
 import 'package:fire_wealth_flow/screen/expenses/screen_state/expense_state.dart';
 import 'package:fire_wealth_flow/screen/main_screen/screen_state/auth_state.dart';
@@ -7,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:provider/provider.dart';
 
+import '../../../commons/constants/dialog_constants.dart';
 import '../../../commons/dialogs/debt_dialog.dart';
 import '../../../commons/utils/math_utils.dart';
 import '../../../commons/widgets/coming_soon.dart';
@@ -57,6 +59,17 @@ class _Debts extends State<Debts> {
               label: Text(localizations.translate(DebtKeyWords.addDebt)),
             ),
           ),
+          leading: PopupMenuButton(
+              icon: const Icon(Icons.info_outline),
+              onSelected: (String choice) {
+                handleChoice(context, choice);
+              },
+              itemBuilder: (BuildContext context) {
+                return {DialogConstants.aboutDebts}
+                    .map((String choice) {
+                  return PopupMenuItem<String>(value: choice, child: Text(localizations.translate(choice)));
+                }).toList();
+              }),
           expandedBody: ComingSoon(
               textStyle: headlineSmall
           ),
@@ -159,6 +172,21 @@ class _Debts extends State<Debts> {
     return investmentModel;
   }
 }
+
+void handleChoice(BuildContext context, String choice) {
+  switch (choice) {
+    case DialogConstants.aboutDebts:
+      showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return const AboutDebts();
+        },
+      );
+      break;
+    default:
+  }
+}
+
 
 Future<void> manageDebt(BuildContext context, Debt debt, FireAuthState fireAuthState, bool isEditMode) {
   final localizations = MainScreenLocalizations.of(context)!;

@@ -1,3 +1,5 @@
+import '../../../commons/constants/dialog_constants.dart';
+
 class DebtKeyWords {
   DebtKeyWords._();
 
@@ -13,4 +15,8 @@ class DebtKeyWords {
   static const String income = 'income';
   static const String debt = 'debt';
   static const String savings = 'savings';
+  static const String cancel = 'cancel';
+
+  static const String aboutDebtsTitle = DialogConstants.aboutDebts;
+  static const String aboutDebtsContent = 'aboutExpensesContent';
 }

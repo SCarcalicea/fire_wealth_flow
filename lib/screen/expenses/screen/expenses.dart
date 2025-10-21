@@ -1,6 +1,5 @@
 import 'package:fire_core_components/fire_core_components.dart';
 import 'package:fire_wealth_flow/commons/dialogs/month_selector/month_selector_dialog.dart';
-import 'package:fire_wealth_flow/screen/dashboard/top_left_menu_i18n/top_left_menu_localizations.dart';
 import 'package:fire_wealth_flow/screen/main_screen/screen_state/auth_state.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/foundation.dart';
@@ -9,6 +8,7 @@ import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../../../commons/constants/dialog_constants.dart';
+import '../../../commons/dialogs/about/about_expenses.dart';
 import '../../../commons/dialogs/add_transaction_dialog.dart';
 import '../../../commons/dialogs/edit_transaction_dialog.dart';
 import '../../../commons/functions/expenses_data.dart';
@@ -54,7 +54,6 @@ class _Expenses extends State<Expenses> {
 
         summariseTransactions.summarize(transactions);
         final localizations = IncomeExpensesLocalizations.of(context)!;
-        final topLeftMenuLocalizations = TopLeftMenuLocalizations.of(context)!;
 
         return ScrollableScaffold(
           title: FittedBox(
@@ -64,16 +63,14 @@ class _Expenses extends State<Expenses> {
                   style: appBarTitleStyle)
           ),
           leading: PopupMenuButton(
-              icon: const Icon(Icons.menu),
+              icon: const Icon(Icons.info_outline),
               onSelected: (String choice) {
-                handleChoice(context, choice, incomeExpensesState);
+                handleAboutChoice(context, choice);
               },
               itemBuilder: (BuildContext context) {
-                return {
-                  DialogConstants.selectMonth
-                }
+                return {DialogConstants.aboutExpenses}
                     .map((String choice) {
-                  return PopupMenuItem<String>(value: choice, child: Text(topLeftMenuLocalizations.translate(choice)));
+                  return PopupMenuItem<String>(value: choice, child: Text(localizations.translate(choice)));
                 }).toList();
               }),
           headerWidget: Container(
@@ -206,6 +203,21 @@ class _Expenses extends State<Expenses> {
       });
     });
   }
+
+  void handleAboutChoice(BuildContext context, String choice) {
+    switch (choice) {
+      case DialogConstants.aboutExpenses:
+        showDialog(
+          context: context,
+          builder: (BuildContext context) {
+            return const AboutExpenses();
+          },
+        );
+        break;
+      default:
+    }
+  }
+
 
   Future<void> updateTransaction(FinancialTransaction transaction,
       IncomeExpensesState incomeExpensesState) async {

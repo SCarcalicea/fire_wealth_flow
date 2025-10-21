@@ -1,3 +1,4 @@
+import '../../../commons/constants/dialog_constants.dart';
 import 'expenses_key_words.dart';
 
 const translations = <String, Map<String, String>> {
@@ -28,11 +29,13 @@ const translations = <String, Map<String, String>> {
     ExpensesKeyWords.incomeCategory: 'INCOME',
     ExpensesKeyWords.pieChartFirstLine: 'This chart is taking into consideration ',
     ExpensesKeyWords.pieChartSecondLine: 'all transactions!',
-    ExpensesKeyWords.statistics : 'Statistics cannot be displayed'
+    ExpensesKeyWords.statistics: 'Statistics cannot be displayed',
+    ExpensesKeyWords.aboutExpensesTitle: DialogConstants.aboutExpenses,
+    ExpensesKeyWords.aboutExpensesContent: "An expense is something that you pay for and there are 3 categories: NEEDS mandatory expenses, WANTS optional expenses and SAVINGS."
   },
   'ro' : {
     ExpensesKeyWords.addTransaction: 'Adauga Tranzactie',
-    ExpensesKeyWords.editTransaction: 'Editeaza Transactie',
+    ExpensesKeyWords.editTransaction: 'Editeaza Tranzactie',
     ExpensesKeyWords.title: 'Denumire',
     ExpensesKeyWords.amount: 'Valoare',
     ExpensesKeyWords.income: 'Venituri',
@@ -57,6 +60,8 @@ const translations = <String, Map<String, String>> {
     ExpensesKeyWords.incomeCategory: 'VENITURI',
     ExpensesKeyWords.pieChartFirstLine: 'Acest grafic ia in considerare ',
     ExpensesKeyWords.pieChartSecondLine: 'toate tranzactiile!',
+    ExpensesKeyWords.aboutExpensesTitle: "Ce este o cheltuiala?",
+    ExpensesKeyWords.aboutExpensesContent: "O cheltuiala este ceva pentru care platesti, iar acestea se impart in 3 categorii: NECESARE (obligatorii), DORINTE (optionale) si ECONOMII.",
     ExpensesKeyWords.statistics : 'Nu se pot afisa statisticile'
   },
   'fr' : {
@@ -86,6 +91,8 @@ const translations = <String, Map<String, String>> {
     ExpensesKeyWords.incomeCategory: 'REVENU',
     ExpensesKeyWords.pieChartFirstLine: 'Ce graphique prend en compte',
     ExpensesKeyWords.pieChartSecondLine: 'toutes les transactions !',
+    ExpensesKeyWords.aboutExpensesTitle: "Qu'est-ce qu'une dépense ?",
+    ExpensesKeyWords.aboutExpensesContent: "Une dépense est quelque chose que vous payez, et il existe 3 catégories : BESOINS obligatoires, DÉSIRS facultatifs et ÉCONOMIES.",
     ExpensesKeyWords.statistics : 'Les statistiques ne peuvent pas être affichées'
   },
   'es' : {
@@ -115,6 +122,8 @@ const translations = <String, Map<String, String>> {
     ExpensesKeyWords.incomeCategory: 'INGRESOS',
     ExpensesKeyWords.pieChartFirstLine: 'Este gráfico tiene en cuenta',
     ExpensesKeyWords.pieChartSecondLine: 'todas las transacciones!',
+    ExpensesKeyWords.aboutExpensesTitle: "¿Qué es un gasto?",
+    ExpensesKeyWords.aboutExpensesContent: "Un gasto es algo por lo que pagas, y existen 3 categorías: NECESIDADES obligatorias, DESEOS opcionales y AHORROS.",
     ExpensesKeyWords.statistics : 'Las estadísticas no pueden ser mostradas'
   },
   'de' : {
@@ -144,6 +153,8 @@ const translations = <String, Map<String, String>> {
     ExpensesKeyWords.incomeCategory: 'EINKOMMEN',
     ExpensesKeyWords.pieChartFirstLine: 'Dieses Diagramm berücksichtigt',
     ExpensesKeyWords.pieChartSecondLine: 'alle Transaktionen!',
+    ExpensesKeyWords.aboutExpensesTitle: "Was ist eine Ausgabe?",
+    ExpensesKeyWords.aboutExpensesContent: "Eine Ausgabe ist etwas, für das Sie bezahlen, und es gibt 3 Kategorien: BEDÜRFNISSE (obligatorisch), WÜNSCHE (optional) und ERSPARNISSE.",
     ExpensesKeyWords.statistics : 'Statistiken können nicht angezeigt werden'
   },
   'zh' : {
@@ -173,6 +184,8 @@ const translations = <String, Map<String, String>> {
     ExpensesKeyWords.incomeCategory: '收入',
     ExpensesKeyWords.pieChartFirstLine: '此图表考虑',
     ExpensesKeyWords.pieChartSecondLine: '所有交易！',
+    ExpensesKeyWords.aboutExpensesTitle: "什么是支出？",
+    ExpensesKeyWords.aboutExpensesContent: "支出是您花钱购买的东西，分为三类：需求（必须的）、想要（可选的）和储蓄。",
     ExpensesKeyWords.statistics : '统计数据无法显示'
   },
   'hi' : {
@@ -202,6 +215,8 @@ const translations = <String, Map<String, String>> {
     ExpensesKeyWords.incomeCategory: 'आय',
     ExpensesKeyWords.pieChartFirstLine: 'यह चार्ट सभी लेन-देन को ध्यान में रखता है',
     ExpensesKeyWords.pieChartSecondLine: 'सभी लेन-देन!',
+    ExpensesKeyWords.aboutExpensesTitle: "व्यय क्या है?",
+    ExpensesKeyWords.aboutExpensesContent: "व्यय वह चीज़ है जिसके लिए आप भुगतान करते हैं, और इसे 3 श्रेणियों में विभाजित किया जाता है: आवश्यकताएं (अनिवार्य), इच्छाएँ (वैकल्पिक) और बचत।",
     ExpensesKeyWords.statistics : 'आँकड़े प्रदर्शित नहीं किए जा सकते'
   },
   'bn' : {
@@ -231,6 +246,8 @@ const translations = <String, Map<String, String>> {
     ExpensesKeyWords.incomeCategory: 'আয়',
     ExpensesKeyWords.pieChartFirstLine: 'এই চার্টটি বিবেচনা করে',
     ExpensesKeyWords.pieChartSecondLine: 'সমস্ত লেনদেন!',
+    ExpensesKeyWords.aboutExpensesTitle: "ব্যয় কী?",
+    ExpensesKeyWords.aboutExpensesContent: "ব্যয় হল এমন কিছু যার জন্য আপনি অর্থ প্রদান করেন এবং এটি 3টি বিভাগে বিভক্ত: প্রয়োজনীয়তা (আবশ্যিক), ইচ্ছা (ঐচ্ছিক) এবং সঞ্চয়।",
     ExpensesKeyWords.statistics : 'পরিসংখ্যান দেখানো যাবে না'
   },
 };

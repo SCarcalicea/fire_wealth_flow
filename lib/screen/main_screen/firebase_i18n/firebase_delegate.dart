@@ -346,4 +346,8 @@ class RoLocalizations extends FirebaseUILocalizationLabels {
   @override
   String get weakPasswordErrorText => 'Parola prea slaba';
 
+  @override
+  // TODO: implement sendVerificationEmailLabel
+  String get sendVerificationEmailLabel => 'Trimite email de verificare';
+
 }

@@ -6,6 +6,8 @@ import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:provider/provider.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../../commons/constants/dialog_constants.dart';
+import '../../../commons/dialogs/about/about_investments.dart';
 import '../../../commons/dialogs/investment_dialog.dart';
 import '../../../commons/functions/investments_data.dart';
 import '../../../commons/utils/math_utils.dart';
@@ -51,6 +53,17 @@ class _Investments extends State<Investments> {
                     InvestmentsKeyWords.investmentManagementScreenTitle),
                 style: appBarTitleStyle),
           ),
+          leading: PopupMenuButton(
+              icon: const Icon(Icons.info_outline),
+              onSelected: (String choice) {
+                handleChoice(context, choice);
+              },
+              itemBuilder: (BuildContext context) {
+                return {DialogConstants.aboutInvestments}
+                    .map((String choice) {
+                  return PopupMenuItem<String>(value: choice, child: Text(localizations.translate(choice)));
+                }).toList();
+              }),
           headerWidget: Container(
             color: Theme.of(context).primaryColor,
             child: RoundedRectangularButton(
@@ -206,6 +219,20 @@ class _Investments extends State<Investments> {
         );
       });
     });
+  }
+
+  void handleChoice(BuildContext context, String choice) {
+    switch (choice) {
+      case DialogConstants.aboutInvestments:
+        showDialog(
+          context: context,
+          builder: (BuildContext context) {
+            return const AboutInvestment();
+          },
+        );
+        break;
+      default:
+    }
   }
 
   List<InvestmentModel> buildInvestmentModel(
