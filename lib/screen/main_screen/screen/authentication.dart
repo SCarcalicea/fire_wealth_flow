@@ -49,8 +49,11 @@ class _AuthenticationState extends State<Authentication> {
             footerBuilder: (context, action) {
               return Padding(
                 padding: const EdgeInsets.only(top: 16),
-                child: Text(localizations.translate(MainScreenKeyWords.termsAndConditions),
-                  style: const TextStyle(color: Colors.grey),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(localizations.translate(MainScreenKeyWords.termsAndConditions),
+                    style: const TextStyle(color: Colors.grey),
+                  ),
                 ),
               );
             },
