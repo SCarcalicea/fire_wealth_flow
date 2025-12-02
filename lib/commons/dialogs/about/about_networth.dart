@@ -1,5 +1,3 @@
-import 'package:fire_wealth_flow/screen/expenses/i18n/expenses_key_words.dart';
-import 'package:fire_wealth_flow/screen/expenses/i18n/localizations.dart';
 import 'package:fire_wealth_flow/screen/net_worth/i18n/key_words.dart';
 import 'package:fire_wealth_flow/screen/net_worth/i18n/localizations.dart';
 import 'package:flutter/material.dart';
