@@ -1,5 +1,4 @@
 import 'package:fire_wealth_flow/screen/debts/i18n/localizations.dart';
-import 'package:fire_wealth_flow/screen/expenses/i18n/expenses_key_words.dart';
 import 'package:flutter/material.dart';
 
 import '../../../screen/debts/i18n/debts_key_words.dart';
