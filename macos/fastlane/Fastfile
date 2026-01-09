@@ -1,0 +1,42 @@
+# This file contains the fastlane.tools configuration
+# You can find the documentation at https://docs.fastlane.tools
+#
+# For a list of all available actions, check out
+#
+#     https://docs.fastlane.tools/actions
+#
+# For a list of all available plugins, check out
+#
+#     https://docs.fastlane.tools/plugins/available-plugins
+#
+
+# Uncomment the line if you want fastlane to automatically update itself
+# update_fastlane
+
+default_platform(:mac)
+
+platform :mac do
+  desc "Push a new release build to the App Store"
+  lane :release do
+    match(type: "appstore", platform: "macos", readonly: false) # Create/update macOS certs/profiles
+    
+    # Build using Flutter CLI (from project root)
+    sh("cd .. && flutter build macos --release")
+    
+    # Package the .app into a .pkg for App Store Connect
+    # Note: Requires a valid installer certificate
+    root_dir = File.expand_path("../..", __dir__)
+    app_path = File.join(root_dir, "build/macos/Build/Products/Release/FIRE Wealth Flow PRO.app")
+    pkg_dir = File.join(root_dir, "build/macos/Build/Products/Release")
+    pkg_path = File.join(pkg_dir, "FIRE_Wealth_Flow_PRO.pkg")
+    sh("mkdir -p '#{pkg_dir}'")
+    sh("productbuild --component '#{app_path}' /Applications '#{pkg_path}' --sign '3rd Party Mac Developer Installer: Sorin Carcalicea (7D2CVWU8UL)'")
+
+    upload_to_app_store(
+      force: true, 
+      skip_metadata: true,
+      skip_screenshots: true,
+      pkg: pkg_path
+    )
+  end
+end

@@ -46,3 +46,11 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+/android/build/
+/android/.kotlin/
+
+# Local configuration
+.env
+android/fire-wealth-flow-play-store-d46ebbc50179.json
+.idea/fire_wealth_flow.iml
+.idea/libraries/Flutter_Plugins.xml

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="fastlane.lanes">
+    
+    
+    
+      
+      <testcase classname="fastlane.lanes" name="0: default_platform" time="0.000175">
+        
+      </testcase>
+    
+      
+      <testcase classname="fastlane.lanes" name="1: match" time="3.65403">
+        
+      </testcase>
+    
+      
+      <testcase classname="fastlane.lanes" name="2: cd .. &amp;&amp; flutter build macos --release" time="28.884012">
+        
+      </testcase>
+    
+      
+      <testcase classname="fastlane.lanes" name="3: mkdir -p '/Users/csorin/IdeaProjects/fire_wealth_flow/build/macos/Build/Products/Release'" time="0.011479">
+        
+      </testcase>
+    
+      
+      <testcase classname="fastlane.lanes" name="4: productbuild --component '/Users/csorin/IdeaProjects/fire_wealth_flow/build/macos/Build/Products/Release/FIRE Wealth Flow PRO.app' /Applications '/Users/csorin/IdeaProjects/fire_wealth_flow/build/macos/Build/Products/Release/FIRE_Wealth_Flow_PRO.pkg' --sign '3rd Party Mac Developer Installer: Sorin Carcalicea (7D2CVWU8UL)'" time="4.393583">
+        
+      </testcase>
+    
+      
+      <testcase classname="fastlane.lanes" name="5: upload_to_app_store" time="85.574436">
+        
+      </testcase>
+    
+  </testsuite>
+</testsuites>
