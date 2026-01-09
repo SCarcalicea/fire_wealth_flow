@@ -1,0 +1,5 @@
+app_identifier("fire.wealth.flow.pro.ios") # The bundle identifier of your app
+apple_id("touciuciu@gmail.com") # Your Apple Developer Account email address
+
+# For more information about the Appfile, see:
+#     https://docs.fastlane.tools/advanced/#appfile
