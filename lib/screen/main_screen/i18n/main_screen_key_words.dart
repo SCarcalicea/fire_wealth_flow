@@ -8,6 +8,7 @@ class MainScreenKeyWords {
   static const String investment = 'investment';
   static const String debt = 'debt';
   static const String dashboard = 'dashboard';
+  static const String import = 'import';
 
   static const String signIn = 'signIn';
   static const String signUp = 'signUp';

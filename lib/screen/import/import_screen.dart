@@ -1,7 +1,14 @@
 import 'package:file_picker/file_picker.dart';
+import 'package:fire_wealth_flow/commons/dialogs/edit_transaction_dialog.dart';
+import 'package:fire_wealth_flow/screen/expenses/screen_data_model/transaction.dart';
+import 'package:fire_wealth_flow/screen/expenses/screen_state/expense_state.dart';
+import 'package:fire_wealth_flow/screen/main_screen/screen_state/auth_state.dart';
 import 'package:fire_wealth_flow/services/ai_import_service.dart';
+import 'package:fire_wealth_flow/navigation/page_content_builder_impl.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
+import 'package:uuid/uuid.dart';
 
 class ImportScreen extends StatefulWidget {
   const ImportScreen({super.key});
@@ -12,7 +19,7 @@ class ImportScreen extends StatefulWidget {
 
 class _ImportScreenState extends State<ImportScreen> {
   final AiImportService _importService = AiImportService();
-  List<ImportedTransaction> _transactions = [];
+  List<FinancialTransaction> _transactions = [];
   bool _isLoading = false;
   String? _error;
 
@@ -26,16 +33,13 @@ class _ImportScreenState extends State<ImportScreen> {
       final result = await FilePicker.platform.pickFiles(
         type: FileType.custom,
         allowedExtensions: ['pdf', 'csv', 'txt'],
-        withData:
-            true, // Important for web/desktop if strictly needed, but handy
+        withData: true,
       );
 
       if (result != null && result.files.isNotEmpty) {
-        final transactions =
+        final importedTransactions =
             await _importService.parseWithGemini(result.files.first);
-        setState(() {
-          _transactions = transactions;
-        });
+        _convertToFinancialTransactions(importedTransactions);
       }
     } catch (e) {
       setState(() {
@@ -45,6 +49,97 @@ class _ImportScreenState extends State<ImportScreen> {
       setState(() {
         _isLoading = false;
       });
+    }
+  }
+
+  void _convertToFinancialTransactions(
+      List<ImportedTransaction> importedTransactions) {
+    if (!mounted) return;
+    final userId = context.read<FireAuthState>().userId!;
+    final newTransactions = importedTransactions.map((tx) {
+      final isExpense = tx.amount < 0;
+      return FinancialTransaction(
+        IncomeType.active, // Default
+        ExpenseType.needs, // Default
+        uuid: const Uuid().v4(),
+        title: tx.description,
+        amount: tx.amount.abs(),
+        date: tx.date,
+        type: isExpense ? TransactionType.expense : TransactionType.income,
+        userId: userId,
+      );
+    }).toList();
+
+    setState(() {
+      _transactions = newTransactions;
+    });
+  }
+
+  void _showEditDialog(FinancialTransaction transaction) {
+    showDialog(
+      context: context,
+      builder: (context) => EditTransactionDialog(
+        transaction: transaction,
+        onTransactionUpdated: (updatedTransaction) {
+          setState(() {
+            final index =
+                _transactions.indexWhere((t) => t.uuid == transaction.uuid);
+            if (index != -1) {
+              _transactions[index] = updatedTransaction;
+            }
+          });
+        },
+        onTransactionDeleted: () {
+          setState(() {
+            _transactions.removeWhere((t) => t.uuid == transaction.uuid);
+          });
+        },
+      ),
+    );
+  }
+
+  Future<void> _saveAllTransactions() async {
+    if (_transactions.isEmpty) return;
+    final expenseState = context.read<IncomeExpensesState>();
+
+    setState(() {
+      _isLoading = true;
+    });
+
+    try {
+      // Save all transactions sequentially or in parallel.
+      // Parallel is faster but let's stick to future.wait
+      await Future.wait(
+          _transactions.map((tx) => expenseState.create(tx)).toList());
+
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+            content: Text('Successfully saved ${_transactions.length} items')),
+      );
+
+      setState(() {
+        _transactions.clear();
+      });
+
+      // Navigate to Income and Expenses screen
+      if (mounted) {
+        context.read<PageContentBuilderImpl>().handleScreenChanged(1);
+        if (Navigator.canPop(context)) {
+          Navigator.pop(context);
+        }
+      }
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Error saving transactions: $e')),
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
     }
   }
 
@@ -67,7 +162,7 @@ class _ImportScreenState extends State<ImportScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.upload_file, size: 64, color: theme.primaryColor),
+                  Icon(Icons.hub, size: 64, color: theme.primaryColor),
                   const SizedBox(height: 16),
                   Text(
                     'Import Bank Statement',
@@ -133,8 +228,9 @@ class _ImportScreenState extends State<ImportScreen> {
                         const Divider(height: 1),
                     itemBuilder: (context, index) {
                       final tx = _transactions[index];
-                      final isExpense = tx.amount < 0;
+                      final isExpense = tx.type == TransactionType.expense;
                       return ListTile(
+                        onTap: () => _showEditDialog(tx),
                         leading: CircleAvatar(
                           backgroundColor: isExpense
                               ? Colors.red.withValues(alpha: 0.1)
@@ -147,20 +243,27 @@ class _ImportScreenState extends State<ImportScreen> {
                           ),
                         ),
                         title: Text(
-                          tx.description,
+                          tx.title,
                           style: GoogleFonts.sourceCodePro(
                               fontWeight: FontWeight.bold),
                         ),
                         subtitle: Text(
-                          '${tx.date.toString().substring(0, 10)} • ${tx.category ?? "Uncategorized"}',
+                          '${tx.date.toString().substring(0, 10)} • ${tx.type.name.toUpperCase()}',
                           style: GoogleFonts.sourceCodePro(fontSize: 12),
                         ),
-                        trailing: Text(
-                          tx.amount.toStringAsFixed(2),
-                          style: GoogleFonts.sourceCodePro(
-                            fontWeight: FontWeight.bold,
-                            color: isExpense ? Colors.red : Colors.green,
-                          ),
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              tx.amount.toStringAsFixed(2),
+                              style: GoogleFonts.sourceCodePro(
+                                fontWeight: FontWeight.bold,
+                                color: isExpense ? Colors.red : Colors.green,
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            const Icon(Icons.edit, size: 16),
+                          ],
                         ),
                       );
                     },
@@ -171,13 +274,7 @@ class _ImportScreenState extends State<ImportScreen> {
                   child: SizedBox(
                     width: double.infinity,
                     child: FilledButton(
-                      onPressed: () {
-                        // TODO: Implement Save
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                              content: Text('Saving not implemented yet')),
-                        );
-                      },
+                      onPressed: _saveAllTransactions,
                       child: Padding(
                         padding: const EdgeInsets.all(16.0),
                         child: Text(
@@ -200,7 +297,7 @@ class _ImportScreenState extends State<ImportScreen> {
                     CircularProgressIndicator(color: theme.primaryColor),
                     const SizedBox(height: 16),
                     Text(
-                      'Analyzing with Gemini...',
+                      'Processing...',
                       style: GoogleFonts.permanentMarker(
                         color: Colors.white,
                         fontSize: 20,
