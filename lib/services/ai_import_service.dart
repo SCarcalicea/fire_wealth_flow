@@ -17,6 +17,14 @@ class AiImportService {
     // Updated to gemini-2.5-flash as per user request (2.0 deprecation).
     _model = FirebaseVertexAI.instance.generativeModel(
       model: 'gemini-2.5-flash',
+      systemInstruction: Content.system(
+          'You are a financial data assistant. Extract all financial transactions from the attached document. '
+          'Return a JSON array where each object has: '
+          '"date" (ISO8601 YYYY-MM-DD), '
+          '"description" (string), '
+          '"amount" (number, use negative for expenses/withdrawals, positive for deposits/income), '
+          '"category" (guess a short category string based on description, e.g., "Groceries", "Salary", "Transfer"). '
+          'Strictly return ONLY the JSON array. Ignore balances, headers, or footer text.'),
       generationConfig: GenerationConfig(
         responseMimeType: 'application/json',
         temperature: 0.2, // Low temperature for factual extraction
@@ -34,14 +42,6 @@ class AiImportService {
     final Uint8List bytes = file.bytes ?? await _readFileBytes(file.path!);
 
     final prompt = Content.multi([
-      TextPart(
-          'You are a financial data assistant. Extract all financial transactions from the attached document. '
-          'Return a JSON array where each object has: '
-          '"date" (ISO8601 YYYY-MM-DD), '
-          '"description" (string), '
-          '"amount" (number, use negative for expenses/withdrawals, positive for deposits/income), '
-          '"category" (guess a short category string based on description, e.g., "Groceries", "Salary", "Transfer"). '
-          'Strictly return ONLY the JSON array. Ignore balances, headers, or footer text.'),
       InlineDataPart(mimeType, bytes),
     ]);
 

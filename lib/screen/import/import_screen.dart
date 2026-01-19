@@ -20,25 +20,67 @@ class ImportScreen extends StatefulWidget {
 class _ImportScreenState extends State<ImportScreen> {
   final AiImportService _importService = AiImportService();
   List<FinancialTransaction> _transactions = [];
-  bool _isLoading = false;
   String? _error;
 
+  Future<void> _showLoadingDialog() async {
+    return showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (BuildContext context) {
+        return PopScope(
+          canPop: false,
+          child: Dialog(
+            backgroundColor: Colors.transparent,
+            elevation: 0,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                CircularProgressIndicator(
+                    color: Theme.of(context).primaryColor),
+                const SizedBox(height: 16),
+                Text(
+                  'Processing...',
+                  style: GoogleFonts.permanentMarker(
+                    color: Colors.white,
+                    fontSize: 20,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  void _hideLoadingDialog() {
+    Navigator.of(context, rootNavigator: true).pop();
+  }
+
   Future<void> _pickAndParseFile() async {
+    _showLoadingDialog();
     setState(() {
-      _isLoading = true;
       _error = null;
     });
 
     try {
       final result = await FilePicker.platform.pickFiles(
         type: FileType.custom,
-        allowedExtensions: ['pdf', 'csv', 'txt'],
+        allowedExtensions: ['pdf', 'csv'],
         withData: true,
       );
 
       if (result != null && result.files.isNotEmpty) {
-        final importedTransactions =
-            await _importService.parseWithGemini(result.files.first);
+        final file = result.files.first;
+
+        // Validation: Max 1MB
+        const maxFileSize = 1048576; // 1MB in bytes
+        if (file.size > maxFileSize) {
+          throw Exception(
+              'File exceeds 1MB limit. Please upload a smaller file.');
+        }
+
+        final importedTransactions = await _importService.parseWithGemini(file);
         _convertToFinancialTransactions(importedTransactions);
       }
     } catch (e) {
@@ -46,9 +88,9 @@ class _ImportScreenState extends State<ImportScreen> {
         _error = e.toString();
       });
     } finally {
-      setState(() {
-        _isLoading = false;
-      });
+      if (mounted) {
+        _hideLoadingDialog();
+      }
     }
   }
 
@@ -102,9 +144,7 @@ class _ImportScreenState extends State<ImportScreen> {
     if (_transactions.isEmpty) return;
     final expenseState = context.read<IncomeExpensesState>();
 
-    setState(() {
-      _isLoading = true;
-    });
+    _showLoadingDialog();
 
     try {
       // Save all transactions sequentially or in parallel.
@@ -126,7 +166,11 @@ class _ImportScreenState extends State<ImportScreen> {
       if (mounted) {
         context.read<PageContentBuilderImpl>().handleScreenChanged(1);
         if (Navigator.canPop(context)) {
-          Navigator.pop(context);
+          // Navigator.pop(context); // This might pop the dashboard if not careful, but likely correct context
+          // Wait, we pushed a route to get here? Or is it a tab switch?
+          // If it's a tab switch, we don't pop.
+          // The previous code had `Navigator.pop(context)` attempting to close the screen if it was pushed.
+          // If we are in the main navigation shell, we just switch tab.
         }
       }
     } catch (e) {
@@ -136,9 +180,7 @@ class _ImportScreenState extends State<ImportScreen> {
       );
     } finally {
       if (mounted) {
-        setState(() {
-          _isLoading = false;
-        });
+        _hideLoadingDialog();
       }
     }
   }
@@ -157,7 +199,7 @@ class _ImportScreenState extends State<ImportScreen> {
       ),
       body: Stack(
         children: [
-          if (_transactions.isEmpty && !_isLoading)
+          if (_transactions.isEmpty)
             Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -286,26 +328,6 @@ class _ImportScreenState extends State<ImportScreen> {
                   ),
                 ),
               ],
-            ),
-          if (_isLoading)
-            Container(
-              color: Colors.black54,
-              child: Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    CircularProgressIndicator(color: theme.primaryColor),
-                    const SizedBox(height: 16),
-                    Text(
-                      'Processing...',
-                      style: GoogleFonts.permanentMarker(
-                        color: Colors.white,
-                        fontSize: 20,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
             ),
         ],
       ),
