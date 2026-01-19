@@ -40,8 +40,8 @@ class ExpensesKeyWords {
   static const String pieChartSecondLine = 'pieChartSecondLine';
 
   static const String statistics = 'statistics';
+  static const String importTransactions = 'importTransactions'; // Added
 
   static const String aboutExpensesTitle = DialogConstants.aboutExpenses;
   static const String aboutExpensesContent = 'aboutExpensesContent';
-
 }

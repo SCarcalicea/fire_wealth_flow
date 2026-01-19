@@ -9,15 +9,18 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.debt: 'Debts',
     MainScreenKeyWords.signIn: 'Welcome to FIRE, please sign in!',
     MainScreenKeyWords.signUp: 'Welcome to FIRE, please sign up!',
-    MainScreenKeyWords.agreement: 'By signing in, you agree to our terms and conditions.',
+    MainScreenKeyWords.agreement:
+        'By signing in, you agree to our terms and conditions.',
     MainScreenKeyWords.initialSettings: 'Initial Settings',
     MainScreenKeyWords.activeIncome: 'Monthly active income: ',
     MainScreenKeyWords.activeIncomeHint: 'Your time and presence is mandatory!',
     MainScreenKeyWords.passiveIncome: 'MONTHLY PASSIVE INCOME ',
     MainScreenKeyWords.passiveIncomeInitialConfig: 'Monthly passive income: ',
-    MainScreenKeyWords.passiveIncomeHint: 'Your time and presence is rarely required!',
+    MainScreenKeyWords.passiveIncomeHint:
+        'Your time and presence is rarely required!',
     MainScreenKeyWords.monthlyExpenses: 'Monthly expenses: ',
-    MainScreenKeyWords.monthlyExpensesHint: 'Average spending for the last 3/6 months!',
+    MainScreenKeyWords.monthlyExpensesHint:
+        'Average spending for the last 3/6 months!',
     MainScreenKeyWords.addDebt: 'Add debt',
     MainScreenKeyWords.debtValue: 'Amount left to pay: ',
     MainScreenKeyWords.period: 'Remaining months: ',
@@ -32,17 +35,20 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.delete: 'Delete',
     MainScreenKeyWords.addDebtDialogTitle: 'Add debt details',
     MainScreenKeyWords.debtResellValue: 'Resale value',
-    MainScreenKeyWords.debtResellValueTooltip: 'Income from other sources other than debts...',
+    MainScreenKeyWords.debtResellValueTooltip:
+        'Income from other sources other than debts...',
     MainScreenKeyWords.progressIndicatorText: 'Financial Independence Progress',
     MainScreenKeyWords.monthlyIncome: 'MONTHLY INCOME',
     MainScreenKeyWords.fireNumber: 'F.I.R.E. AMOUNT',
     MainScreenKeyWords.nerWorth: 'NET WORTH',
     MainScreenKeyWords.welcome: 'Welcome',
     MainScreenKeyWords.dashboard: 'Dashboard',
-    MainScreenKeyWords.termsAndConditions: 'By signing in, you agree to our terms and conditions.',
+    MainScreenKeyWords.termsAndConditions:
+        'By signing in, you agree to our terms and conditions.',
     MainScreenKeyWords.logIn: 'Login',
     MainScreenKeyWords.register: 'Register',
-    MainScreenKeyWords.comingSoon: 'Coming soon, scroll up to go back'
+    MainScreenKeyWords.comingSoon: 'Coming soon, scroll up to go back',
+    MainScreenKeyWords.import: 'Integrations'
   },
   'ro': {
     MainScreenKeyWords.fireUserProfileTitle: 'F.I.R.E. Profil Utilizator',
@@ -52,15 +58,19 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.debt: 'Datorii',
     MainScreenKeyWords.signIn: 'Bun venit la FIRE, conectati-va!',
     MainScreenKeyWords.signUp: 'Bun venit la FIRE, creati cont nou!',
-    MainScreenKeyWords.agreement: 'Prin autentificarea dumneavoastră, sunteți de acord cu termenii și condițiile noastre.',
+    MainScreenKeyWords.agreement:
+        'Prin autentificarea dumneavoastră, sunteți de acord cu termenii și condițiile noastre.',
     MainScreenKeyWords.initialSettings: 'Configurare initiala',
     MainScreenKeyWords.activeIncome: 'Venit activ lunar: ',
-    MainScreenKeyWords.activeIncomeHint: 'Iti vinzi timpul si/sau cunostintele tale!',
+    MainScreenKeyWords.activeIncomeHint:
+        'Iti vinzi timpul si/sau cunostintele tale!',
     MainScreenKeyWords.passiveIncome: 'VENIT PASIV LUNAR: ',
     MainScreenKeyWords.passiveIncomeInitialConfig: 'Venit pasiv lunar: ',
-    MainScreenKeyWords.passiveIncomeHint: 'Venit care necesita efort minim sau deloc',
+    MainScreenKeyWords.passiveIncomeHint:
+        'Venit care necesita efort minim sau deloc',
     MainScreenKeyWords.monthlyExpenses: 'Cheltuieli lunare: ',
-    MainScreenKeyWords.monthlyExpensesHint: 'Media cheltuielilor din ultimele 3/6 luni!',
+    MainScreenKeyWords.monthlyExpensesHint:
+        'Media cheltuielilor din ultimele 3/6 luni!',
     MainScreenKeyWords.addDebt: 'Adauga credit/datorie',
     MainScreenKeyWords.debtValue: 'Suma datorata: ',
     MainScreenKeyWords.period: 'Rate ramase(luni): ',
@@ -81,10 +91,12 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.nerWorth: 'VALOARE NETA',
     MainScreenKeyWords.welcome: 'Bun Venit',
     MainScreenKeyWords.dashboard: 'Sumar',
-    MainScreenKeyWords.termsAndConditions: 'Prin autentificare, ești de acord cu termenii și condițiile noastre.',
+    MainScreenKeyWords.termsAndConditions:
+        'Prin autentificare, ești de acord cu termenii și condițiile noastre.',
     MainScreenKeyWords.logIn: 'Autentificare',
     MainScreenKeyWords.register: 'Înregistrare',
-    MainScreenKeyWords.comingSoon: 'In curand, derulati in sus pentur a reveni'
+    MainScreenKeyWords.comingSoon: 'In curand, derulati in sus pentur a reveni',
+    MainScreenKeyWords.import: 'Import'
   },
   'fr': {
     MainScreenKeyWords.fireUserProfileTitle: 'Profil Utilisateur F.I.R.E.',
@@ -94,15 +106,19 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.debt: 'Dettes',
     MainScreenKeyWords.signIn: 'Bienvenue sur FIRE, veuillez vous connecter !',
     MainScreenKeyWords.signUp: 'Bienvenue sur FIRE, veuillez vous inscrire !',
-    MainScreenKeyWords.agreement: 'En vous connectant, vous acceptez nos termes et conditions.',
+    MainScreenKeyWords.agreement:
+        'En vous connectant, vous acceptez nos termes et conditions.',
     MainScreenKeyWords.initialSettings: 'Paramètres initiaux',
     MainScreenKeyWords.activeIncome: 'Revenu actif mensuel : ',
-    MainScreenKeyWords.activeIncomeHint: 'Votre temps et présence sont obligatoires !',
+    MainScreenKeyWords.activeIncomeHint:
+        'Votre temps et présence sont obligatoires !',
     MainScreenKeyWords.passiveIncome: 'REVENU PASSIF MENSUEL ',
     MainScreenKeyWords.passiveIncomeInitialConfig: 'Revenu passif mensuel : ',
-    MainScreenKeyWords.passiveIncomeHint: 'Votre temps et présence sont rarement nécessaires !',
+    MainScreenKeyWords.passiveIncomeHint:
+        'Votre temps et présence sont rarement nécessaires !',
     MainScreenKeyWords.monthlyExpenses: 'Dépenses mensuelles : ',
-    MainScreenKeyWords.monthlyExpensesHint: 'Dépenses moyennes pour les derniers 3/6 mois !',
+    MainScreenKeyWords.monthlyExpensesHint:
+        'Dépenses moyennes pour les derniers 3/6 mois !',
     MainScreenKeyWords.addDebt: 'Ajouter une dette',
     MainScreenKeyWords.debtValue: 'Montant restant à payer : ',
     MainScreenKeyWords.period: 'Mois restants : ',
@@ -117,17 +133,22 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.delete: 'Supprimer',
     MainScreenKeyWords.addDebtDialogTitle: 'Ajouter les détails de la dette',
     MainScreenKeyWords.debtResellValue: 'Valeur de revente',
-    MainScreenKeyWords.debtResellValueTooltip: 'Revenu d’autres sources que les dettes...',
-    MainScreenKeyWords.progressIndicatorText: 'Progression vers l’Indépendance Financière',
+    MainScreenKeyWords.debtResellValueTooltip:
+        'Revenu d’autres sources que les dettes...',
+    MainScreenKeyWords.progressIndicatorText:
+        'Progression vers l’Indépendance Financière',
     MainScreenKeyWords.monthlyIncome: 'REVENU MENSUEL',
     MainScreenKeyWords.fireNumber: 'MONTANT F.I.R.E.',
     MainScreenKeyWords.nerWorth: 'VALEUR NETTE',
     MainScreenKeyWords.welcome: 'Bienvenue',
     MainScreenKeyWords.dashboard: 'Accueil',
-    MainScreenKeyWords.termsAndConditions: 'En vous connectant, vous acceptez nos termes et conditions.',
+    MainScreenKeyWords.termsAndConditions:
+        'En vous connectant, vous acceptez nos termes et conditions.',
     MainScreenKeyWords.logIn: 'Connexion',
     MainScreenKeyWords.register: 'Inscription',
-    MainScreenKeyWords.comingSoon: 'Bientôt disponible, faites défiler vers le haut pour revenir'
+    MainScreenKeyWords.comingSoon:
+        'Bientôt disponible, faites défiler vers le haut pour revenir',
+    MainScreenKeyWords.import: 'Importer'
   },
   'es': {
     MainScreenKeyWords.fireUserProfileTitle: 'Perfil de Usuario F.I.R.E.',
@@ -137,15 +158,19 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.debt: 'Deudas',
     MainScreenKeyWords.signIn: 'Bienvenido a FIRE, por favor inicie sesión!',
     MainScreenKeyWords.signUp: 'Bienvenido a FIRE, por favor regístrese!',
-    MainScreenKeyWords.agreement: 'Al iniciar sesión, aceptas nuestros términos y condiciones.',
+    MainScreenKeyWords.agreement:
+        'Al iniciar sesión, aceptas nuestros términos y condiciones.',
     MainScreenKeyWords.initialSettings: 'Configuraciones Iniciales',
     MainScreenKeyWords.activeIncome: 'Ingreso activo mensual: ',
-    MainScreenKeyWords.activeIncomeHint: '¡Tu tiempo y presencia son obligatorios!',
+    MainScreenKeyWords.activeIncomeHint:
+        '¡Tu tiempo y presencia son obligatorios!',
     MainScreenKeyWords.passiveIncome: 'INGRESO PASIVO MENSUAL ',
     MainScreenKeyWords.passiveIncomeInitialConfig: 'Ingreso pasivo mensual: ',
-    MainScreenKeyWords.passiveIncomeHint: '¡Tu tiempo y presencia raramente son requeridos!',
+    MainScreenKeyWords.passiveIncomeHint:
+        '¡Tu tiempo y presencia raramente son requeridos!',
     MainScreenKeyWords.monthlyExpenses: 'Gastos mensuales: ',
-    MainScreenKeyWords.monthlyExpensesHint: 'Gasto promedio de los últimos 3/6 meses!',
+    MainScreenKeyWords.monthlyExpensesHint:
+        'Gasto promedio de los últimos 3/6 meses!',
     MainScreenKeyWords.addDebt: 'Agregar deuda',
     MainScreenKeyWords.debtValue: 'Monto restante a pagar: ',
     MainScreenKeyWords.period: 'Meses restantes: ',
@@ -160,17 +185,22 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.delete: 'Eliminar',
     MainScreenKeyWords.addDebtDialogTitle: 'Agregar detalles de la deuda',
     MainScreenKeyWords.debtResellValue: 'Valor de reventa',
-    MainScreenKeyWords.debtResellValueTooltip: 'Ingresos de otras fuentes además de deudas...',
-    MainScreenKeyWords.progressIndicatorText: 'Progreso hacia la Independencia Financiera',
+    MainScreenKeyWords.debtResellValueTooltip:
+        'Ingresos de otras fuentes además de deudas...',
+    MainScreenKeyWords.progressIndicatorText:
+        'Progreso hacia la Independencia Financiera',
     MainScreenKeyWords.monthlyIncome: 'INGRESO MENSUAL',
     MainScreenKeyWords.fireNumber: 'CANTIDAD F.I.R.E.',
     MainScreenKeyWords.nerWorth: 'PATRIMONIO NETO',
     MainScreenKeyWords.welcome: 'Bienvenido',
     MainScreenKeyWords.dashboard: 'Panel',
-    MainScreenKeyWords.termsAndConditions: 'Al iniciar sesión, aceptas nuestros términos y condiciones.',
+    MainScreenKeyWords.termsAndConditions:
+        'Al iniciar sesión, aceptas nuestros términos y condiciones.',
     MainScreenKeyWords.logIn: 'Iniciar Sesión',
     MainScreenKeyWords.register: 'Registrarse',
-    MainScreenKeyWords.comingSoon: 'Próximamente, desplázate hacia arriba para volver'
+    MainScreenKeyWords.comingSoon:
+        'Próximamente, desplázate hacia arriba para volver',
+    MainScreenKeyWords.import: 'Importar'
   },
   'de': {
     MainScreenKeyWords.fireUserProfileTitle: 'F.I.R.E. Benutzerprofil',
@@ -179,16 +209,22 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.investment: 'Investitionen',
     MainScreenKeyWords.debt: 'Schulden',
     MainScreenKeyWords.signIn: 'Willkommen bei FIRE, bitte melden Sie sich an!',
-    MainScreenKeyWords.signUp: 'Willkommen bei FIRE, bitte registrieren Sie sich!',
-    MainScreenKeyWords.agreement: 'Mit Ihrer Anmeldung stimmen Sie unseren Allgemeinen Geschäftsbedingungen zu.',
+    MainScreenKeyWords.signUp:
+        'Willkommen bei FIRE, bitte registrieren Sie sich!',
+    MainScreenKeyWords.agreement:
+        'Mit Ihrer Anmeldung stimmen Sie unseren Allgemeinen Geschäftsbedingungen zu.',
     MainScreenKeyWords.initialSettings: 'Ersteinstellungen',
     MainScreenKeyWords.activeIncome: 'Monatliches aktives Einkommen: ',
-    MainScreenKeyWords.activeIncomeHint: 'Ihre Zeit und Anwesenheit sind verpflichtend!',
+    MainScreenKeyWords.activeIncomeHint:
+        'Ihre Zeit und Anwesenheit sind verpflichtend!',
     MainScreenKeyWords.passiveIncome: 'MONATLICHES PASSIVES EINKOMMEN ',
-    MainScreenKeyWords.passiveIncomeInitialConfig: 'Monatliches passives Einkommen: ',
-    MainScreenKeyWords.passiveIncomeHint: 'Ihre Zeit und Anwesenheit sind selten erforderlich!',
+    MainScreenKeyWords.passiveIncomeInitialConfig:
+        'Monatliches passives Einkommen: ',
+    MainScreenKeyWords.passiveIncomeHint:
+        'Ihre Zeit und Anwesenheit sind selten erforderlich!',
     MainScreenKeyWords.monthlyExpenses: 'Monatliche Ausgaben: ',
-    MainScreenKeyWords.monthlyExpensesHint: 'Durchschnittliche Ausgaben der letzten 3/6 Monate!',
+    MainScreenKeyWords.monthlyExpensesHint:
+        'Durchschnittliche Ausgaben der letzten 3/6 Monate!',
     MainScreenKeyWords.addDebt: 'Schulden hinzufügen',
     MainScreenKeyWords.debtValue: 'Noch zu zahlender Betrag: ',
     MainScreenKeyWords.period: 'Verbleibende Monate: ',
@@ -203,17 +239,22 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.delete: 'Löschen',
     MainScreenKeyWords.addDebtDialogTitle: 'Schulddetails hinzufügen',
     MainScreenKeyWords.debtResellValue: 'Wiederverkaufswert',
-    MainScreenKeyWords.debtResellValueTooltip: 'Einkommen aus anderen Quellen als Schulden...',
-    MainScreenKeyWords.progressIndicatorText: 'Fortschritt zur finanziellen Unabhängigkeit',
+    MainScreenKeyWords.debtResellValueTooltip:
+        'Einkommen aus anderen Quellen als Schulden...',
+    MainScreenKeyWords.progressIndicatorText:
+        'Fortschritt zur finanziellen Unabhängigkeit',
     MainScreenKeyWords.monthlyIncome: 'MONATLICHES EINKOMMEN',
     MainScreenKeyWords.fireNumber: 'F.I.R.E. BETRAG',
     MainScreenKeyWords.nerWorth: 'NETTOVERMÖGEN',
     MainScreenKeyWords.welcome: 'Willkommen',
     MainScreenKeyWords.dashboard: 'Dashboard',
-    MainScreenKeyWords.termsAndConditions: 'Mit Ihrer Anmeldung stimmen Sie unseren Allgemeinen Geschäftsbedingungen zu.',
+    MainScreenKeyWords.termsAndConditions:
+        'Mit Ihrer Anmeldung stimmen Sie unseren Allgemeinen Geschäftsbedingungen zu.',
     MainScreenKeyWords.logIn: 'Anmelden',
     MainScreenKeyWords.register: 'Registrieren',
-    MainScreenKeyWords.comingSoon: 'Demnächst, scrollen Sie nach oben, um zurückzugehen'
+    MainScreenKeyWords.comingSoon:
+        'Demnächst, scrollen Sie nach oben, um zurückzugehen',
+    MainScreenKeyWords.import: 'Importieren'
   },
   'zh': {
     MainScreenKeyWords.fireUserProfileTitle: 'F.I.R.E. 用户档案',
@@ -256,7 +297,8 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.termsAndConditions: '登录即表示您同意我们的条款和条件。',
     MainScreenKeyWords.logIn: '登录',
     MainScreenKeyWords.register: '注册',
-    MainScreenKeyWords.comingSoon: '即将推出，向上滚动以返回'
+    MainScreenKeyWords.comingSoon: '即将推出，向上滚动以返回',
+    MainScreenKeyWords.import: '导入'
   },
   'hi': {
     MainScreenKeyWords.fireUserProfileTitle: 'F.I.R.E. उपयोगकर्ता प्रोफ़ाइल',
@@ -266,13 +308,15 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.debt: 'कर्ज',
     MainScreenKeyWords.signIn: 'FIRE में आपका स्वागत है, कृपया साइन इन करें!',
     MainScreenKeyWords.signUp: 'FIRE में आपका स्वागत है, कृपया साइन अप करें!',
-    MainScreenKeyWords.agreement: 'साइन इन करके, आप हमारे नियम और शर्तों से सहमत होते हैं।',
+    MainScreenKeyWords.agreement:
+        'साइन इन करके, आप हमारे नियम और शर्तों से सहमत होते हैं।',
     MainScreenKeyWords.initialSettings: 'प्रारंभिक सेटिंग्स',
     MainScreenKeyWords.activeIncome: 'मासिक सक्रिय आय: ',
     MainScreenKeyWords.activeIncomeHint: 'आपका समय और उपस्थिति अनिवार्य है!',
     MainScreenKeyWords.passiveIncome: 'मासिक निष्क्रिय आय ',
     MainScreenKeyWords.passiveIncomeInitialConfig: 'मासिक निष्क्रिय आय: ',
-    MainScreenKeyWords.passiveIncomeHint: 'आपका समय और उपस्थिति शायद ही आवश्यक है!',
+    MainScreenKeyWords.passiveIncomeHint:
+        'आपका समय और उपस्थिति शायद ही आवश्यक है!',
     MainScreenKeyWords.monthlyExpenses: 'मासिक खर्च: ',
     MainScreenKeyWords.monthlyExpensesHint: 'पिछले 3/6 महीनों का औसत खर्च!',
     MainScreenKeyWords.addDebt: 'कर्ज जोड़ें',
@@ -289,17 +333,21 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.delete: 'हटाएँ',
     MainScreenKeyWords.addDebtDialogTitle: 'कर्ज का विवरण जोड़ें',
     MainScreenKeyWords.debtResellValue: 'पुनर्विक्रय मूल्य',
-    MainScreenKeyWords.debtResellValueTooltip: 'कर्ज के अलावा अन्य स्रोतों से आय...',
+    MainScreenKeyWords.debtResellValueTooltip:
+        'कर्ज के अलावा अन्य स्रोतों से आय...',
     MainScreenKeyWords.progressIndicatorText: 'वित्तीय स्वतंत्रता की प्रगति',
     MainScreenKeyWords.monthlyIncome: 'मासिक आय',
     MainScreenKeyWords.fireNumber: 'F.I.R.E. राशि',
     MainScreenKeyWords.nerWorth: 'नेट वर्थ',
     MainScreenKeyWords.welcome: 'स्वागत है',
     MainScreenKeyWords.dashboard: 'डैशबोर्ड',
-    MainScreenKeyWords.termsAndConditions: 'साइन इन करके, आप हमारे नियम और शर्तों से सहमत होते हैं।',
+    MainScreenKeyWords.termsAndConditions:
+        'साइन इन करके, आप हमारे नियम और शर्तों से सहमत होते हैं।',
     MainScreenKeyWords.logIn: 'लॉग इन',
     MainScreenKeyWords.register: 'रजिस्टर करें',
-    MainScreenKeyWords.comingSoon: 'जल्द आ रहा है, वापस जाने के लिए ऊपर स्क्रोल करें'
+    MainScreenKeyWords.comingSoon:
+        'जल्द आ रहा है, वापस जाने के लिए ऊपर स्क्रोल करें',
+    MainScreenKeyWords.import: 'आयात'
   },
   'bn': {
     MainScreenKeyWords.fireUserProfileTitle: 'F.I.R.E. ব্যবহারকারীর প্রোফাইল',
@@ -309,13 +357,15 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.debt: 'ঋণ',
     MainScreenKeyWords.signIn: 'FIRE এ স্বাগতম, দয়া করে সাইন ইন করুন!',
     MainScreenKeyWords.signUp: 'FIRE এ স্বাগতম, দয়া করে সাইন আপ করুন!',
-    MainScreenKeyWords.agreement: 'সাইন ইন করে, আপনি আমাদের শর্তাবলী মেনে নিচ্ছেন।',
+    MainScreenKeyWords.agreement:
+        'সাইন ইন করে, আপনি আমাদের শর্তাবলী মেনে নিচ্ছেন।',
     MainScreenKeyWords.initialSettings: 'প্রাথমিক সেটিংস',
     MainScreenKeyWords.activeIncome: 'মাসিক সক্রিয় আয়: ',
     MainScreenKeyWords.activeIncomeHint: 'আপনার সময় এবং উপস্থিতি আবশ্যক!',
     MainScreenKeyWords.passiveIncome: 'মাসিক নিষ্ক্রিয় আয় ',
     MainScreenKeyWords.passiveIncomeInitialConfig: 'মাসিক নিষ্ক্রিয় আয়: ',
-    MainScreenKeyWords.passiveIncomeHint: 'আপনার সময় এবং উপস্থিতি খুব কমই প্রয়োজন!',
+    MainScreenKeyWords.passiveIncomeHint:
+        'আপনার সময় এবং উপস্থিতি খুব কমই প্রয়োজন!',
     MainScreenKeyWords.monthlyExpenses: 'মাসিক খরচ: ',
     MainScreenKeyWords.monthlyExpensesHint: 'গত 3/6 মাসের গড় ব্যয়!',
     MainScreenKeyWords.addDebt: 'ঋণ যোগ করুন',
@@ -332,16 +382,19 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.delete: 'মুছে ফেলুন',
     MainScreenKeyWords.addDebtDialogTitle: 'ঋণের বিবরণ যোগ করুন',
     MainScreenKeyWords.debtResellValue: 'পুনর্বিক্রয় মূল্য',
-    MainScreenKeyWords.debtResellValueTooltip: 'ঋণ ছাড়া অন্যান্য সোর্স থেকে আয়...',
+    MainScreenKeyWords.debtResellValueTooltip:
+        'ঋণ ছাড়া অন্যান্য সোর্স থেকে আয়...',
     MainScreenKeyWords.progressIndicatorText: 'আর্থিক স্বাধীনতার অগ্রগতি',
     MainScreenKeyWords.monthlyIncome: 'মাসিক আয়',
     MainScreenKeyWords.fireNumber: 'F.I.R.E. পরিমাণ',
     MainScreenKeyWords.nerWorth: 'নেট ওয়ার্থ',
     MainScreenKeyWords.welcome: 'স্বাগতম',
     MainScreenKeyWords.dashboard: 'ড্যাশবোর্ড',
-    MainScreenKeyWords.termsAndConditions: 'সাইন ইন করে, আপনি আমাদের শর্তাবলী মেনে নিচ্ছেন।',
+    MainScreenKeyWords.termsAndConditions:
+        'সাইন ইন করে, আপনি আমাদের শর্তাবলী মেনে নিচ্ছেন।',
     MainScreenKeyWords.logIn: 'লগ ইন',
     MainScreenKeyWords.register: 'নিবন্ধন',
-    MainScreenKeyWords.comingSoon: 'শীঘ্রই আসছে, ফিরে যেতে উপরে স্ক্রোল করুন'
+    MainScreenKeyWords.comingSoon: 'শীঘ্রই আসছে, ফিরে যেতে উপরে স্ক্রোল করুন',
+    MainScreenKeyWords.import: 'ইন্টিগ্রেশন'
   }
 };

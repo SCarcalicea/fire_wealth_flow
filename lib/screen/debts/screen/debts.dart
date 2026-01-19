@@ -35,20 +35,25 @@ class _Debts extends State<Debts> {
     TextStyle? titleSmall = Theme.of(context).textTheme.titleSmall;
 
     return Consumer<FireAuthState>(builder: (context, fireAuthState, _) {
-      return Consumer<IncomeExpensesState>(builder: (context, incomeExpensesState, _) {
-
+      return Consumer<IncomeExpensesState>(
+          builder: (context, incomeExpensesState, _) {
         var localizations = DebtManagementLocalizations.of(context)!;
 
         UserSettings userInitialSettings = fireAuthState.userSettings!;
-        DebtsData debtsData = DebtsData(incomeExpensesState, userInitialSettings, localizations);
+        DebtsData debtsData =
+            DebtsData(incomeExpensesState, userInitialSettings, localizations);
 
         double debtPercentageOfIncome = debtsData.debtPercentageOfIncome;
         double incomePercentage = debtsData.incomePercentage;
         String currency = debtsData.currency;
 
         return ScrollableScaffold(
-          title:
-              FittedBox(fit: BoxFit.scaleDown, child: Text(localizations.translate(DebtKeyWords.debtManagementScreenTitle), style: appBarTitleStyle)),
+          title: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                  localizations
+                      .translate(DebtKeyWords.debtManagementScreenTitle),
+                  style: appBarTitleStyle)),
           headerWidget: Container(
             color: Theme.of(context).primaryColor,
             child: RoundedRectangularButton(
@@ -65,14 +70,13 @@ class _Debts extends State<Debts> {
                 handleChoice(context, choice);
               },
               itemBuilder: (BuildContext context) {
-                return {DialogConstants.aboutDebts}
-                    .map((String choice) {
-                  return PopupMenuItem<String>(value: choice, child: Text(localizations.translate(choice)));
+                return {DialogConstants.aboutDebts}.map((String choice) {
+                  return PopupMenuItem<String>(
+                      value: choice,
+                      child: Text(localizations.translate(choice)));
                 }).toList();
               }),
-          expandedBody: ComingSoon(
-              textStyle: headlineSmall
-          ),
+          expandedBody: ComingSoon(textStyle: headlineSmall),
           body: [
             SingleChildScrollView(
                 child: Column(children: [
@@ -83,10 +87,12 @@ class _Debts extends State<Debts> {
                   valueStyle: headlineSmall,
                   gapSize: 80,
                   topMargin: 0,
-                  firstText: localizations.translate(DebtKeyWords.totalDebtTitle),
+                  firstText:
+                      localizations.translate(DebtKeyWords.totalDebtTitle),
                   firstValue:
                       '${getCompactFormatter().format(userInitialSettings.debts.map((element) => element.debt).fold(0.0, (previousValue, element) => previousValue + element))} $currency',
-                  secondText: localizations.translate(DebtKeyWords.totalMonthlyPaymentTitle),
+                  secondText: localizations
+                      .translate(DebtKeyWords.totalMonthlyPaymentTitle),
                   secondValue:
                       '${getCompactFormatter().format(userInitialSettings.debts.map((element) => element.payment).fold(0.0, (previousValue, element) => previousValue + element))} $currency',
                 ),
@@ -108,8 +114,14 @@ class _Debts extends State<Debts> {
                     radius: 20.00)
               ],
               pieChartSectionDetails: [
-                ChartDetail(color: Colors.purple, text: localizations.translate(DebtKeyWords.income), isSquare: false),
-                ChartDetail(color: Colors.blueAccent, text: localizations.translate(DebtKeyWords.debt), isSquare: false),
+                ChartDetail(
+                    color: Colors.purple,
+                    text: localizations.translate(DebtKeyWords.income),
+                    isSquare: false),
+                ChartDetail(
+                    color: Colors.blueAccent,
+                    text: localizations.translate(DebtKeyWords.debt),
+                    isSquare: false),
               ],
             ),
             Padding(
@@ -117,14 +129,22 @@ class _Debts extends State<Debts> {
               child: Column(
                 children: [
                   SubcategoryProgressIndicator(
-                      description: Text(localizations.translate(DebtKeyWords.income), style: bodySmall),
-                      percentage: Text("$incomePercentage %", style: bodySmall),
+                      description: Text(
+                          localizations.translate(DebtKeyWords.income),
+                          style: bodySmall),
+                      percentage: Text(
+                          "${incomePercentage.toStringAsFixed(2)} %",
+                          style: bodySmall),
                       percentageValue: incomePercentage / 100,
                       gapSize: 50,
                       color: Colors.purple),
                   SubcategoryProgressIndicator(
-                      description: Text(localizations.translate(DebtKeyWords.debt), style: bodySmall),
-                      percentage: Text("$debtPercentageOfIncome %", style: bodySmall),
+                      description: Text(
+                          localizations.translate(DebtKeyWords.debt),
+                          style: bodySmall),
+                      percentage: Text(
+                          "${debtPercentageOfIncome.toStringAsFixed(2)} %",
+                          style: bodySmall),
                       percentageValue: debtPercentageOfIncome / 100,
                       gapSize: 50,
                       color: Colors.blueAccent),
@@ -133,7 +153,8 @@ class _Debts extends State<Debts> {
             ),
             IncomeExpenseListView(
               modelType: InvestmentModel.type,
-              investmentModels: buildDebtListItems(userInitialSettings, localizations, currency, fireAuthState),
+              investmentModels: buildDebtListItems(
+                  userInitialSettings, localizations, currency, fireAuthState),
               itemColor: Theme.of(context).cardColor,
               elevation: 10,
               margin: 10,
@@ -145,17 +166,23 @@ class _Debts extends State<Debts> {
   }
 
   List<InvestmentModel> buildDebtListItems(
-      UserSettings userSettings, DebtManagementLocalizations localizations, String currency, FireAuthState fireAuthState) {
+      UserSettings userSettings,
+      DebtManagementLocalizations localizations,
+      String currency,
+      FireAuthState fireAuthState) {
     List<InvestmentModel> investmentModel = [];
 
     TextStyle? headlineSmall = Theme.of(context).textTheme.headlineSmall;
     TextStyle? labelMedium = Theme.of(context).textTheme.labelMedium;
-    TextStyle? labelMediumGreen = labelMedium?.copyWith(color: Colors.green, fontWeight: FontWeight.bold);
-    TextStyle? labelMediumRed = labelMedium?.copyWith(color: Colors.red, fontWeight: FontWeight.bold);
+    TextStyle? labelMediumGreen =
+        labelMedium?.copyWith(color: Colors.green, fontWeight: FontWeight.bold);
+    TextStyle? labelMediumRed =
+        labelMedium?.copyWith(color: Colors.red, fontWeight: FontWeight.bold);
 
     for (Debt debt in userSettings.debts) {
       double debtEffectiveness = debt.debtReselValue - debt.debt;
-      TextStyle? detailsStyle = debtEffectiveness < 0 ? labelMediumRed : labelMediumGreen;
+      TextStyle? detailsStyle =
+          debtEffectiveness < 0 ? labelMediumRed : labelMediumGreen;
 
       investmentModel.add(InvestmentModel(
           titleStyle: headlineSmall,
@@ -164,7 +191,8 @@ class _Debts extends State<Debts> {
           action: () {
             manageDebt(context, debt, fireAuthState, true);
           },
-          itemDetailsLine1: "${localizations.translate(DebtKeyWords.effectiveness)}: ${getCompactFormatter().format(debtEffectiveness)} $currency",
+          itemDetailsLine1:
+              "${localizations.translate(DebtKeyWords.effectiveness)}: ${getCompactFormatter().format(debtEffectiveness)} $currency",
           itemDetailsLine2:
               "${localizations.translate(DebtKeyWords.totalValueHint)}: ${getCompactFormatter().format(debt.debtReselValue)} $currency"));
     }
@@ -187,8 +215,8 @@ void handleChoice(BuildContext context, String choice) {
   }
 }
 
-
-Future<void> manageDebt(BuildContext context, Debt debt, FireAuthState fireAuthState, bool isEditMode) {
+Future<void> manageDebt(BuildContext context, Debt debt,
+    FireAuthState fireAuthState, bool isEditMode) {
   final localizations = MainScreenLocalizations.of(context)!;
   final GlobalKey<FormBuilderState> formKey = GlobalKey<FormBuilderState>();
   UserSettings userSettings = fireAuthState.userSettings!;
@@ -197,7 +225,8 @@ Future<void> manageDebt(BuildContext context, Debt debt, FireAuthState fireAuthS
     context: context,
     builder: (BuildContext context) {
       return AlertDialog(
-        title: Text(localizations.translate(MainScreenKeyWords.addDebtDialogTitle)),
+        title: Text(
+            localizations.translate(MainScreenKeyWords.addDebtDialogTitle)),
         content: SingleChildScrollView(
           child: Padding(
               padding: const EdgeInsets.all(8.0),
@@ -222,7 +251,8 @@ Future<void> manageDebt(BuildContext context, Debt debt, FireAuthState fireAuthS
                     fireAuthState.update(userSettings);
                     Navigator.pop(context);
                   },
-                  child: Text(localizations.translate(MainScreenKeyWords.delete)),
+                  child:
+                      Text(localizations.translate(MainScreenKeyWords.delete)),
                 ),
               TextButton(
                 onPressed: () {
@@ -244,7 +274,9 @@ Future<void> manageDebt(BuildContext context, Debt debt, FireAuthState fireAuthS
                     Navigator.pop(context);
                   }
                 },
-                child: Text(isEditMode ? localizations.translate(MainScreenKeyWords.update) : localizations.translate(MainScreenKeyWords.add)),
+                child: Text(isEditMode
+                    ? localizations.translate(MainScreenKeyWords.update)
+                    : localizations.translate(MainScreenKeyWords.add)),
               ),
             ],
           )
