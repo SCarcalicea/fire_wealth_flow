@@ -394,6 +394,7 @@ const translations = <String, Map<String, String>>{
         'সাইন ইন করে, আপনি আমাদের শর্তাবলী মেনে নিচ্ছেন।',
     MainScreenKeyWords.logIn: 'লগ ইন',
     MainScreenKeyWords.register: 'নিবন্ধন',
-    MainScreenKeyWords.comingSoon: 'শীঘ্রই আসছে, ফিরে যেতে উপরে স্ক্রোল করুন'
+    MainScreenKeyWords.comingSoon: 'শীঘ্রই আসছে, ফিরে যেতে উপরে স্ক্রোল করুন',
+    MainScreenKeyWords.import: 'ইন্টিগ্রেশন'
   }
 };

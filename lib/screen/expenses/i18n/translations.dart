@@ -66,7 +66,8 @@ const translations = <String, Map<String, String>>{
     ExpensesKeyWords.aboutExpensesTitle: "Ce este o cheltuiala?",
     ExpensesKeyWords.aboutExpensesContent:
         "O cheltuiala este ceva pentru care platesti, iar acestea se impart in 3 categorii: NECESARE (obligatorii), DORINTE (optionale) si ECONOMII.",
-    ExpensesKeyWords.statistics: 'Nu se pot afisa statisticile'
+    ExpensesKeyWords.statistics: 'Nu se pot afisa statisticile',
+    ExpensesKeyWords.importTransactions: 'Importă Tranzacții'
   },
   'fr': {
     ExpensesKeyWords.addTransaction: 'Ajouter une transaction',
@@ -99,7 +100,8 @@ const translations = <String, Map<String, String>>{
     ExpensesKeyWords.aboutExpensesContent:
         "Une dépense est quelque chose que vous payez, et il existe 3 catégories : BESOINS obligatoires, DÉSIRS facultatifs et ÉCONOMIES.",
     ExpensesKeyWords.statistics:
-        'Les statistiques ne peuvent pas être affichées'
+        'Les statistiques ne peuvent pas être affichées',
+    ExpensesKeyWords.importTransactions: 'Importer Transactions'
   },
   'es': {
     ExpensesKeyWords.addTransaction: 'Añadir transacción',
@@ -131,7 +133,8 @@ const translations = <String, Map<String, String>>{
     ExpensesKeyWords.aboutExpensesTitle: "¿Qué es un gasto?",
     ExpensesKeyWords.aboutExpensesContent:
         "Un gasto es algo por lo que pagas, y existen 3 categorías: NECESIDADES obligatorias, DESEOS opcionales y AHORROS.",
-    ExpensesKeyWords.statistics: 'Las estadísticas no pueden ser mostradas'
+    ExpensesKeyWords.statistics: 'Las estadísticas no pueden ser mostradas',
+    ExpensesKeyWords.importTransactions: 'Importar transacciones'
   },
   'de': {
     ExpensesKeyWords.addTransaction: 'Transaktion hinzufügen',
@@ -163,7 +166,8 @@ const translations = <String, Map<String, String>>{
     ExpensesKeyWords.aboutExpensesTitle: "Was ist eine Ausgabe?",
     ExpensesKeyWords.aboutExpensesContent:
         "Eine Ausgabe ist etwas, für das Sie bezahlen, und es gibt 3 Kategorien: BEDÜRFNISSE (obligatorisch), WÜNSCHE (optional) und ERSPARNISSE.",
-    ExpensesKeyWords.statistics: 'Statistiken können nicht angezeigt werden'
+    ExpensesKeyWords.statistics: 'Statistiken können nicht angezeigt werden',
+    ExpensesKeyWords.importTransactions: 'Transaktionen importieren'
   },
   'zh': {
     ExpensesKeyWords.addTransaction: '添加交易',
@@ -195,7 +199,8 @@ const translations = <String, Map<String, String>>{
     ExpensesKeyWords.aboutExpensesTitle: "什么是支出？",
     ExpensesKeyWords.aboutExpensesContent:
         "支出是您花钱购买的东西，分为三类：需求（必须的）、想要（可选的）和储蓄。",
-    ExpensesKeyWords.statistics: '统计数据无法显示'
+    ExpensesKeyWords.statistics: '统计数据无法显示',
+    ExpensesKeyWords.importTransactions: '导入交易'
   },
   'hi': {
     ExpensesKeyWords.addTransaction: 'लेन-देन जोड़ें',
@@ -228,7 +233,8 @@ const translations = <String, Map<String, String>>{
     ExpensesKeyWords.aboutExpensesTitle: "व्यय क्या है?",
     ExpensesKeyWords.aboutExpensesContent:
         "व्यय वह चीज़ है जिसके लिए आप भुगतान करते हैं, और इसे 3 श्रेणियों में विभाजित किया जाता है: आवश्यकताएं (अनिवार्य), इच्छाएँ (वैकल्पिक) और बचत।",
-    ExpensesKeyWords.statistics: 'आँकड़े प्रदर्शित नहीं किए जा सकते'
+    ExpensesKeyWords.statistics: 'आँकड़े प्रदर्शित नहीं किए जा सकते',
+    ExpensesKeyWords.importTransactions: 'लेनदेन आयात करें'
   },
   'bn': {
     ExpensesKeyWords.addTransaction: 'লেনদেন যোগ করুন',
@@ -260,6 +266,7 @@ const translations = <String, Map<String, String>>{
     ExpensesKeyWords.aboutExpensesTitle: "ব্যয় কী?",
     ExpensesKeyWords.aboutExpensesContent:
         "ব্যয় হল এমন কিছু যার জন্য আপনি অর্থ প্রদান করেন এবং এটি 3টি বিভাগে বিভক্ত: প্রয়োজনীয়তা (আবশ্যিক), ইচ্ছা (ঐচ্ছিক) এবং সঞ্চয়।",
-    ExpensesKeyWords.statistics: 'পরিসংখ্যান দেখানো যাবে না'
+    ExpensesKeyWords.statistics: 'পরিসংখ্যান দেখানো যাবে না',
+    ExpensesKeyWords.importTransactions: 'লেনদেন আমদানি করুন'
   },
 };
