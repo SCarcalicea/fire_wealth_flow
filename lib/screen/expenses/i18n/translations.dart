@@ -21,6 +21,7 @@ const translations = <String, Map<String, String>>{
     ExpensesKeyWords.incomeExpenseScreenTitle: 'Income and Expenses',
     ExpensesKeyWords.totalExpense: 'Total Expenses ',
     ExpensesKeyWords.totalIncome: 'Total Income ',
+    ExpensesKeyWords.leftover: 'Money Left',
     ExpensesKeyWords.currency: '\$ ',
     ExpensesKeyWords.date: 'Date',
     ExpensesKeyWords.needsCategory: 'Needs',
@@ -32,9 +33,16 @@ const translations = <String, Map<String, String>>{
     ExpensesKeyWords.pieChartSecondLine: 'all transactions!',
     ExpensesKeyWords.statistics: 'Statistics cannot be displayed',
     ExpensesKeyWords.importTransactions: 'Import Transactions',
+    ExpensesKeyWords.intervalHint: 'Selected period',
     ExpensesKeyWords.aboutExpensesTitle: DialogConstants.aboutExpenses,
     ExpensesKeyWords.aboutExpensesContent:
-        "An expense is something that you pay for and there are 3 categories: NEEDS mandatory expenses, WANTS optional expenses and SAVINGS."
+        "An expense is something that you pay for and there are 3 categories: NEEDS mandatory expenses, WANTS optional expenses and SAVINGS.",
+    ExpensesKeyWords.processingMessage:
+        'Processing...\nThis might take a while, please do not close the application.',
+    ExpensesKeyWords.uploadLimitReached:
+        'Monthly limit reached (5 files/month).',
+    ExpensesKeyWords.fileSizeLimitExceeded:
+        'File exceeds 500KB limit. Please upload a smaller file.'
   },
   'ro': {
     ExpensesKeyWords.addTransaction: 'Adauga Tranzactie',
@@ -55,6 +63,7 @@ const translations = <String, Map<String, String>>{
     ExpensesKeyWords.incomeExpenseScreenTitle: 'Venituri si Cheltuieli',
     ExpensesKeyWords.totalExpense: 'Total Cheltuieli',
     ExpensesKeyWords.totalIncome: 'Total Venituri',
+    ExpensesKeyWords.leftover: 'Bani rămași',
     ExpensesKeyWords.currency: 'Lei ',
     ExpensesKeyWords.date: 'Data',
     ExpensesKeyWords.needsCategory: 'NECESARE',
@@ -67,7 +76,14 @@ const translations = <String, Map<String, String>>{
     ExpensesKeyWords.aboutExpensesContent:
         "O cheltuiala este ceva pentru care platesti, iar acestea se impart in 3 categorii: NECESARE (obligatorii), DORINTE (optionale) si ECONOMII.",
     ExpensesKeyWords.statistics: 'Nu se pot afisa statisticile',
-    ExpensesKeyWords.importTransactions: 'Importă Tranzacții'
+    ExpensesKeyWords.importTransactions: 'Importă Tranzacții',
+    ExpensesKeyWords.intervalHint: 'Perioada selectata',
+    ExpensesKeyWords.processingMessage:
+        'Se procesează...\nAcest lucru poate dura câteva momente, vă rugăm să nu închideți aplicația.',
+    ExpensesKeyWords.uploadLimitReached:
+        'Limită lunară atinsă (5 fișiere/lună).',
+    ExpensesKeyWords.fileSizeLimitExceeded:
+        'Fișierul depășește limita de 500KB. Vă rugăm să încărcați un fișier mai mic.'
   },
   'fr': {
     ExpensesKeyWords.addTransaction: 'Ajouter une transaction',
@@ -88,6 +104,7 @@ const translations = <String, Map<String, String>>{
     ExpensesKeyWords.incomeExpenseScreenTitle: 'Revenus et dépenses',
     ExpensesKeyWords.totalExpense: 'Dépense totale',
     ExpensesKeyWords.totalIncome: 'Revenu total',
+    ExpensesKeyWords.leftover: 'Argent restant',
     ExpensesKeyWords.currency: '€',
     ExpensesKeyWords.date: 'Date',
     ExpensesKeyWords.needsCategory: 'BESOINS',
@@ -101,7 +118,14 @@ const translations = <String, Map<String, String>>{
         "Une dépense est quelque chose que vous payez, et il existe 3 catégories : BESOINS obligatoires, DÉSIRS facultatifs et ÉCONOMIES.",
     ExpensesKeyWords.statistics:
         'Les statistiques ne peuvent pas être affichées',
-    ExpensesKeyWords.importTransactions: 'Importer Transactions'
+    ExpensesKeyWords.importTransactions: 'Importer Transactions',
+    ExpensesKeyWords.intervalHint: 'Periode selectionnee',
+    ExpensesKeyWords.processingMessage:
+        "Traitement en cours...\nCela peut prendre un certain temps, veuillez ne pas fermer l'application.",
+    ExpensesKeyWords.uploadLimitReached:
+        'Limite mensuelle atteinte (5 fichiers/mois).',
+    ExpensesKeyWords.fileSizeLimitExceeded:
+        'Le fichier dépasse la limite de 500KB. Veuillez télécharger un fichier plus petit.'
   },
   'es': {
     ExpensesKeyWords.addTransaction: 'Añadir transacción',
@@ -122,6 +146,7 @@ const translations = <String, Map<String, String>>{
     ExpensesKeyWords.incomeExpenseScreenTitle: 'Ingresos y gastos',
     ExpensesKeyWords.totalExpense: 'Gasto total',
     ExpensesKeyWords.totalIncome: 'Ingreso total',
+    ExpensesKeyWords.leftover: 'Dinero restante',
     ExpensesKeyWords.currency: '€',
     ExpensesKeyWords.date: 'Fecha',
     ExpensesKeyWords.needsCategory: 'NECESIDADES',
@@ -134,7 +159,14 @@ const translations = <String, Map<String, String>>{
     ExpensesKeyWords.aboutExpensesContent:
         "Un gasto es algo por lo que pagas, y existen 3 categorías: NECESIDADES obligatorias, DESEOS opcionales y AHORROS.",
     ExpensesKeyWords.statistics: 'Las estadísticas no pueden ser mostradas',
-    ExpensesKeyWords.importTransactions: 'Importar transacciones'
+    ExpensesKeyWords.importTransactions: 'Importar transacciones',
+    ExpensesKeyWords.intervalHint: 'Periodo seleccionado',
+    ExpensesKeyWords.processingMessage:
+        'Procesando...\nEsto puede tardar un poco, por favor no cierre la aplicación.',
+    ExpensesKeyWords.uploadLimitReached:
+        'Límite mensual alcanzado (5 archivos/mes).',
+    ExpensesKeyWords.fileSizeLimitExceeded:
+        'El archivo excede el límite de 500KB. Por favor suba un archivo más pequeño.'
   },
   'de': {
     ExpensesKeyWords.addTransaction: 'Transaktion hinzufügen',
@@ -155,6 +187,7 @@ const translations = <String, Map<String, String>>{
     ExpensesKeyWords.incomeExpenseScreenTitle: 'Einnahmen und Ausgaben',
     ExpensesKeyWords.totalExpense: 'Gesamtausgaben',
     ExpensesKeyWords.totalIncome: 'Gesamteinkommen',
+    ExpensesKeyWords.leftover: 'Übriges Geld',
     ExpensesKeyWords.currency: '€',
     ExpensesKeyWords.date: 'Datum',
     ExpensesKeyWords.needsCategory: 'BEDÜRFNISSE',
@@ -167,7 +200,14 @@ const translations = <String, Map<String, String>>{
     ExpensesKeyWords.aboutExpensesContent:
         "Eine Ausgabe ist etwas, für das Sie bezahlen, und es gibt 3 Kategorien: BEDÜRFNISSE (obligatorisch), WÜNSCHE (optional) und ERSPARNISSE.",
     ExpensesKeyWords.statistics: 'Statistiken können nicht angezeigt werden',
-    ExpensesKeyWords.importTransactions: 'Transaktionen importieren'
+    ExpensesKeyWords.importTransactions: 'Transaktionen importieren',
+    ExpensesKeyWords.intervalHint: 'Ausgewaehlter Zeitraum',
+    ExpensesKeyWords.processingMessage:
+        'Verarbeitung...\nDies kann eine Weile dauern, bitte schließen Sie die Anwendung nicht.',
+    ExpensesKeyWords.uploadLimitReached:
+        'Monatliches Limit erreicht (5 Dateien/Monat).',
+    ExpensesKeyWords.fileSizeLimitExceeded:
+        'Datei überschreitet 500KB-Limit. Bitte laden Sie eine kleinere Datei hoch.'
   },
   'zh': {
     ExpensesKeyWords.addTransaction: '添加交易',
@@ -200,7 +240,10 @@ const translations = <String, Map<String, String>>{
     ExpensesKeyWords.aboutExpensesContent:
         "支出是您花钱购买的东西，分为三类：需求（必须的）、想要（可选的）和储蓄。",
     ExpensesKeyWords.statistics: '统计数据无法显示',
-    ExpensesKeyWords.importTransactions: '导入交易'
+    ExpensesKeyWords.importTransactions: '导入交易',
+    ExpensesKeyWords.processingMessage: '处理中...\n这可能需要一段时间，请勿关闭应用程序。',
+    ExpensesKeyWords.uploadLimitReached: '已达到每月限额（5个文件/月）。',
+    ExpensesKeyWords.fileSizeLimitExceeded: '文件超过500KB限制。请上传较小的文件。'
   },
   'hi': {
     ExpensesKeyWords.addTransaction: 'लेन-देन जोड़ें',
@@ -234,7 +277,13 @@ const translations = <String, Map<String, String>>{
     ExpensesKeyWords.aboutExpensesContent:
         "व्यय वह चीज़ है जिसके लिए आप भुगतान करते हैं, और इसे 3 श्रेणियों में विभाजित किया जाता है: आवश्यकताएं (अनिवार्य), इच्छाएँ (वैकल्पिक) और बचत।",
     ExpensesKeyWords.statistics: 'आँकड़े प्रदर्शित नहीं किए जा सकते',
-    ExpensesKeyWords.importTransactions: 'लेनदेन आयात करें'
+    ExpensesKeyWords.importTransactions: 'लेनदेन आयात करें',
+    ExpensesKeyWords.processingMessage:
+        'प्रोसेसिंग हो रही है...\nइसमें थोड़ा समय लग सकता है, कृपया एप्लिकेशन बंद न करें।',
+    ExpensesKeyWords.uploadLimitReached:
+        'मासिक सीमा पूरी हो गई (5 फ़ाइलें/माह)।',
+    ExpensesKeyWords.fileSizeLimitExceeded:
+        'फ़ाइल 500KB सीमा से अधिक है। कृपया छोटी फ़ाइल अपलोड करें।'
   },
   'bn': {
     ExpensesKeyWords.addTransaction: 'লেনদেন যোগ করুন',
@@ -267,6 +316,11 @@ const translations = <String, Map<String, String>>{
     ExpensesKeyWords.aboutExpensesContent:
         "ব্যয় হল এমন কিছু যার জন্য আপনি অর্থ প্রদান করেন এবং এটি 3টি বিভাগে বিভক্ত: প্রয়োজনীয়তা (আবশ্যিক), ইচ্ছা (ঐচ্ছিক) এবং সঞ্চয়।",
     ExpensesKeyWords.statistics: 'পরিসংখ্যান দেখানো যাবে না',
-    ExpensesKeyWords.importTransactions: 'লেনদেন আমদানি করুন'
+    ExpensesKeyWords.importTransactions: 'লেনদেন আমদানি করুন',
+    ExpensesKeyWords.processingMessage:
+        'প্রসেসিং হচ্ছে...\nএটিতে কিছুটা সময় লাগতে পারে, অনুগ্রহ করে অ্যাপ্লিকেশনটি বন্ধ করবেন না।',
+    ExpensesKeyWords.uploadLimitReached: 'মাসিক সীমা পৌঁছে গেছে (5 ফাইল/মাস)।',
+    ExpensesKeyWords.fileSizeLimitExceeded:
+        'ফাইল 500KB সীমা অতিক্রম করেছে। অনুগ্রহ করে একটি ছোট ফাইল আপলোড করুন।'
   },
 };

@@ -5,6 +5,7 @@ import 'package:fire_wealth_flow/screen/main_screen/screen_state/auth_state.dart
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:uuid/uuid.dart';
 
@@ -35,6 +36,7 @@ class _NetWorth extends State<NetWorth> {
     TextStyle? headlineSmall = Theme.of(context).textTheme.headlineSmall;
     TextStyle? bodySmall = Theme.of(context).textTheme.bodyMedium;
     TextStyle? titleSmall = Theme.of(context).textTheme.titleSmall;
+    final NumberFormat numberFormatter = NumberFormat.decimalPattern();
 
     var localizations = NetWorthLocalizations.of(context)!;
     var debtLocalizations = DebtManagementLocalizations.of(context)!;
@@ -82,9 +84,9 @@ class _NetWorth extends State<NetWorth> {
                       gapSize: 80,
                       topMargin: 0,
                       firstText: localizations.translate(NetWorthKeyWords.totalAssetValue),
-                      firstValue: "${getCompactFormatter().format(netWorthData.totalGrossValue)} $currency",
+                      firstValue: "${numberFormatter.format(netWorthData.totalGrossValue)} $currency",
                       secondText: localizations.translate(NetWorthKeyWords.totalNetWorth),
-                      secondValue: "${getCompactFormatter().format(netWorthData.totalNetValue)} $currency"),
+                      secondValue: "${numberFormatter.format(netWorthData.totalNetValue)} $currency"),
                 ),
               ])),
               IncomeExpenseChart(
@@ -143,6 +145,7 @@ class _NetWorth extends State<NetWorth> {
   List<InvestmentModel> buildInvestmentModel(
       NetWorthData netWorthData, String currency, NetWorthLocalizations localizations, FireAuthState fireAuthState) {
     List<InvestmentModel> investmentModel = [];
+    final NumberFormat numberFormatter = NumberFormat.decimalPattern();
 
     TextStyle? headlineSmall = Theme.of(context).textTheme.headlineSmall;
     TextStyle? labelMedium = Theme.of(context).textTheme.labelMedium;
@@ -155,9 +158,9 @@ class _NetWorth extends State<NetWorth> {
           titleStyle: headlineSmall,
           detailsStyle: labelMedium,
           itemTitle: asset.title,
-          itemDetailsLine1: "${localizations.translate(NetWorthKeyWords.assetValue)} ${getCompactFormatter().format(asset.value)} $currency",
+          itemDetailsLine1: "${localizations.translate(NetWorthKeyWords.assetValue)} ${numberFormatter.format(asset.value)} $currency",
           itemDetailsLine2:
-              "${localizations.translate(NetWorthKeyWords.assetMonthlyIncome)} ${getCompactFormatter().format(asset.monthlyIncome)} $currency"));
+              "${localizations.translate(NetWorthKeyWords.assetMonthlyIncome)} ${numberFormatter.format(asset.monthlyIncome)} $currency"));
     }
 
     return investmentModel;

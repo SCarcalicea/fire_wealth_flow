@@ -8,6 +8,7 @@ class ExpensesKeyWords {
   static const String incomeExpenseScreenTitle = 'incomeExpenseScreenTitle';
   static const String totalIncome = 'totalIncome';
   static const String totalExpense = 'totalExpense';
+  static const String leftover = 'leftover';
 
   static const String title = 'title';
   static const String amount = 'amount';
@@ -40,7 +41,11 @@ class ExpensesKeyWords {
   static const String pieChartSecondLine = 'pieChartSecondLine';
 
   static const String statistics = 'statistics';
-  static const String importTransactions = 'importTransactions'; // Added
+  static const String importTransactions = 'importTransactions';
+  static const String processingMessage = 'processingMessage';
+  static const String uploadLimitReached = 'uploadLimitReached';
+  static const String fileSizeLimitExceeded = 'fileSizeLimitExceeded';
+  static const String intervalHint = 'intervalHint';
 
   static const String aboutExpensesTitle = DialogConstants.aboutExpenses;
   static const String aboutExpensesContent = 'aboutExpensesContent';

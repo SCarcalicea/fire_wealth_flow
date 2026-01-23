@@ -54,6 +54,16 @@ class _Expenses extends State<Expenses> {
 
         summariseTransactions.summarize(transactions);
         final localizations = IncomeExpensesLocalizations.of(context)!;
+        final NumberFormat numberFormatter = NumberFormat.decimalPattern();
+        final double incomeTotal = transactions
+            .where((element) => element.type == TransactionType.income)
+            .map((element) => element.amount)
+            .fold(0.0, (previousValue, element) => previousValue + element);
+        final double expenseTotal = transactions
+            .where((element) => element.type == TransactionType.expense)
+            .map((element) => element.amount)
+            .fold(0.0, (previousValue, element) => previousValue + element);
+        final double leftoverTotal = incomeTotal - expenseTotal;
 
         return ScrollableScaffold(
           title: FittedBox(
@@ -136,13 +146,38 @@ class _Expenses extends State<Expenses> {
                     firstText:
                         localizations.translate(ExpensesKeyWords.totalIncome),
                     firstValue:
-                        '${getCompactFormatter().format(transactions.where((element) => element.type == TransactionType.income).map((element) => element.amount).fold(0.0, (previousValue, element) => previousValue + element))}'
+                        '${numberFormatter.format(incomeTotal)}'
                         ' ${localizations.translate(ExpensesKeyWords.currency)}',
                     secondText:
                         localizations.translate(ExpensesKeyWords.totalExpense),
                     secondValue:
-                        '${getCompactFormatter().format(transactions.where((element) => element.type == TransactionType.expense).map((element) => element.amount).fold(0.0, (previousValue, element) => previousValue + element))}'
+                        '${numberFormatter.format(expenseTotal)}'
                         ' ${localizations.translate(ExpensesKeyWords.currency)}'),
+              ),
+              Card(
+                elevation: 10,
+                margin:
+                    const EdgeInsets.only(left: 20, right: 20, bottom: 10),
+                child: Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  child: Center(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                            localizations.translate(ExpensesKeyWords.leftover),
+                            style: bodySmall),
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                              '${numberFormatter.format(leftoverTotal)} ${localizations.translate(ExpensesKeyWords.currency)}',
+                              style: headlineSmall),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
               ),
               IncomeExpenseChart(
                 pieChartSectionData: [
@@ -232,6 +267,13 @@ class _Expenses extends State<Expenses> {
                   ],
                 ),
               ),
+              Padding(
+                padding: const EdgeInsets.only(left: 20, right: 20, top: 10),
+                child: Text(
+                    localizations.translate(ExpensesKeyWords.intervalHint),
+                    style: bodySmall?.copyWith(fontWeight: FontWeight.bold),
+                    textAlign: TextAlign.center),
+              ),
               Card(
                 child: TextButton(
                     onPressed: () {
@@ -248,18 +290,53 @@ class _Expenses extends State<Expenses> {
                     child: Text(
                         "${dateOnly.format(incomeExpensesState.startOfMonth.toLocal())} - ${dateOnly.format(incomeExpensesState.endOfMonth.toLocal())}")),
               ),
-              IncomeExpenseListView(
-                  modelType: ExpenseModel.type,
-                  expenseModels: buildExpenseModel(context, incomeExpensesState,
-                      transactions, localizations),
-                  itemColor: Theme.of(context).cardColor,
-                  elevation: 10,
-                  margin: 10)
+              buildExpenseListView(
+                  context,
+                  buildExpenseModel(context, incomeExpensesState, transactions,
+                      localizations))
             ]))
           ],
         );
       });
     });
+  }
+
+  Widget buildExpenseListView(
+      BuildContext context, List<ExpenseModel> expenseModels) {
+    return ListView.builder(
+        padding: const EdgeInsets.only(top: 0, left: 10, right: 10),
+        physics: const NeverScrollableScrollPhysics(),
+        itemCount: expenseModels.length,
+        shrinkWrap: true,
+        itemBuilder: (context, index) {
+          ExpenseModel model = expenseModels[index];
+          return Card(
+              surfaceTintColor: Theme.of(context).cardColor,
+              elevation: 10,
+              child: ListTile(
+                leading: Icon(
+                  model.isExpense ? Icons.paid_outlined : Icons.money_off,
+                  color: model.isExpense ? Colors.green : Colors.red,
+                ),
+                onTap: model.action,
+                title: Text(model.itemDetails, style: model.titleStyle),
+                subtitle: Text(model.itemDate, style: model.detailsStyle),
+                trailing: ConstrainedBox(
+                  constraints: BoxConstraints(
+                      maxWidth: MediaQuery.of(context).size.width * 0.35),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerRight,
+                    child: Text(model.itemValue,
+                        style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: model.isExpense
+                                ? Colors.green
+                                : Colors.red)),
+                  ),
+                ),
+              ));
+        });
   }
 
   void handleAboutChoice(BuildContext context, String choice) {
@@ -324,6 +401,7 @@ class _Expenses extends State<Expenses> {
       List<FinancialTransaction> transactions,
       IncomeExpensesLocalizations localizations) {
     List<ExpenseModel> expenseModel = [];
+    final NumberFormat numberFormatter = NumberFormat.decimalPattern();
 
     for (FinancialTransaction transaction in transactions) {
       expenseModel.add(ExpenseModel(
@@ -349,9 +427,9 @@ class _Expenses extends State<Expenses> {
           detailsStyle: Theme.of(context).textTheme.bodySmall,
           isExpense: transaction.type == TransactionType.income,
           itemDetails: transaction.title,
-          itemDate: transaction.date.toString(),
+          itemDate: DateFormat.yMMMEd().format(transaction.date.toLocal()),
           itemValue:
-              '${getCompactFormatter().format(transaction.amount)} ${localizations.translate(ExpensesKeyWords.currency)}'));
+              '${numberFormatter.format(transaction.amount)} ${localizations.translate(ExpensesKeyWords.currency)}'));
     }
 
     return expenseModel;

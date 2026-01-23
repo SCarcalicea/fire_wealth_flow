@@ -16,6 +16,7 @@ import 'package:fire_wealth_flow/screen/main_screen/i18n/localizations.dart';
 import 'package:fire_wealth_flow/screen/main_screen/screen_data_model/user_settings.dart';
 import 'package:fire_wealth_flow/screen/main_screen/screen_state/auth_state.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../../commons/functions/net_worth_data.dart';
@@ -45,6 +46,7 @@ class _Dashboard extends State<Dashboard> {
     TextStyle? headlineSmall = Theme.of(context).textTheme.titleMedium;
     TextStyle? labelMedium = Theme.of(context).textTheme.labelMedium;
     TextStyle? progressIndicatorStyle = Theme.of(context).textTheme.titleSmall;
+    final NumberFormat numberFormatter = NumberFormat.decimalPattern();
 
     return Consumer<FireAuthState>(builder: (context, fireAuthState, _) {
       return Consumer<AssetState>(builder: (context, assetState, _) {
@@ -97,10 +99,10 @@ class _Dashboard extends State<Dashboard> {
                       children: [
                         Text('${mainScreenLocalization.translate(MainScreenKeyWords.welcome)} ${fireAuthState.userName ?? ' '}', style: welcomeStyle),
                         OverallSummary(
-                          currentBalance: getCompactFormatter().format(monthlyIncome),
-                          fireAmount: getCompactFormatter().format(fireProgressCalculator.estimatedInvestmentsForFIRE),
-                          netWorth: getCompactFormatter().format(totalPassiveIncome),
-                          currency: '${localizations.translate(DebtKeyWords.currency)} ',
+                          currentBalance: '${numberFormatter.format(monthlyIncome)} $currency',
+                          fireAmount: '${numberFormatter.format(fireProgressCalculator.estimatedInvestmentsForFIRE)} $currency',
+                          netWorth: '${numberFormatter.format(totalPassiveIncome)} $currency',
+                          currency: '',
                           currentBalanceLabel: mainScreenLocalization.translate(MainScreenKeyWords.monthlyIncome),
                           fireAmountLabel: mainScreenLocalization.translate(MainScreenKeyWords.fireNumber),
                           netWorthLabel: mainScreenLocalization.translate(MainScreenKeyWords.passiveIncome),
@@ -126,22 +128,22 @@ class _Dashboard extends State<Dashboard> {
                                 valueStyle: headlineSmall,
                                 icon: const Icon(Icons.trending_up),
                                 labelText: investmentLocalizations.translate(InvestmentsKeyWords.investmentManagementScreenTitle),
-                                currency: "$currency ",
-                                value: getCompactFormatter().format(investmentState.investments
+                                currency: '',
+                                value: '${numberFormatter.format(investmentState.investments
                                     .where((element) => element.createdBy == fireAuthState.userId)
                                     .map((e) => e.amount)
-                                    .fold(0.0, (previousValue, element) => element + previousValue)),
+                                    .fold(0.0, (previousValue, element) => element + previousValue))} $currency',
                                 elevation: 10),
                             CategorySummary(
                                 labelStyle: labelMedium,
                                 valueStyle: headlineSmall,
                                 icon: const Icon(Icons.attach_money),
                                 labelText: incomeExpensesLocalizations.translate(ExpensesKeyWords.expense),
-                                currency: "$currency ",
-                                value: getCompactFormatter().format(transactions
+                                currency: '',
+                                value: '${numberFormatter.format(transactions
                                     .where((element) => element.type == TransactionType.expense)
                                     .map((element) => element.amount)
-                                    .fold(0.0, (previousValue, element) => previousValue + element)),
+                                    .fold(0.0, (previousValue, element) => previousValue + element))} $currency',
                                 elevation: 10)
                           ],
                         ),
@@ -152,17 +154,17 @@ class _Dashboard extends State<Dashboard> {
                                 valueStyle: headlineSmall,
                                 icon: const Icon(Icons.money),
                                 labelText: netWorthLocalizations.translate(NetWorthKeyWords.netWorthScreenTitle),
-                                currency: "$currency ",
-                                value: getCompactFormatter().format(netWorthData.totalGrossValue),
+                                currency: '',
+                                value: '${numberFormatter.format(netWorthData.totalGrossValue)} $currency',
                                 elevation: 10),
                             CategorySummary(
                                 labelStyle: labelMedium,
                                 valueStyle: headlineSmall,
                                 icon: const Icon(Icons.money_off),
                                 labelText: localizations.translate(DebtKeyWords.debtManagementScreenTitle),
-                                currency: "$currency ",
-                                value: getCompactFormatter().format(
-                                    userSettings.debts.map((element) => element.debt).fold(0.0, (previousValue, element) => previousValue + element)),
+                                currency: '',
+                                value: '${numberFormatter.format(
+                                    userSettings.debts.map((element) => element.debt).fold(0.0, (previousValue, element) => previousValue + element))} $currency',
                                 elevation: 10)
                           ],
                         )

@@ -6,6 +6,7 @@ import 'package:fire_wealth_flow/screen/main_screen/screen_state/auth_state.dart
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../../../commons/constants/dialog_constants.dart';
@@ -33,6 +34,7 @@ class _Debts extends State<Debts> {
     TextStyle? headlineSmall = Theme.of(context).textTheme.headlineSmall;
     TextStyle? bodySmall = Theme.of(context).textTheme.bodyMedium;
     TextStyle? titleSmall = Theme.of(context).textTheme.titleSmall;
+    final NumberFormat numberFormatter = NumberFormat.decimalPattern();
 
     return Consumer<FireAuthState>(builder: (context, fireAuthState, _) {
       return Consumer<IncomeExpensesState>(
@@ -90,11 +92,11 @@ class _Debts extends State<Debts> {
                   firstText:
                       localizations.translate(DebtKeyWords.totalDebtTitle),
                   firstValue:
-                      '${getCompactFormatter().format(userInitialSettings.debts.map((element) => element.debt).fold(0.0, (previousValue, element) => previousValue + element))} $currency',
+                      '${numberFormatter.format(userInitialSettings.debts.map((element) => element.debt).fold(0.0, (previousValue, element) => previousValue + element))} $currency',
                   secondText: localizations
                       .translate(DebtKeyWords.totalMonthlyPaymentTitle),
                   secondValue:
-                      '${getCompactFormatter().format(userInitialSettings.debts.map((element) => element.payment).fold(0.0, (previousValue, element) => previousValue + element))} $currency',
+                      '${numberFormatter.format(userInitialSettings.debts.map((element) => element.payment).fold(0.0, (previousValue, element) => previousValue + element))} $currency',
                 ),
               )
             ])),
@@ -171,6 +173,7 @@ class _Debts extends State<Debts> {
       String currency,
       FireAuthState fireAuthState) {
     List<InvestmentModel> investmentModel = [];
+    final NumberFormat numberFormatter = NumberFormat.decimalPattern();
 
     TextStyle? headlineSmall = Theme.of(context).textTheme.headlineSmall;
     TextStyle? labelMedium = Theme.of(context).textTheme.labelMedium;
@@ -192,9 +195,9 @@ class _Debts extends State<Debts> {
             manageDebt(context, debt, fireAuthState, true);
           },
           itemDetailsLine1:
-              "${localizations.translate(DebtKeyWords.effectiveness)}: ${getCompactFormatter().format(debtEffectiveness)} $currency",
+              "${localizations.translate(DebtKeyWords.effectiveness)}: ${numberFormatter.format(debtEffectiveness)} $currency",
           itemDetailsLine2:
-              "${localizations.translate(DebtKeyWords.totalValueHint)}: ${getCompactFormatter().format(debt.debtReselValue)} $currency"));
+              "${localizations.translate(DebtKeyWords.totalValueHint)}: ${numberFormatter.format(debt.debtReselValue)} $currency"));
     }
 
     return investmentModel;

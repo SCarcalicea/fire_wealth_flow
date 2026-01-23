@@ -2,6 +2,8 @@ import 'package:file_picker/file_picker.dart';
 import 'package:fire_wealth_flow/commons/dialogs/edit_transaction_dialog.dart';
 import 'package:fire_wealth_flow/screen/expenses/screen_data_model/transaction.dart';
 import 'package:fire_wealth_flow/screen/expenses/screen_state/expense_state.dart';
+import 'package:fire_wealth_flow/screen/expenses/i18n/expenses_key_words.dart';
+import 'package:fire_wealth_flow/screen/expenses/i18n/localizations.dart';
 import 'package:fire_wealth_flow/screen/main_screen/screen_state/auth_state.dart';
 import 'package:fire_wealth_flow/services/ai_import_service.dart';
 import 'package:fire_wealth_flow/navigation/page_content_builder_impl.dart';
@@ -39,10 +41,12 @@ class _ImportScreenState extends State<ImportScreen> {
                     color: Theme.of(context).primaryColor),
                 const SizedBox(height: 16),
                 Text(
-                  'Processing...',
+                  IncomeExpensesLocalizations.of(context)!
+                      .translate(ExpensesKeyWords.processingMessage),
+                  textAlign: TextAlign.center,
                   style: GoogleFonts.permanentMarker(
                     color: Colors.white,
-                    fontSize: 20,
+                    fontSize: 16,
                   ),
                 ),
               ],
@@ -58,12 +62,40 @@ class _ImportScreenState extends State<ImportScreen> {
   }
 
   Future<void> _pickAndParseFile() async {
-    _showLoadingDialog();
     setState(() {
       _error = null;
     });
 
+    bool isLoadingDialogShown = false;
+
     try {
+      // Limit Check - Check BEFORE picking file
+      final authState = context.read<FireAuthState>();
+      final userSettings = authState.userSettings;
+
+      if (userSettings != null) {
+        final now = DateTime.now();
+        final lastUpload = userSettings.lastUploadDate;
+
+        // Check for month reset
+        if (lastUpload == null ||
+            lastUpload.month != now.month ||
+            lastUpload.year != now.year) {
+          if (userSettings.uploadCount > 0) {
+            userSettings.uploadCount = 0;
+          }
+        }
+
+        if (userSettings.uploadCount >= 5) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+                content: Text(IncomeExpensesLocalizations.of(context)!
+                    .translate(ExpensesKeyWords.uploadLimitReached))),
+          );
+          return;
+        }
+      }
+
       final result = await FilePicker.platform.pickFiles(
         type: FileType.custom,
         allowedExtensions: ['pdf', 'csv'],
@@ -73,22 +105,36 @@ class _ImportScreenState extends State<ImportScreen> {
       if (result != null && result.files.isNotEmpty) {
         final file = result.files.first;
 
-        // Validation: Max 1MB
-        const maxFileSize = 1048576; // 1MB in bytes
+        // Validation: Max 500KB
+        const maxFileSize = 512000; // 500KB in bytes
         if (file.size > maxFileSize) {
-          throw Exception(
-              'File exceeds 1MB limit. Please upload a smaller file.');
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+                content: Text(IncomeExpensesLocalizations.of(context)!
+                    .translate(ExpensesKeyWords.fileSizeLimitExceeded))),
+          );
+          return;
         }
+
+        _showLoadingDialog();
+        isLoadingDialogShown = true;
 
         final importedTransactions = await _importService.parseWithGemini(file);
         _convertToFinancialTransactions(importedTransactions);
+
+        // Update User Upload Count immediately after successful parse
+        if (userSettings != null) {
+          userSettings.uploadCount += 1;
+          userSettings.lastUploadDate = DateTime.now();
+          await authState.update(userSettings);
+        }
       }
     } catch (e) {
       setState(() {
         _error = e.toString();
       });
     } finally {
-      if (mounted) {
+      if (mounted && isLoadingDialogShown) {
         _hideLoadingDialog();
       }
     }

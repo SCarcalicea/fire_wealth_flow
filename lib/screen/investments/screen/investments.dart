@@ -3,6 +3,7 @@ import 'package:fire_wealth_flow/screen/main_screen/screen_state/auth_state.dart
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:uuid/uuid.dart';
 
@@ -36,6 +37,7 @@ class _Investments extends State<Investments> {
     TextStyle? titleSmall = Theme.of(context).textTheme.titleSmall;
 
     var localizations = InvestmentsManagementLocalizations.of(context)!;
+    final NumberFormat numberFormatter = NumberFormat.decimalPattern();
 
     return Consumer<FireAuthState>(builder: (context, fireAuthState, _) {
       return Consumer<InvestmentState>(builder: (context, investmentState, _) {
@@ -92,12 +94,12 @@ class _Investments extends State<Investments> {
                         firstText: localizations
                             .translate(InvestmentsKeyWords.totalInvested),
                         firstValue:
-                        '${getCompactFormatter().format(investmentState.investments.where((element) => element.createdBy == fireAuthState.userId).map((e) => e.amount).fold(0.0, (previousValue, element) => element + previousValue))}'
+                        '${numberFormatter.format(investmentState.investments.where((element) => element.createdBy == fireAuthState.userId).map((e) => e.amount).fold(0.0, (previousValue, element) => element + previousValue))}'
                             ' ${localizations.translate(InvestmentsKeyWords.currency)}',
                         secondText:
                         localizations.translate(InvestmentsKeyWords.currentValue),
                         secondValue:
-                        '${getCompactFormatter().format(investmentState.investments.where((element) => element.createdBy == fireAuthState.userId).map((e) => e.reselValue).fold(0.0, (previousValue, element) => element + previousValue))}'
+                        '${numberFormatter.format(investmentState.investments.where((element) => element.createdBy == fireAuthState.userId).map((e) => e.reselValue).fold(0.0, (previousValue, element) => element + previousValue))}'
                             ' ${localizations.translate(InvestmentsKeyWords.currency)}'),
                   ),
               IncomeExpenseChart(
@@ -241,6 +243,7 @@ class _Investments extends State<Investments> {
       FireAuthState fireAuthState,
       InvestmentsManagementLocalizations localizations) {
     List<InvestmentModel> investmentModel = [];
+    final NumberFormat numberFormatter = NumberFormat.decimalPattern();
 
     TextStyle? headlineSmall = Theme.of(context).textTheme.headlineSmall;
     TextStyle? labelMedium = Theme.of(context).textTheme.labelMedium;
@@ -254,9 +257,9 @@ class _Investments extends State<Investments> {
           },
           itemTitle: investment.instrumentName,
           itemDetailsLine1:
-              '${localizations.translate(InvestmentsKeyWords.investedInitially)}  ${getCompactFormatter().format(investment.amount)} ${localizations.translate(InvestmentsKeyWords.currency)}',
+              '${localizations.translate(InvestmentsKeyWords.investedInitially)}  ${numberFormatter.format(investment.amount)} ${localizations.translate(InvestmentsKeyWords.currency)}',
           itemDetailsLine2:
-              "${localizations.translate(InvestmentsKeyWords.potentialGain)}  ${getCompactFormatter().format(potentialGain)} ${localizations.translate(InvestmentsKeyWords.currency)}",
+              "${localizations.translate(InvestmentsKeyWords.potentialGain)}  ${numberFormatter.format(potentialGain)} ${localizations.translate(InvestmentsKeyWords.currency)}",
           titleStyle: headlineSmall,
           detailsStyle: labelMedium));
     }
