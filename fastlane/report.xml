@@ -5,27 +5,27 @@
     
     
       
-      <testcase classname="fastlane.lanes" name="0: default_platform" time="0.000161">
+      <testcase classname="fastlane.lanes" name="0: default_platform" time="0.000165">
         
       </testcase>
     
       
-      <testcase classname="fastlane.lanes" name="1: cd ../ios &amp;&amp; fastlane release" time="362.756133">
+      <testcase classname="fastlane.lanes" name="1: cd ../ios &amp;&amp; fastlane release" time="521.881134">
         
       </testcase>
     
       
-      <testcase classname="fastlane.lanes" name="2: cd ../macos &amp;&amp; fastlane release" time="124.652489">
+      <testcase classname="fastlane.lanes" name="2: cd ../macos &amp;&amp; fastlane release" time="477.912015">
         
       </testcase>
     
       
-      <testcase classname="fastlane.lanes" name="3: cd ../android &amp;&amp; fastlane release" time="69.455343">
+      <testcase classname="fastlane.lanes" name="3: cd ../android &amp;&amp; fastlane release" time="146.10739">
         
       </testcase>
     
       
-      <testcase classname="fastlane.lanes" name="4: flutter_bump_version" time="0.002211">
+      <testcase classname="fastlane.lanes" name="4: flutter_bump_version" time="0.001204">
         
       </testcase>
     
