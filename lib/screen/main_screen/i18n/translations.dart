@@ -11,7 +11,6 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.signUp: 'Welcome to FIRE, please sign up!',
     MainScreenKeyWords.agreement:
         'By signing in, you agree to our terms and conditions.',
-    MainScreenKeyWords.initialSettings: 'Initial Settings',
     MainScreenKeyWords.activeIncome: 'Monthly active income: ',
     MainScreenKeyWords.activeIncomeHint: 'Your time and presence is mandatory!',
     MainScreenKeyWords.passiveIncome: 'MONTHLY PASSIVE INCOME ',
@@ -38,7 +37,7 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.debtResellValueTooltip:
         'Income from other sources other than debts...',
     MainScreenKeyWords.progressIndicatorText: 'Financial Independence Progress',
-    MainScreenKeyWords.monthlyIncome: 'MONTHLY INCOME',
+    MainScreenKeyWords.monthlyIncome: 'MONTHLY ACTIVE INCOME',
     MainScreenKeyWords.fireNumber: 'F.I.R.E. AMOUNT',
     MainScreenKeyWords.nerWorth: 'NET WORTH',
     MainScreenKeyWords.welcome: 'Welcome',
@@ -60,7 +59,6 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.signUp: 'Bun venit la FIRE, creati cont nou!',
     MainScreenKeyWords.agreement:
         'Prin autentificarea dumneavoastră, sunteți de acord cu termenii și condițiile noastre.',
-    MainScreenKeyWords.initialSettings: 'Configurare initiala',
     MainScreenKeyWords.activeIncome: 'Venit activ lunar: ',
     MainScreenKeyWords.activeIncomeHint:
         'Iti vinzi timpul si/sau cunostintele tale!',
@@ -86,7 +84,7 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.addDebtDialogTitle: 'Adauga detalii credit',
     MainScreenKeyWords.debtResellValue: 'Valoare revanzare',
     MainScreenKeyWords.progressIndicatorText: 'Progres Independenta Financiara',
-    MainScreenKeyWords.monthlyIncome: 'VENIT LUNAR',
+    MainScreenKeyWords.monthlyIncome: 'VENIT ACTIV LUNAR',
     MainScreenKeyWords.fireNumber: 'SUMA F.I.R.E.',
     MainScreenKeyWords.nerWorth: 'VALOARE NETA',
     MainScreenKeyWords.welcome: 'Bun Venit',
@@ -108,7 +106,6 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.signUp: 'Bienvenue sur FIRE, veuillez vous inscrire !',
     MainScreenKeyWords.agreement:
         'En vous connectant, vous acceptez nos termes et conditions.',
-    MainScreenKeyWords.initialSettings: 'Paramètres initiaux',
     MainScreenKeyWords.activeIncome: 'Revenu actif mensuel : ',
     MainScreenKeyWords.activeIncomeHint:
         'Votre temps et présence sont obligatoires !',
@@ -137,7 +134,7 @@ const translations = <String, Map<String, String>>{
         'Revenu d’autres sources que les dettes...',
     MainScreenKeyWords.progressIndicatorText:
         'Progression vers l’Indépendance Financière',
-    MainScreenKeyWords.monthlyIncome: 'REVENU MENSUEL',
+    MainScreenKeyWords.monthlyIncome: 'REVENU ACTIF MENSUEL',
     MainScreenKeyWords.fireNumber: 'MONTANT F.I.R.E.',
     MainScreenKeyWords.nerWorth: 'VALEUR NETTE',
     MainScreenKeyWords.welcome: 'Bienvenue',
@@ -160,7 +157,6 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.signUp: 'Bienvenido a FIRE, por favor regístrese!',
     MainScreenKeyWords.agreement:
         'Al iniciar sesión, aceptas nuestros términos y condiciones.',
-    MainScreenKeyWords.initialSettings: 'Configuraciones Iniciales',
     MainScreenKeyWords.activeIncome: 'Ingreso activo mensual: ',
     MainScreenKeyWords.activeIncomeHint:
         '¡Tu tiempo y presencia son obligatorios!',
@@ -189,7 +185,7 @@ const translations = <String, Map<String, String>>{
         'Ingresos de otras fuentes además de deudas...',
     MainScreenKeyWords.progressIndicatorText:
         'Progreso hacia la Independencia Financiera',
-    MainScreenKeyWords.monthlyIncome: 'INGRESO MENSUAL',
+    MainScreenKeyWords.monthlyIncome: 'INGRESO ACTIVO MENSUAL',
     MainScreenKeyWords.fireNumber: 'CANTIDAD F.I.R.E.',
     MainScreenKeyWords.nerWorth: 'PATRIMONIO NETO',
     MainScreenKeyWords.welcome: 'Bienvenido',
@@ -213,7 +209,6 @@ const translations = <String, Map<String, String>>{
         'Willkommen bei FIRE, bitte registrieren Sie sich!',
     MainScreenKeyWords.agreement:
         'Mit Ihrer Anmeldung stimmen Sie unseren Allgemeinen Geschäftsbedingungen zu.',
-    MainScreenKeyWords.initialSettings: 'Ersteinstellungen',
     MainScreenKeyWords.activeIncome: 'Monatliches aktives Einkommen: ',
     MainScreenKeyWords.activeIncomeHint:
         'Ihre Zeit und Anwesenheit sind verpflichtend!',
@@ -243,7 +238,7 @@ const translations = <String, Map<String, String>>{
         'Einkommen aus anderen Quellen als Schulden...',
     MainScreenKeyWords.progressIndicatorText:
         'Fortschritt zur finanziellen Unabhängigkeit',
-    MainScreenKeyWords.monthlyIncome: 'MONATLICHES EINKOMMEN',
+    MainScreenKeyWords.monthlyIncome: 'MONATLICHES AKTIVES EINKOMMEN',
     MainScreenKeyWords.fireNumber: 'F.I.R.E. BETRAG',
     MainScreenKeyWords.nerWorth: 'NETTOVERMÖGEN',
     MainScreenKeyWords.welcome: 'Willkommen',
@@ -265,7 +260,6 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.signIn: '欢迎来到FIRE，请登录！',
     MainScreenKeyWords.signUp: '欢迎来到FIRE，请注册！',
     MainScreenKeyWords.agreement: '登录即表示您同意我们的条款和条件。',
-    MainScreenKeyWords.initialSettings: '初始设置',
     MainScreenKeyWords.activeIncome: '每月主动收入：',
     MainScreenKeyWords.activeIncomeHint: '您的时间和出席是必须的！',
     MainScreenKeyWords.passiveIncome: '每月被动收入 ',
@@ -289,7 +283,7 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.debtResellValue: '转售价值',
     MainScreenKeyWords.debtResellValueTooltip: '除债务外的其他来源收入…',
     MainScreenKeyWords.progressIndicatorText: '财务独立进度',
-    MainScreenKeyWords.monthlyIncome: '每月收入',
+    MainScreenKeyWords.monthlyIncome: '每月主动收入',
     MainScreenKeyWords.fireNumber: 'F.I.R.E. 数额',
     MainScreenKeyWords.nerWorth: '净值',
     MainScreenKeyWords.welcome: '欢迎',
@@ -310,7 +304,6 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.signUp: 'FIRE में आपका स्वागत है, कृपया साइन अप करें!',
     MainScreenKeyWords.agreement:
         'साइन इन करके, आप हमारे नियम और शर्तों से सहमत होते हैं।',
-    MainScreenKeyWords.initialSettings: 'प्रारंभिक सेटिंग्स',
     MainScreenKeyWords.activeIncome: 'मासिक सक्रिय आय: ',
     MainScreenKeyWords.activeIncomeHint: 'आपका समय और उपस्थिति अनिवार्य है!',
     MainScreenKeyWords.passiveIncome: 'मासिक निष्क्रिय आय ',
@@ -336,7 +329,7 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.debtResellValueTooltip:
         'कर्ज के अलावा अन्य स्रोतों से आय...',
     MainScreenKeyWords.progressIndicatorText: 'वित्तीय स्वतंत्रता की प्रगति',
-    MainScreenKeyWords.monthlyIncome: 'मासिक आय',
+    MainScreenKeyWords.monthlyIncome: 'मासिक सक्रिय आय',
     MainScreenKeyWords.fireNumber: 'F.I.R.E. राशि',
     MainScreenKeyWords.nerWorth: 'नेट वर्थ',
     MainScreenKeyWords.welcome: 'स्वागत है',
@@ -359,7 +352,6 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.signUp: 'FIRE এ স্বাগতম, দয়া করে সাইন আপ করুন!',
     MainScreenKeyWords.agreement:
         'সাইন ইন করে, আপনি আমাদের শর্তাবলী মেনে নিচ্ছেন।',
-    MainScreenKeyWords.initialSettings: 'প্রাথমিক সেটিংস',
     MainScreenKeyWords.activeIncome: 'মাসিক সক্রিয় আয়: ',
     MainScreenKeyWords.activeIncomeHint: 'আপনার সময় এবং উপস্থিতি আবশ্যক!',
     MainScreenKeyWords.passiveIncome: 'মাসিক নিষ্ক্রিয় আয় ',
@@ -385,7 +377,7 @@ const translations = <String, Map<String, String>>{
     MainScreenKeyWords.debtResellValueTooltip:
         'ঋণ ছাড়া অন্যান্য সোর্স থেকে আয়...',
     MainScreenKeyWords.progressIndicatorText: 'আর্থিক স্বাধীনতার অগ্রগতি',
-    MainScreenKeyWords.monthlyIncome: 'মাসিক আয়',
+    MainScreenKeyWords.monthlyIncome: 'মাসিক সক্রিয় আয়',
     MainScreenKeyWords.fireNumber: 'F.I.R.E. পরিমাণ',
     MainScreenKeyWords.nerWorth: 'নেট ওয়ার্থ',
     MainScreenKeyWords.welcome: 'স্বাগতম',

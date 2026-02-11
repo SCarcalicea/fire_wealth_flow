@@ -41,7 +41,13 @@ class _Debts extends State<Debts> {
           builder: (context, incomeExpensesState, _) {
         var localizations = DebtManagementLocalizations.of(context)!;
 
-        UserSettings userInitialSettings = fireAuthState.userSettings!;
+        UserSettings userInitialSettings = fireAuthState.userSettings ??
+            UserSettings(
+                userId: fireAuthState.userId ?? '',
+                activeIncome: '0',
+                passiveIncome: '0',
+                monthlyExpenses: '0',
+                debts: []);
         DebtsData debtsData =
             DebtsData(incomeExpensesState, userInitialSettings, localizations);
 
@@ -222,7 +228,13 @@ Future<void> manageDebt(BuildContext context, Debt debt,
     FireAuthState fireAuthState, bool isEditMode) {
   final localizations = MainScreenLocalizations.of(context)!;
   final GlobalKey<FormBuilderState> formKey = GlobalKey<FormBuilderState>();
-  UserSettings userSettings = fireAuthState.userSettings!;
+  UserSettings userSettings = fireAuthState.userSettings ??
+      UserSettings(
+          userId: fireAuthState.userId ?? '',
+          activeIncome: '0',
+          passiveIncome: '0',
+          monthlyExpenses: '0',
+          debts: []);
 
   return showDialog<void>(
     context: context,
@@ -251,7 +263,11 @@ Future<void> manageDebt(BuildContext context, Debt debt,
                 TextButton(
                   onPressed: () {
                     userSettings.debts.remove(debt);
-                    fireAuthState.update(userSettings);
+                    if (fireAuthState.userSettings == null) {
+                      fireAuthState.create(userSettings);
+                    } else {
+                      fireAuthState.update(userSettings);
+                    }
                     Navigator.pop(context);
                   },
                   child:
@@ -273,7 +289,11 @@ Future<void> manageDebt(BuildContext context, Debt debt,
 
                     userSettings.debts.remove(debt);
                     userSettings.debts.add(editedDebt);
-                    fireAuthState.update(userSettings);
+                    if (fireAuthState.userSettings == null) {
+                      fireAuthState.create(userSettings);
+                    } else {
+                      fireAuthState.update(userSettings);
+                    }
                     Navigator.pop(context);
                   }
                 },

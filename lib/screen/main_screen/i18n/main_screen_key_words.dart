@@ -19,7 +19,6 @@ class MainScreenKeyWords {
 
   static const String agreement = 'agreement';
 
-  static const String initialSettings = 'initialSettings';
 
   static const String activeIncome = 'activeIncome';
   static const String activeIncomeHint = 'activeIncomeHint';

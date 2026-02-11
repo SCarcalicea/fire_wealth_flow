@@ -46,6 +46,7 @@ class ExpensesKeyWords {
   static const String uploadLimitReached = 'uploadLimitReached';
   static const String fileSizeLimitExceeded = 'fileSizeLimitExceeded';
   static const String intervalHint = 'intervalHint';
+  static const String potentialSubscription = 'potentialSubscription';
 
   static const String aboutExpensesTitle = DialogConstants.aboutExpenses;
   static const String aboutExpensesContent = 'aboutExpensesContent';

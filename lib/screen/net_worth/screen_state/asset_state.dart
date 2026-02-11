@@ -8,11 +8,10 @@ import 'package:flutter/material.dart';
 import '../screen_data_model/asset.dart';
 
 class AssetState extends ChangeNotifier {
-  AssetState() {
-    init();
-  }
-
   static const String _collectionName = 'asset';
+
+  late String currentUserId = '';
+  bool initialized = false;
 
   StreamSubscription<QuerySnapshot>? _assetSubscription;
   List<Asset> _asset = [];
@@ -21,19 +20,24 @@ class AssetState extends ChangeNotifier {
   Future<void> init() async {
     _assetSubscription = FirebaseFirestore.instance
         .collection(_collectionName)
+        .where('createdBy', isEqualTo: currentUserId)
         .snapshots()
         .listen((snapshot) {
-      _asset = [];
-      for (final document in snapshot.docs) {
-        if (document.data().isEmpty) {
-          _asset = [];
-          break;
-        } else {
-          _asset.add(Asset.fromMap(document.data()));
-        }
-      }
+      _asset = snapshot.docs
+          .map((doc) => Asset.fromMap(doc.data()))
+          .toList();
       notifyListeners();
     });
+  }
+
+  AssetState withUser(String userId) {
+    if (initialized) {
+      return this;
+    }
+    currentUserId = userId;
+    init();
+    initialized = true;
+    return this;
   }
 
   Future<void> create(Asset asset) async {

@@ -41,9 +41,9 @@ class _Investments extends State<Investments> {
 
     return Consumer<FireAuthState>(builder: (context, fireAuthState, _) {
       return Consumer<InvestmentState>(builder: (context, investmentState, _) {
-        investments = investmentState.investments
-            .where((element) => element.createdBy == fireAuthState.userId)
-            .toList();
+        final InvestmentState scopedInvestmentState =
+            investmentState.withUser(fireAuthState.userId!);
+        investments = scopedInvestmentState.investments.toList();
 
         summariseInvestments.summarize(investments);
 
@@ -94,12 +94,12 @@ class _Investments extends State<Investments> {
                         firstText: localizations
                             .translate(InvestmentsKeyWords.totalInvested),
                         firstValue:
-                        '${numberFormatter.format(investmentState.investments.where((element) => element.createdBy == fireAuthState.userId).map((e) => e.amount).fold(0.0, (previousValue, element) => element + previousValue))}'
+                        '${numberFormatter.format(investments.map((e) => e.amount).fold(0.0, (previousValue, element) => element + previousValue))}'
                             ' ${localizations.translate(InvestmentsKeyWords.currency)}',
                         secondText:
                         localizations.translate(InvestmentsKeyWords.currentValue),
                         secondValue:
-                        '${numberFormatter.format(investmentState.investments.where((element) => element.createdBy == fireAuthState.userId).map((e) => e.reselValue).fold(0.0, (previousValue, element) => element + previousValue))}'
+                        '${numberFormatter.format(investments.map((e) => e.reselValue).fold(0.0, (previousValue, element) => element + previousValue))}'
                             ' ${localizations.translate(InvestmentsKeyWords.currency)}'),
                   ),
               IncomeExpenseChart(
@@ -248,7 +248,7 @@ class _Investments extends State<Investments> {
     TextStyle? headlineSmall = Theme.of(context).textTheme.headlineSmall;
     TextStyle? labelMedium = Theme.of(context).textTheme.labelMedium;
 
-    List<Investment> investments = investmentState.investments;
+    List<Investment> investments = investmentState.investments.toList();
     for (Investment investment in investments) {
       double potentialGain = (investment.amount * 0.07) / 12;
       investmentModel.add(InvestmentModel(

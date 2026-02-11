@@ -23,7 +23,8 @@ class AiImportService {
           '"date" (ISO8601 YYYY-MM-DD), '
           '"description" (string), '
           '"amount" (number, use negative for expenses/withdrawals, positive for deposits/income), '
-          '"category" (guess a short category string based on description, e.g., "Groceries", "Salary", "Transfer"). '
+          '"category" (guess a short category string based on description, e.g., "Groceries", "Salary", "Transfer"), '
+          '"isSubscription" (boolean, true if the transaction looks like a recurring subscription). '
           'Strictly return ONLY the JSON array. Ignore balances, headers, or footer text.'),
       generationConfig: GenerationConfig(
         responseMimeType: 'application/json',
@@ -85,12 +86,14 @@ class ImportedTransaction {
   final String description;
   final double amount;
   final String? category;
+  final bool? isSubscription;
 
   ImportedTransaction({
     required this.date,
     required this.description,
     required this.amount,
     this.category,
+    this.isSubscription,
   });
 
   factory ImportedTransaction.fromJson(Map<String, dynamic> json) {
@@ -99,6 +102,7 @@ class ImportedTransaction {
       description: json['description'] ?? '',
       amount: (json['amount'] as num).toDouble(),
       category: json['category'],
+      isSubscription: json['isSubscription'] == true,
     );
   }
 }

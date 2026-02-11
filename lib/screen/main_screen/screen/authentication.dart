@@ -7,7 +7,6 @@ import 'package:provider/provider.dart';
 
 import '../../../navigation/navigation_controller.dart';
 import '../screen_state/auth_state.dart';
-import 'initial_settings.dart';
 
 class Authentication extends StatefulWidget {
   const Authentication({super.key});
@@ -70,11 +69,7 @@ class _AuthenticationState extends State<Authentication> {
           );
         } else {
           return Consumer<FireAuthState>(builder: (context, fireAuthState, _) {
-            if (fireAuthState.userSettings == null) {
-              return const InitialSettings();
-            } else {
-              return const NavigationController();
-            }
+            return const NavigationController();
           });
         }
       },

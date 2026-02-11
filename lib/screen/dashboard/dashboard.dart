@@ -5,7 +5,6 @@ import 'package:fire_wealth_flow/commons/dialogs/how_much_car/how_much_car_dialo
 import 'package:fire_wealth_flow/commons/dialogs/how_much_house/how_much_house_dialog.dart';
 import 'package:fire_wealth_flow/commons/dialogs/time_till_fire/time_till_fire_dialog.dart';
 import 'package:fire_wealth_flow/commons/functions/fire_progress_indicator_data.dart';
-import 'package:fire_wealth_flow/commons/utils/math_utils.dart';
 import 'package:fire_wealth_flow/screen/dashboard/top_left_menu_i18n/top_left_menu_localizations.dart';
 import 'package:fire_wealth_flow/screen/expenses/i18n/localizations.dart';
 import 'package:fire_wealth_flow/screen/expenses/screen_state/expense_state.dart';
@@ -15,6 +14,7 @@ import 'package:fire_wealth_flow/screen/investments/screen_state/investment_stat
 import 'package:fire_wealth_flow/screen/main_screen/i18n/localizations.dart';
 import 'package:fire_wealth_flow/screen/main_screen/screen_data_model/user_settings.dart';
 import 'package:fire_wealth_flow/screen/main_screen/screen_state/auth_state.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
@@ -59,18 +59,47 @@ class _Dashboard extends State<Dashboard> {
             var incomeExpensesLocalizations = IncomeExpensesLocalizations.of(context)!;
             var topLeftMenuLocalizations = TopLeftMenuLocalizations.of(context)!;
 
-            UserSettings userSettings = fireAuthState.userSettings!;
-            NetWorthData netWorthData = NetWorthData(incomeExpensesState, fireAuthState.userSettings!, assetState, localizations);
+            String userId = fireAuthState.userId!;
+            final InvestmentState scopedInvestmentState =
+                investmentState.withUser(userId);
+            UserSettings userSettings = fireAuthState.userSettings ??
+                UserSettings(
+                    userId: userId,
+                    activeIncome: '0',
+                    passiveIncome: '0',
+                    monthlyExpenses: '0',
+                    debts: []);
+            NetWorthData netWorthData = NetWorthData(incomeExpensesState, userSettings, assetState, localizations);
             FireProgressCalculator fireProgressCalculator = FireProgressCalculator(userSettings, netWorthData);
             double fireProgressValue = fireProgressCalculator.progressPercentage;
             int firePercentage = (fireProgressValue * 100).floor();
 
             String currency = localizations.translate(DebtKeyWords.currency);
-            String userId = fireAuthState.userId!;
             List<FinancialTransaction> transactions = incomeExpensesState.transactions.where((element) => element.userId == userId).toList();
 
-            double monthlyIncome = double.parse(userSettings.activeIncome) + double.parse(userSettings.passiveIncome);
-            double totalPassiveIncome = fireProgressCalculator.totalPassiveIncome;
+            final DateTime now = DateTime.now();
+            final DateTime windowStart = DateTime(now.year, now.month - 5, 1);
+            final Stream<List<FinancialTransaction>> recentTransactionsStream =
+                FirebaseFirestore.instance
+                    .collection('transaction')
+                    .where('userId', isEqualTo: userId)
+                    .where('date', isGreaterThanOrEqualTo: windowStart)
+                    .where('date', isLessThanOrEqualTo: now)
+                    .snapshots()
+                    .map((snapshot) => snapshot.docs
+                        .map((doc) =>
+                            FinancialTransaction.fromMap(doc.data()))
+                        .toList());
+            final AssetState scopedAssetState = assetState.withUser(userId);
+            final double assetIncome = scopedAssetState.asset
+                .fold(0.0, (sum, asset) => sum + asset.monthlyIncome);
+            final double investmentPotentialIncome = scopedInvestmentState.investments
+                .fold(0.0,
+                    (sum, investment) => sum + (investment.amount * 0.07) / 12);
+            final double debtIncome = userSettings.debts
+                .fold(0.0, (sum, debt) => sum + debt.income);
+            final double monthlyPassiveIncome =
+                assetIncome + debtIncome + investmentPotentialIncome;
 
             return ScrollableScaffold(
                 title: FittedBox(
@@ -98,16 +127,44 @@ class _Dashboard extends State<Dashboard> {
                     child: Column(
                       children: [
                         Text('${mainScreenLocalization.translate(MainScreenKeyWords.welcome)} ${fireAuthState.userName ?? ' '}', style: welcomeStyle),
-                        OverallSummary(
-                          currentBalance: '${numberFormatter.format(monthlyIncome)} $currency',
-                          fireAmount: '${numberFormatter.format(fireProgressCalculator.estimatedInvestmentsForFIRE)} $currency',
-                          netWorth: '${numberFormatter.format(totalPassiveIncome)} $currency',
-                          currency: '',
-                          currentBalanceLabel: mainScreenLocalization.translate(MainScreenKeyWords.monthlyIncome),
-                          fireAmountLabel: mainScreenLocalization.translate(MainScreenKeyWords.fireNumber),
-                          netWorthLabel: mainScreenLocalization.translate(MainScreenKeyWords.passiveIncome),
-                          labelStyle: labelMedium,
-                          valueStyle: headlineSmall,
+                        StreamBuilder<List<FinancialTransaction>>(
+                          stream: recentTransactionsStream,
+                          builder: (context, snapshot) {
+                            final recentTransactions = snapshot.data ?? [];
+                            final incomeTransactions = recentTransactions
+                                .where((transaction) =>
+                                    transaction.type == TransactionType.income &&
+                                    transaction.incomeType ==
+                                        IncomeType.active)
+                                .toList();
+                            final double totalIncome = incomeTransactions.fold(
+                                0.0, (sum, transaction) => sum + transaction.amount);
+                            final int monthsWithIncome = incomeTransactions
+                                .map((transaction) =>
+                                    '${transaction.date.year}-${transaction.date.month}')
+                                .toSet()
+                                .length;
+                            final double monthlyIncome = monthsWithIncome == 0
+                                ? 0
+                                : totalIncome / monthsWithIncome;
+                            return OverallSummary(
+                              currentBalance:
+                                  '${numberFormatter.format(monthlyIncome)} $currency',
+                              fireAmount:
+                                  '${numberFormatter.format(fireProgressCalculator.estimatedInvestmentsForFIRE)} $currency',
+                              netWorth:
+                                  '${numberFormatter.format(monthlyPassiveIncome)} $currency',
+                              currency: '',
+                              currentBalanceLabel: mainScreenLocalization
+                                  .translate(MainScreenKeyWords.monthlyIncome),
+                              fireAmountLabel: mainScreenLocalization
+                                  .translate(MainScreenKeyWords.fireNumber),
+                              netWorthLabel: mainScreenLocalization
+                                  .translate(MainScreenKeyWords.passiveIncome),
+                              labelStyle: labelMedium,
+                              valueStyle: headlineSmall,
+                            );
+                          },
                         ),
                         Container(
                           margin: const EdgeInsets.only(left: 20, right: 20),
@@ -129,8 +186,7 @@ class _Dashboard extends State<Dashboard> {
                                 icon: const Icon(Icons.trending_up),
                                 labelText: investmentLocalizations.translate(InvestmentsKeyWords.investmentManagementScreenTitle),
                                 currency: '',
-                                value: '${numberFormatter.format(investmentState.investments
-                                    .where((element) => element.createdBy == fireAuthState.userId)
+                                value: '${numberFormatter.format(scopedInvestmentState.investments
                                     .map((e) => e.amount)
                                     .fold(0.0, (previousValue, element) => element + previousValue))} $currency',
                                 elevation: 10),

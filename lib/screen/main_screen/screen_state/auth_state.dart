@@ -37,25 +37,35 @@ class FireAuthState extends ChangeNotifier {
         _loggedIn = true;
         _userId = user.uid;
         _userName = user.displayName;
+        _subscribeToUserSettings();
       } else {
         _loggedIn = false;
+        _userId = null;
+        _userName = null;
+        userSettingsList = [];
+        _userSettingsSubscription?.cancel();
+        _userSettingsSubscription = null;
       }
       notifyListeners();
     });
+  }
 
+  void _subscribeToUserSettings() {
+    _userSettingsSubscription?.cancel();
+    userSettingsList = [];
+    if (_userId == null) {
+      return;
+    }
     _userSettingsSubscription = FirebaseFirestore.instance
         .collection(_collectionName)
+        .where('userId', isEqualTo: _userId)
         .snapshots()
         .listen((snapshot) {
-
-        for (final document in snapshot.docs) {
-          if (document.data().isNotEmpty) {
-            userSettingsList.add(UserSettings.fromMap(document.data()));
-          }
-        }
-        notifyListeners();
-      });
-
+          userSettingsList = snapshot.docs
+              .map((doc) => UserSettings.fromMap(doc.data()))
+              .toList();
+          notifyListeners();
+        });
   }
 
   Future<void> create(UserSettings userSettings) async {

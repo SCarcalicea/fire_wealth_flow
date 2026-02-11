@@ -44,7 +44,15 @@ class _NetWorth extends State<NetWorth> {
     return Consumer<FireAuthState>(builder: (context, fireAuthState, _) {
       return Consumer<AssetState>(builder: (context, assetState, _) {
         return Consumer<IncomeExpensesState>(builder: (context, incomeExpensesState, _) {
-          NetWorthData netWorthData = NetWorthData(incomeExpensesState, fireAuthState.userSettings!, assetState, debtLocalizations);
+          assetState.withUser(fireAuthState.userId ?? '');
+          UserSettings userSettings = fireAuthState.userSettings ??
+              UserSettings(
+                  userId: fireAuthState.userId ?? '',
+                  activeIncome: '0',
+                  passiveIncome: '0',
+                  monthlyExpenses: '0',
+                  debts: []);
+          NetWorthData netWorthData = NetWorthData(incomeExpensesState, userSettings, assetState, debtLocalizations);
           String currency = netWorthData.currency;
 
           return ScrollableScaffold(
@@ -189,7 +197,7 @@ void deleteAsset(Asset asset, AssetState assetState) {
 Future<void> manageAssets(BuildContext context, Asset asset, FireAuthState fireAuthState, bool isEditMode) {
   final localizations = NetWorthLocalizations.of(context)!;
   final GlobalKey<FormBuilderState> formKey = GlobalKey<FormBuilderState>();
-  UserSettings userSettings = fireAuthState.userSettings!;
+  final String userId = fireAuthState.userId ?? '';
 
   return showDialog<void>(
     context: context,
@@ -231,7 +239,7 @@ Future<void> manageAssets(BuildContext context, Asset asset, FireAuthState fireA
 
                       Asset newAsset = Asset(
                           title: data['title'],
-                          createdBy: userSettings.userId,
+                          createdBy: userId,
                           value: double.parse(data['value']),
                           monthlyIncome: double.parse(data['monthlyIncome']),
                           uuid: isEditMode ? asset.uuid : const Uuid().v4(),

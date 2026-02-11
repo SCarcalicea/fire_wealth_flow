@@ -34,6 +34,7 @@ const translations = <String, Map<String, String>>{
     ExpensesKeyWords.statistics: 'Statistics cannot be displayed',
     ExpensesKeyWords.importTransactions: 'Import Transactions',
     ExpensesKeyWords.intervalHint: 'Selected period',
+    ExpensesKeyWords.potentialSubscription: 'Recurring charge',
     ExpensesKeyWords.aboutExpensesTitle: DialogConstants.aboutExpenses,
     ExpensesKeyWords.aboutExpensesContent:
         "An expense is something that you pay for and there are 3 categories: NEEDS mandatory expenses, WANTS optional expenses and SAVINGS.",
@@ -78,6 +79,7 @@ const translations = <String, Map<String, String>>{
     ExpensesKeyWords.statistics: 'Nu se pot afisa statisticile',
     ExpensesKeyWords.importTransactions: 'Importă Tranzacții',
     ExpensesKeyWords.intervalHint: 'Perioada selectata',
+    ExpensesKeyWords.potentialSubscription: 'Plata recurenta',
     ExpensesKeyWords.processingMessage:
         'Se procesează...\nAcest lucru poate dura câteva momente, vă rugăm să nu închideți aplicația.',
     ExpensesKeyWords.uploadLimitReached:
@@ -120,6 +122,7 @@ const translations = <String, Map<String, String>>{
         'Les statistiques ne peuvent pas être affichées',
     ExpensesKeyWords.importTransactions: 'Importer Transactions',
     ExpensesKeyWords.intervalHint: 'Periode selectionnee',
+    ExpensesKeyWords.potentialSubscription: 'Paiement recurrent',
     ExpensesKeyWords.processingMessage:
         "Traitement en cours...\nCela peut prendre un certain temps, veuillez ne pas fermer l'application.",
     ExpensesKeyWords.uploadLimitReached:
@@ -161,6 +164,7 @@ const translations = <String, Map<String, String>>{
     ExpensesKeyWords.statistics: 'Las estadísticas no pueden ser mostradas',
     ExpensesKeyWords.importTransactions: 'Importar transacciones',
     ExpensesKeyWords.intervalHint: 'Periodo seleccionado',
+    ExpensesKeyWords.potentialSubscription: 'Cargo recurrente',
     ExpensesKeyWords.processingMessage:
         'Procesando...\nEsto puede tardar un poco, por favor no cierre la aplicación.',
     ExpensesKeyWords.uploadLimitReached:
@@ -202,6 +206,7 @@ const translations = <String, Map<String, String>>{
     ExpensesKeyWords.statistics: 'Statistiken können nicht angezeigt werden',
     ExpensesKeyWords.importTransactions: 'Transaktionen importieren',
     ExpensesKeyWords.intervalHint: 'Ausgewaehlter Zeitraum',
+    ExpensesKeyWords.potentialSubscription: 'Wiederkehrende Zahlung',
     ExpensesKeyWords.processingMessage:
         'Verarbeitung...\nDies kann eine Weile dauern, bitte schließen Sie die Anwendung nicht.',
     ExpensesKeyWords.uploadLimitReached:

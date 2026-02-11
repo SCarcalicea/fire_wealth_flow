@@ -22,6 +22,7 @@ class ImportScreen extends StatefulWidget {
 class _ImportScreenState extends State<ImportScreen> {
   final AiImportService _importService = AiImportService();
   List<FinancialTransaction> _transactions = [];
+  final Map<String, bool> _subscriptionFlags = {};
   String? _error;
 
   Future<void> _showLoadingDialog() async {
@@ -144,9 +145,10 @@ class _ImportScreenState extends State<ImportScreen> {
       List<ImportedTransaction> importedTransactions) {
     if (!mounted) return;
     final userId = context.read<FireAuthState>().userId!;
+    _subscriptionFlags.clear();
     final newTransactions = importedTransactions.map((tx) {
       final isExpense = tx.amount < 0;
-      return FinancialTransaction(
+      final transaction = FinancialTransaction(
         IncomeType.active, // Default
         ExpenseType.needs, // Default
         uuid: const Uuid().v4(),
@@ -156,6 +158,8 @@ class _ImportScreenState extends State<ImportScreen> {
         type: isExpense ? TransactionType.expense : TransactionType.income,
         userId: userId,
       );
+      _subscriptionFlags[transaction.uuid] = tx.isSubscription == true;
+      return transaction;
     }).toList();
 
     setState(() {
@@ -180,6 +184,7 @@ class _ImportScreenState extends State<ImportScreen> {
         onTransactionDeleted: () {
           setState(() {
             _transactions.removeWhere((t) => t.uuid == transaction.uuid);
+            _subscriptionFlags.remove(transaction.uuid);
           });
         },
       ),
@@ -206,6 +211,7 @@ class _ImportScreenState extends State<ImportScreen> {
 
       setState(() {
         _transactions.clear();
+        _subscriptionFlags.clear();
       });
 
       // Navigate to Income and Expenses screen
@@ -317,41 +323,61 @@ class _ImportScreenState extends State<ImportScreen> {
                     itemBuilder: (context, index) {
                       final tx = _transactions[index];
                       final isExpense = tx.type == TransactionType.expense;
-                      return ListTile(
-                        onTap: () => _showEditDialog(tx),
-                        leading: CircleAvatar(
-                          backgroundColor: isExpense
-                              ? Colors.red.withValues(alpha: 0.1)
-                              : Colors.green.withValues(alpha: 0.1),
-                          child: Icon(
-                            isExpense
-                                ? Icons.arrow_downward
-                                : Icons.arrow_upward,
-                            color: isExpense ? Colors.red : Colors.green,
-                          ),
-                        ),
-                        title: Text(
-                          tx.title,
-                          style: GoogleFonts.sourceCodePro(
-                              fontWeight: FontWeight.bold),
-                        ),
-                        subtitle: Text(
-                          '${tx.date.toString().substring(0, 10)} • ${tx.type.name.toUpperCase()}',
-                          style: GoogleFonts.sourceCodePro(fontSize: 12),
-                        ),
-                        trailing: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              tx.amount.toStringAsFixed(2),
-                              style: GoogleFonts.sourceCodePro(
-                                fontWeight: FontWeight.bold,
-                                color: isExpense ? Colors.red : Colors.green,
-                              ),
+                      final isSubscription =
+                          _subscriptionFlags[tx.uuid] == true;
+                      return Card(
+                        color: isSubscription
+                            ? Colors.red.withValues(alpha: 0.1)
+                            : null,
+                        child: ListTile(
+                          onTap: () => _showEditDialog(tx),
+                          leading: CircleAvatar(
+                            backgroundColor: isExpense
+                                ? Colors.red.withValues(alpha: 0.1)
+                                : Colors.green.withValues(alpha: 0.1),
+                            child: Icon(
+                              isExpense
+                                  ? Icons.arrow_downward
+                                  : Icons.arrow_upward,
+                              color: isExpense ? Colors.red : Colors.green,
                             ),
-                            const SizedBox(width: 8),
-                            const Icon(Icons.edit, size: 16),
-                          ],
+                          ),
+                          title: Text(
+                            tx.title,
+                            style: GoogleFonts.sourceCodePro(
+                                fontWeight: FontWeight.bold),
+                          ),
+                          subtitle: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                '${tx.date.toString().substring(0, 10)} • ${tx.type.name.toUpperCase()}',
+                                style: GoogleFonts.sourceCodePro(fontSize: 12),
+                              ),
+                              if (isSubscription)
+                                Text(
+                                  IncomeExpensesLocalizations.of(context)!
+                                      .translate(ExpensesKeyWords
+                                          .potentialSubscription),
+                                  style: GoogleFonts.sourceCodePro(
+                                      fontSize: 12, color: Colors.red),
+                                ),
+                            ],
+                          ),
+                          trailing: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                tx.amount.toStringAsFixed(2),
+                                style: GoogleFonts.sourceCodePro(
+                                  fontWeight: FontWeight.bold,
+                                  color: isExpense ? Colors.red : Colors.green,
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              const Icon(Icons.edit, size: 16),
+                            ],
+                          ),
                         ),
                       );
                     },
