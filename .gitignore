@@ -54,3 +54,6 @@ app.*.map.json
 android/fire-wealth-flow-play-store-d46ebbc50179.json
 .idea/fire_wealth_flow.iml
 .idea/libraries/Flutter_Plugins.xml
+android/fastlane/report.xml
+fastlane/report.xml
+macos/Gemfile.lock

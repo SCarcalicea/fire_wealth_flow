@@ -20,6 +20,16 @@ platform :mac do
   lane :release do
     match(type: "appstore", platform: "macos", readonly: false) # Create/update macOS certs/profiles
     
+    update_code_signing_settings(
+      use_automatic_signing: false,
+      path: "Runner.xcodeproj",
+      targets: ["Runner"],
+      build_configurations: ["Release"],
+      code_sign_identity: "Apple Distribution",
+      bundle_identifier: "fire.wealth.flow.pro.ios",
+      profile_name: "match AppStore fire.wealth.flow.pro.ios macos 1772542608"
+    )
+    
     # Build using Flutter CLI (from project root)
     sh("cd .. && flutter build macos --release")
     

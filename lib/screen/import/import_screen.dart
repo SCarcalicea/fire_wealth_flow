@@ -9,6 +9,7 @@ import 'package:fire_wealth_flow/services/ai_import_service.dart';
 import 'package:fire_wealth_flow/navigation/page_content_builder_impl.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:uuid/uuid.dart';
 
@@ -21,9 +22,25 @@ class ImportScreen extends StatefulWidget {
 
 class _ImportScreenState extends State<ImportScreen> {
   final AiImportService _importService = AiImportService();
+  List<FinancialTransaction> _allTransactions = [];
   List<FinancialTransaction> _transactions = [];
   final Map<String, bool> _subscriptionFlags = {};
   String? _error;
+  DateTimeRange? _selectedDateRange;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedDateRange = _getDefaultRange();
+  }
+
+  DateTimeRange _getDefaultRange() {
+    final now = DateTime.now();
+    final startOfMonth = DateTime(now.year, now.month, 1);
+    final startOfNextMonth = DateTime(now.year, now.month + 1, 1);
+    final endOfMonth = startOfNextMonth.subtract(const Duration(days: 1));
+    return DateTimeRange(start: startOfMonth, end: endOfMonth);
+  }
 
   Future<void> _showLoadingDialog() async {
     return showDialog<void>(
@@ -163,8 +180,143 @@ class _ImportScreenState extends State<ImportScreen> {
     }).toList();
 
     setState(() {
-      _transactions = newTransactions;
+      _allTransactions = List.of(newTransactions);
+      _applyCurrentFilter();
     });
+  }
+
+  void _applyCurrentFilter() {
+    if (_selectedDateRange == null) {
+      _transactions = List.of(_allTransactions);
+      return;
+    }
+
+    final start = DateTime(_selectedDateRange!.start.year,
+        _selectedDateRange!.start.month, _selectedDateRange!.start.day);
+    final end = DateTime(_selectedDateRange!.end.year,
+        _selectedDateRange!.end.month, _selectedDateRange!.end.day, 23, 59, 59);
+
+    _transactions = _allTransactions
+        .where((tx) => !tx.date.isBefore(start) && !tx.date.isAfter(end))
+        .toList();
+  }
+
+  Future<void> _pickDateRange() async {
+    final now = DateTime.now();
+    final DateTimeRange initialRange = _selectedDateRange ?? _getDefaultRange();
+
+    DateTime firstDate = DateTime(now.year - 5, 1, 1);
+    DateTime lastDate = DateTime(now.year + 5, 12, 31);
+
+    if (_allTransactions.isNotEmpty) {
+      final sortedDates = _allTransactions.map((tx) => tx.date).toList()
+        ..sort();
+      final oldest = sortedDates.first;
+      final newest = sortedDates.last;
+      if (oldest.isBefore(firstDate)) {
+        firstDate = oldest;
+      }
+      if (newest.isAfter(lastDate)) {
+        lastDate = newest;
+      }
+    }
+
+    if (initialRange.start.isBefore(firstDate)) {
+      firstDate = initialRange.start;
+    }
+    if (initialRange.end.isAfter(lastDate)) {
+      lastDate = initialRange.end;
+    }
+
+    final pickedRange = await showDateRangePicker(
+      context: context,
+      firstDate: firstDate,
+      lastDate: lastDate,
+      initialDateRange: initialRange,
+      helpText: 'Select period to keep',
+    );
+
+    if (!mounted) return;
+
+    if (pickedRange != null) {
+      setState(() {
+        _selectedDateRange = pickedRange;
+        _applyCurrentFilter();
+      });
+    }
+  }
+
+  void _resetDateFilter() {
+    setState(() {
+      _selectedDateRange = _getDefaultRange();
+      _applyCurrentFilter();
+    });
+  }
+
+  String _formatDate(DateTime date) {
+    return DateFormat('dd MMM yyyy').format(date.toLocal());
+  }
+
+  String _selectedPeriodLabel() {
+    if (_selectedDateRange == null) {
+      return 'All transactions';
+    }
+    return '${_formatDate(_selectedDateRange!.start)} - '
+        '${_formatDate(_selectedDateRange!.end)}';
+  }
+
+  Widget _buildPeriodSelector({bool centerAligned = false}) {
+    final localizations = IncomeExpensesLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final alignment =
+        centerAligned ? CrossAxisAlignment.center : CrossAxisAlignment.start;
+    final textAlign = centerAligned ? TextAlign.center : TextAlign.start;
+
+    return Column(
+      crossAxisAlignment: alignment,
+      children: [
+        Text(
+          localizations.translate(ExpensesKeyWords.intervalHint),
+          style:
+              theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold),
+          textAlign: textAlign,
+        ),
+        const SizedBox(height: 8),
+        Card(
+          child: SizedBox(
+            width: centerAligned ? 260 : double.infinity,
+            child: TextButton(
+              onPressed: _pickDateRange,
+              child: Padding(
+                padding:
+                    const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        _selectedPeriodLabel(),
+                        textAlign: TextAlign.left,
+                        style: theme.textTheme.titleSmall,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    const Icon(Icons.calendar_today_outlined, size: 18),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        TextButton.icon(
+          onPressed: _resetDateFilter,
+          icon: const Icon(Icons.restart_alt, size: 18),
+          label: const Text('Reset to Current Month'),
+        ),
+      ],
+    );
   }
 
   void _showEditDialog(FinancialTransaction transaction) {
@@ -175,16 +327,18 @@ class _ImportScreenState extends State<ImportScreen> {
         onTransactionUpdated: (updatedTransaction) {
           setState(() {
             final index =
-                _transactions.indexWhere((t) => t.uuid == transaction.uuid);
+                _allTransactions.indexWhere((t) => t.uuid == transaction.uuid);
             if (index != -1) {
-              _transactions[index] = updatedTransaction;
+              _allTransactions[index] = updatedTransaction;
+              _applyCurrentFilter();
             }
           });
         },
         onTransactionDeleted: () {
           setState(() {
-            _transactions.removeWhere((t) => t.uuid == transaction.uuid);
+            _allTransactions.removeWhere((t) => t.uuid == transaction.uuid);
             _subscriptionFlags.remove(transaction.uuid);
+            _applyCurrentFilter();
           });
         },
       ),
@@ -210,8 +364,10 @@ class _ImportScreenState extends State<ImportScreen> {
       );
 
       setState(() {
+        _allTransactions.clear();
         _transactions.clear();
         _subscriptionFlags.clear();
+        _selectedDateRange = _getDefaultRange();
       });
 
       // Navigate to Income and Expenses screen
@@ -251,7 +407,7 @@ class _ImportScreenState extends State<ImportScreen> {
       ),
       body: Stack(
         children: [
-          if (_transactions.isEmpty)
+          if (_allTransactions.isEmpty)
             Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -280,6 +436,8 @@ class _ImportScreenState extends State<ImportScreen> {
                           horizontal: 32, vertical: 16),
                     ),
                   ),
+                  const SizedBox(height: 32),
+                  _buildPeriodSelector(centerAligned: true),
                   if (_error != null)
                     Padding(
                       padding: const EdgeInsets.all(16.0),
@@ -292,107 +450,144 @@ class _ImportScreenState extends State<ImportScreen> {
                 ],
               ),
             ),
-          if (_transactions.isNotEmpty)
+          if (_allTransactions.isNotEmpty)
             Column(
               children: [
                 Padding(
                   padding: const EdgeInsets.all(16.0),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        'Found ${_transactions.length} transactions',
-                        style: theme.textTheme.titleMedium,
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              _selectedDateRange != null
+                                  ? 'Keeping ${_transactions.length} of ${_allTransactions.length} transactions'
+                                  : 'Found ${_allTransactions.length} transactions',
+                              style: theme.textTheme.titleMedium,
+                            ),
+                          ),
+                          TextButton(
+                            onPressed: _pickAndParseFile,
+                            child: Text(
+                              'Scan Another',
+                              style: GoogleFonts.sourceCodePro(
+                                  fontWeight: FontWeight.bold),
+                            ),
+                          ),
+                        ],
                       ),
-                      TextButton(
-                        onPressed: _pickAndParseFile,
-                        child: Text(
-                          'Scan Another',
-                          style: GoogleFonts.sourceCodePro(
-                              fontWeight: FontWeight.bold),
-                        ),
-                      ),
+                      const SizedBox(height: 12),
+                      _buildPeriodSelector(),
                     ],
                   ),
                 ),
                 Expanded(
-                  child: ListView.separated(
-                    itemCount: _transactions.length,
-                    separatorBuilder: (context, index) =>
-                        const Divider(height: 1),
-                    itemBuilder: (context, index) {
-                      final tx = _transactions[index];
-                      final isExpense = tx.type == TransactionType.expense;
-                      final isSubscription =
-                          _subscriptionFlags[tx.uuid] == true;
-                      return Card(
-                        color: isSubscription
-                            ? Colors.red.withValues(alpha: 0.1)
-                            : null,
-                        child: ListTile(
-                          onTap: () => _showEditDialog(tx),
-                          leading: CircleAvatar(
-                            backgroundColor: isExpense
-                                ? Colors.red.withValues(alpha: 0.1)
-                                : Colors.green.withValues(alpha: 0.1),
-                            child: Icon(
-                              isExpense
-                                  ? Icons.arrow_downward
-                                  : Icons.arrow_upward,
-                              color: isExpense ? Colors.red : Colors.green,
-                            ),
-                          ),
-                          title: Text(
-                            tx.title,
-                            style: GoogleFonts.sourceCodePro(
-                                fontWeight: FontWeight.bold),
-                          ),
-                          subtitle: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                  child: _transactions.isEmpty
+                      ? Center(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Text(
-                                '${tx.date.toString().substring(0, 10)} • ${tx.type.name.toUpperCase()}',
-                                style: GoogleFonts.sourceCodePro(fontSize: 12),
+                              const Icon(Icons.filter_alt_off, size: 48),
+                              const SizedBox(height: 12),
+                              const Text('No transactions in this period'),
+                              TextButton(
+                                onPressed: _pickDateRange,
+                                child: const Text('Select Different Period'),
                               ),
-                              if (isSubscription)
-                                Text(
-                                  IncomeExpensesLocalizations.of(context)!
-                                      .translate(ExpensesKeyWords
-                                          .potentialSubscription),
+                              TextButton(
+                                onPressed: _resetDateFilter,
+                                child: const Text('Reset to Current Month'),
+                              ),
+                            ],
+                          ),
+                        )
+                      : ListView.separated(
+                          itemCount: _transactions.length,
+                          separatorBuilder: (context, index) =>
+                              const Divider(height: 1),
+                          itemBuilder: (context, index) {
+                            final tx = _transactions[index];
+                            final isExpense =
+                                tx.type == TransactionType.expense;
+                            final isSubscription =
+                                _subscriptionFlags[tx.uuid] == true;
+                            return Card(
+                              color: isSubscription
+                                  ? Colors.red.withValues(alpha: 0.1)
+                                  : null,
+                              child: ListTile(
+                                onTap: () => _showEditDialog(tx),
+                                leading: CircleAvatar(
+                                  backgroundColor: isExpense
+                                      ? Colors.red.withValues(alpha: 0.1)
+                                      : Colors.green.withValues(alpha: 0.1),
+                                  child: Icon(
+                                    isExpense
+                                        ? Icons.arrow_downward
+                                        : Icons.arrow_upward,
+                                    color:
+                                        isExpense ? Colors.red : Colors.green,
+                                  ),
+                                ),
+                                title: Text(
+                                  tx.title,
                                   style: GoogleFonts.sourceCodePro(
-                                      fontSize: 12, color: Colors.red),
+                                      fontWeight: FontWeight.bold),
                                 ),
-                            ],
-                          ),
-                          trailing: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(
-                                tx.amount.toStringAsFixed(2),
-                                style: GoogleFonts.sourceCodePro(
-                                  fontWeight: FontWeight.bold,
-                                  color: isExpense ? Colors.red : Colors.green,
+                                subtitle: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      '${tx.date.toString().substring(0, 10)} • ${tx.type.name.toUpperCase()}',
+                                      style: GoogleFonts.sourceCodePro(
+                                          fontSize: 12),
+                                    ),
+                                    if (isSubscription)
+                                      Text(
+                                        IncomeExpensesLocalizations.of(context)!
+                                            .translate(ExpensesKeyWords
+                                                .potentialSubscription),
+                                        style: GoogleFonts.sourceCodePro(
+                                            fontSize: 12, color: Colors.red),
+                                      ),
+                                  ],
+                                ),
+                                trailing: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      tx.amount.toStringAsFixed(2),
+                                      style: GoogleFonts.sourceCodePro(
+                                        fontWeight: FontWeight.bold,
+                                        color: isExpense
+                                            ? Colors.red
+                                            : Colors.green,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    const Icon(Icons.edit, size: 16),
+                                  ],
                                 ),
                               ),
-                              const SizedBox(width: 8),
-                              const Icon(Icons.edit, size: 16),
-                            ],
-                          ),
+                            );
+                          },
                         ),
-                      );
-                    },
-                  ),
                 ),
                 Padding(
                   padding: const EdgeInsets.all(16.0),
                   child: SizedBox(
                     width: double.infinity,
                     child: FilledButton(
-                      onPressed: _saveAllTransactions,
+                      onPressed:
+                          _transactions.isEmpty ? null : _saveAllTransactions,
                       child: Padding(
                         padding: const EdgeInsets.all(16.0),
                         child: Text(
-                          'Save All Transactions',
+                          _selectedDateRange != null
+                              ? 'Save ${_transactions.length} Selected'
+                              : 'Save All Transactions',
                           style: GoogleFonts.permanentMarker(fontSize: 18),
                         ),
                       ),

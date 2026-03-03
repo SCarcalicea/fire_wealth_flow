@@ -1,4 +1,4 @@
-git_url("https://github.com/SCarcalicea/fastlane_match_certificates.git")
+git_url("https://github.com/SCarcalicea/fastlane_match_certificates_macos.git")
 
 storage_mode("git")
 
