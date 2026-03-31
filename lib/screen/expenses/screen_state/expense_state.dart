@@ -2,12 +2,10 @@ import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/foundation.dart';
 
 import '../screen_data_model/transaction.dart';
 
 class IncomeExpensesState extends ChangeNotifier {
-
   static const String _collectionName = 'transaction';
   late String currentUserId = '';
   bool initialized = false;
@@ -20,6 +18,7 @@ class IncomeExpensesState extends ChangeNotifier {
   List<FinancialTransaction> get transactions => _transactions;
 
   Future<void> init() async {
+    await _incomeExpensesSub?.cancel();
 
     _incomeExpensesSub = FirebaseFirestore.instance
         .collection(_collectionName)
@@ -33,24 +32,25 @@ class IncomeExpensesState extends ChangeNotifier {
           .toList();
 
       notifyListeners();
-
     });
   }
 
   IncomeExpensesState setPeriod(DateTime startTime, DateTime endTime) {
     startOfMonth = startTime;
     endOfMonth = endTime;
-    init();
+    if (initialized) {
+      init();
+    }
     return this;
   }
 
   IncomeExpensesState withUser(String userId) {
-    if (initialized) {
+    if (initialized && currentUserId == userId) {
       return this;
     }
     currentUserId = userId;
-    init();
     initialized = true;
+    init();
     return this;
   }
 
@@ -67,7 +67,8 @@ class IncomeExpensesState extends ChangeNotifier {
         .doc(id)
         .get();
     if (snapshot.exists) {
-      return FinancialTransaction.fromMap(snapshot.data() as Map<String, dynamic>);
+      return FinancialTransaction.fromMap(
+          snapshot.data() as Map<String, dynamic>);
     }
     throw Exception('Transaction not found');
   }
